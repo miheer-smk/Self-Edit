@@ -1,0 +1,4 @@
+Original public replay: PASS
+Worker: REJECTED (synthetic defect outside allowlist)
+Replay: ACCEPTED inconsistent plan
+No private material created or accessed.

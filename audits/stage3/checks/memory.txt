@@ -1,0 +1,6 @@
+Batch 1, 2048 positions, BF16 projections/KV, FP32 retained routing logits
+profile | MLP+router GiB | KV MiB | router MiB
+Qwen2.5-0.5B | 0.5845 | 24 | 0
+Qwen2.5-1.5B | 2.1533 | 56 | 0
+OLMoE | 12.0039 | 256 | 8
+Qwen3-MoE | 54.0234 | 192 | 48

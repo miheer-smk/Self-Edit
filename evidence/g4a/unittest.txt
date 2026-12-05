@@ -1,0 +1,42 @@
+Windows-11-10.0.26300-SP0 3.13.5 (main, Jul 23 2025, 00:30:06) [MSC v.1944 64 bit (AMD64)] 2.10.0+cu128 2.3.5 NVIDIA GeForce RTX 4060 Laptop GPU {'transformers': '4.57.6', 'safetensors': '0.8.0', 'accelerate': '1.12.0', 'huggingface-hub': '0.36.0'}
+test_bf16_ties_both_directions_and_signed_zero (test_protocol.PublicContract.test_bf16_ties_both_directions_and_signed_zero) ... ok
+test_canary_denied_before_checkpoint_or_loader (test_protocol.PublicContract.test_canary_denied_before_checkpoint_or_loader) ... ok
+test_canonical_plan_and_typed_approval (test_protocol.PublicContract.test_canonical_plan_and_typed_approval) ... ok
+test_exact_column_budget_and_scope (test_protocol.PublicContract.test_exact_column_budget_and_scope) ... ok
+test_finite_fp32_rounding_to_infinite_bf16_rejected (test_protocol.PublicContract.test_finite_fp32_rounding_to_infinite_bf16_rejected) ... ok
+test_host_rollback_rescue_and_quarantine_branch (test_protocol.PublicContract.test_host_rollback_rescue_and_quarantine_branch) ... ok
+test_independent_replay_and_rehashed_inconsistencies (test_protocol.PublicContract.test_independent_replay_and_rehashed_inconsistencies) ... ok
+test_real_scope_cannot_bypass_release_at_low_level (test_protocol.PublicContract.test_real_scope_cannot_bypass_release_at_low_level) ... ok
+test_rejected_trial_and_missing_start (test_protocol.PublicContract.test_rejected_trial_and_missing_start) ... ok
+test_unverified_or_stale_g4a_denied (test_protocol.PublicContract.test_unverified_or_stale_g4a_denied) ... ok
+test_added_removed_and_changed_bytes (test_boundaries.InventoryTests.test_added_removed_and_changed_bytes) ... ok
+test_new_copy_and_external_anchor (test_boundaries.InventoryTests.test_new_copy_and_external_anchor) ... ok
+test_reject_links (test_boundaries.InventoryTests.test_reject_links) ... Windows link control: native junction plus mocked symlink flag
+ok
+test_reject_unstable_source (test_boundaries.InventoryTests.test_reject_unstable_source) ... ok
+test_symlink_flag_rejected_without_creation_privilege (test_boundaries.InventoryTests.test_symlink_flag_rejected_without_creation_privilege) ... ok
+test_clean_diagnostic_labels (test_plan_parity.Parity.test_clean_diagnostic_labels) ... ok
+test_coordinator_rehashed_clean_outside_columns (test_plan_parity.Parity.test_coordinator_rehashed_clean_outside_columns) ... ok
+test_envelope_events_and_approval (test_plan_parity.Parity.test_envelope_events_and_approval) ... ok
+test_external_anchor_precedes_semantics (test_plan_parity.Parity.test_external_anchor_precedes_semantics) ... ok
+test_independent_replay_including_rejected_requests (test_plan_parity.Parity.test_independent_replay_including_rejected_requests) ... ok
+test_out_of_bounds_public_item_with_new_public_digest (test_plan_parity.Parity.test_out_of_bounds_public_item_with_new_public_digest) ... ok
+test_rehashed_contract_variants (test_plan_parity.Parity.test_rehashed_contract_variants) ... ok
+test_signed_zero_in_unselected_plant (test_plan_parity.Parity.test_signed_zero_in_unselected_plant) ... ok
+test_callback_exception_and_cross_column_change (test_cuda.DisposableCUDA.test_callback_exception_and_cross_column_change) ... ok
+test_denial_before_write (test_cuda.DisposableCUDA.test_denial_before_write) ... ok
+test_device_dtype_grad_stride_storage_and_shape_guards (test_cuda.DisposableCUDA.test_device_dtype_grad_stride_storage_and_shape_guards) ... ok
+test_exact_rounding_signed_zero_and_public_replay (test_cuda.DisposableCUDA.test_exact_rounding_signed_zero_and_public_replay) ... ok
+test_no_aliases_parameters_or_buffers (test_cuda.DisposableCUDA.test_no_aliases_parameters_or_buffers) ... ok
+test_nonfinite_candidate_never_written (test_cuda.DisposableCUDA.test_nonfinite_candidate_never_written) ... ok
+test_partial_restore_retried_and_aborted (test_cuda.DisposableCUDA.test_partial_restore_retried_and_aborted) ... ok
+test_partial_write_exception (test_cuda.DisposableCUDA.test_partial_write_exception) ... ok
+test_rejection_and_one_shot (test_cuda.DisposableCUDA.test_rejection_and_one_shot) ... ok
+test_replacement_and_storage_rebinding (test_cuda.DisposableCUDA.test_replacement_and_storage_rebinding) ... ok
+test_sync_failure_after_write (test_cuda.DisposableCUDA.test_sync_failure_after_write) ... ok
+test_unverified_rollback_quarantines_process (test_cuda.DisposableCUDA.test_unverified_rollback_quarantines_process) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 1.036s
+
+OK

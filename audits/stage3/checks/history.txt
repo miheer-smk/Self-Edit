@@ -1,0 +1,5 @@
+../review/SELF-EDIT_Stage3_History.bundle is okay
+The bundle contains this ref:
+b6afbb96fcd94ec6f855fbc5b78355f66261e524 HEAD
+The bundle records a complete history.
+The bundle uses this hash algorithm: sha1

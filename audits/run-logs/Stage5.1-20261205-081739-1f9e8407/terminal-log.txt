@@ -1,0 +1,45 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261205081739
+Username: LAPTOP-7QEJ024H\Miheer
+RunAs User: LAPTOP-7QEJ024H\Miheer
+Configuration Name: 
+Machine: LAPTOP-7QEJ024H (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 13252
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is E:\SELF-EDIT-Dev\Stage5.1-20261205-081739-1f9e8407\terminal-log.txt
+
+===== ISOLATED SOURCE EXTRACTION =====
+Python: E:\SELF-EDIT-Dev\.venv\Scripts\python.exe
+Source: E:\SELF-EDIT-Dev\Stage5.1-20261205-081739-1f9e8407\SELF-EDIT_Stage5\stage5.py
+Evidence: E:\SELF-EDIT-Dev\evidence\SELF-EDIT-Stage5-development24-v1
+Transcript: E:\SELF-EDIT-Dev\Stage5.1-20261205-081739-1f9e8407\terminal-log.txt
+
+===== APPROVAL REFERENCES =====
+Coordinator reference:
+COORDINATOR-STAGE5.1-20ff110fcbec
+
+Owner identity:
+Miheer Kulkarni
+
+Owner authorization reference:
+OWNER-STAGE5-DEVELOPMENT24-001
+
+Review the generated plan before approving.
+Copy the exact approval phrase printed by Python.
+
+===== STARTING DEVELOPMENT CALIBRATION =====
+
+**********************
+Windows PowerShell transcript end
+End time: 20261205081909
+**********************

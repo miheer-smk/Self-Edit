@@ -1,0 +1,860 @@
+[
+  {
+    "candidate_path": ".gitignore",
+    "repository_path": "historical/snapshots/stage6c-root/.gitignore",
+    "sha256": "78544954268ed395c0fd21fb79f92ef45a99be5f4115eae1f025698562f972ef",
+    "bytes": 60
+  },
+  {
+    "candidate_path": "audits/run-logs/Stage5.1-20261205-081739-1f9e8407/recovery-20261205-082111.txt",
+    "repository_path": "audits/run-logs/Stage5.1-20261205-081739-1f9e8407/recovery-20261205-082111.txt",
+    "sha256": "73da4a8a91f4afe42f8a403ac96c5cbd84678074b112b03865655bda02564c2c",
+    "bytes": 2912
+  },
+  {
+    "candidate_path": "audits/run-logs/Stage5.1-20261205-081739-1f9e8407/terminal-log.txt",
+    "repository_path": "audits/run-logs/Stage5.1-20261205-081739-1f9e8407/terminal-log.txt",
+    "sha256": "0b9b3775433cbff10a168fb6619954527d52104e700df16c0ade38792c5d3588",
+    "bytes": 1506
+  },
+  {
+    "candidate_path": "audits/run-logs/Stage6A-20261205-083827-4f32fcde/terminal-log.txt",
+    "repository_path": "audits/run-logs/Stage6A-20261205-083827-4f32fcde/terminal-log.txt",
+    "sha256": "9b70ee49b3ed77652e6497b61ea812dace32d3a541d1d90d2729ea7b99210c4d",
+    "bytes": 10230
+  },
+  {
+    "candidate_path": "audits/run-logs/Stage6B-20261205-085701-9ebd09f8/recovery-20261205-085835.txt",
+    "repository_path": "audits/run-logs/Stage6B-20261205-085701-9ebd09f8/recovery-20261205-085835.txt",
+    "sha256": "eabda4993f5f217d76ee987fefaaa9fa1ecf2c8d1bcebe69c5569316a42dbdcf",
+    "bytes": 13532
+  },
+  {
+    "candidate_path": "audits/run-logs/Stage6B-20261205-085701-9ebd09f8/terminal-log.txt",
+    "repository_path": "audits/run-logs/Stage6B-20261205-085701-9ebd09f8/terminal-log.txt",
+    "sha256": "0a96d5ee3b96c6632529208403288587f416bdaeb26e9c9fd04e71ac4aea5643",
+    "bytes": 1262
+  },
+  {
+    "candidate_path": "audits/run-logs/Stage6C-20261205-094202-872a7deb/terminal-log.txt",
+    "repository_path": "audits/run-logs/Stage6C-20261205-094202-872a7deb/terminal-log.txt",
+    "sha256": "8aec05cd18ec325f5f70f4793e1e4a799b2bf7fc1984577d055cd7938fad4143",
+    "bytes": 7604
+  },
+  {
+    "candidate_path": "audits/stage3/checks/after.txt",
+    "repository_path": "audits/stage3/checks/after.txt",
+    "sha256": "b35dd4df8938d48dab80c5e8248f57b869a7b196e833fba5093f32b790ffa9c0",
+    "bytes": 178
+  },
+  {
+    "candidate_path": "audits/stage3/checks/before.txt",
+    "repository_path": "audits/stage3/checks/before.txt",
+    "sha256": "049e4d89fa6d5f72d626a79eef99f6d46cda1ff3f134f2de419a415cc2a4320b",
+    "bytes": 159
+  },
+  {
+    "candidate_path": "audits/stage3/checks/history.txt",
+    "repository_path": "audits/stage3/checks/history.txt",
+    "sha256": "fe90ce79ce780d55eaeaf23e9df5387204916fa76f31513ad4e8b4fb97a78396",
+    "bytes": 207
+  },
+  {
+    "candidate_path": "audits/stage3/checks/memory.py",
+    "repository_path": "audits/stage3/checks/memory.py",
+    "sha256": "d4a5588181f0e9e3a63343689c2d3d4810b401f66b2d64862b34c371d1f19eb3",
+    "bytes": 815
+  },
+  {
+    "candidate_path": "audits/stage3/checks/memory.txt",
+    "repository_path": "audits/stage3/checks/memory.txt",
+    "sha256": "198d72fc677dcb37efa1a72c0728265afda8450a1bc8cb095b8a69edc60da229",
+    "bytes": 241
+  },
+  {
+    "candidate_path": "audits/stage3/checks/packaged-source-tests.txt",
+    "repository_path": "audits/stage3/checks/packaged-source-tests.txt",
+    "sha256": "6d706514a840c8e216119d89b79310b655d50708e168efb1c42c801c31c10ea0",
+    "bytes": 6752
+  },
+  {
+    "candidate_path": "audits/stage3/checks/packaging.txt",
+    "repository_path": "audits/stage3/checks/packaging.txt",
+    "sha256": "997634082cfb63b9580d4f3ec58695f7a74c8c22f655a54b4551a5ede16fc43b",
+    "bytes": 1693
+  },
+  {
+    "candidate_path": "audits/stage3/checks/reproduce.py",
+    "repository_path": "audits/stage3/checks/reproduce.py",
+    "sha256": "47676060e7fa597783d4a7b0d9952d8f53a631212f31fc89352c9c10c230a812",
+    "bytes": 1319
+  },
+  {
+    "candidate_path": "audits/stage3/checks/unittest.txt",
+    "repository_path": "audits/stage3/checks/unittest.txt",
+    "sha256": "9f0c17a10cbb2bf7c0fbbfa2084de3c93f1e370a5edc9eee4b35876576be3749",
+    "bytes": 6752
+  },
+  {
+    "candidate_path": "audits/stage3/checks/verify.py",
+    "repository_path": "audits/stage3/checks/verify.py",
+    "sha256": "4268a32da38f06a3879b3d51571ee204389718f0cf4236deff2ad4c8c8f1856b",
+    "bytes": 3051
+  },
+  {
+    "candidate_path": "audits/stage3/SELF-EDIT_Stage3_Review.md",
+    "repository_path": "audits/stage3/SELF-EDIT_Stage3_Review.md",
+    "sha256": "40ba52b2dda9f4bcdec320aca9467b39209444aa3762c7b2fbaa961fd9ebe9b2",
+    "bytes": 28841
+  },
+  {
+    "candidate_path": "audits/stage3/SHA256SUMS",
+    "repository_path": "audits/stage3/SHA256SUMS",
+    "sha256": "1bad5bb56a2fc488d0f9f1dc04e080b89762f25dca731033c8dfd6fc087c483f",
+    "bytes": 1350
+  },
+  {
+    "candidate_path": "audits/stage3/START_HERE.md",
+    "repository_path": "audits/stage3/START_HERE.md",
+    "sha256": "47f76ef193dca6247d1350d558ce96bdaf1a42f1d791473dd40dbb08441c5c6f",
+    "bytes": 1039
+  },
+  {
+    "candidate_path": "docs/historical/SELF-EDIT_Research_Status_and_Roadmap.pdf",
+    "repository_path": "docs/historical/SELF-EDIT_Research_Status_and_Roadmap.pdf",
+    "sha256": "7b1b5747e918b42291499c8f3d0f488dfda8e670e9fa56f0192b38265929a417",
+    "bytes": 116049
+  },
+  {
+    "candidate_path": "docs/historical/SELF_EDIT_Research_Proposal.docx",
+    "repository_path": "docs/historical/SELF_EDIT_Research_Proposal.docx",
+    "sha256": "cdd0c2de98665c16a5844e041df5fb8bae4f523de5a0c5b805557a55076d684f",
+    "bytes": 46429
+  },
+  {
+    "candidate_path": "docs/historical/SELF_EDIT_Research_Proposal_Edited.pdf",
+    "repository_path": "docs/historical/SELF_EDIT_Research_Proposal_Edited.pdf",
+    "sha256": "be36f4cf58233ed0bf8b79913d7035953b803ad4b90b5a84fbb7096a710ad37c",
+    "bytes": 117832
+  },
+  {
+    "candidate_path": "docs/historical/self_editing_experiments (1).pdf",
+    "repository_path": "docs/historical/self_editing_experiments (1).pdf",
+    "sha256": "b9da0fbd95751e1aeb7afc0317260289744b12f1c9565b0a47baca1a88c38ab1",
+    "bytes": 71640
+  },
+  {
+    "candidate_path": "docs/historical/self_editing_experiments.pdf",
+    "repository_path": "docs/historical/self_editing_experiments.pdf",
+    "sha256": "b9da0fbd95751e1aeb7afc0317260289744b12f1c9565b0a47baca1a88c38ab1",
+    "bytes": 71640
+  },
+  {
+    "candidate_path": "docs/R1.md",
+    "repository_path": "docs/R1.md",
+    "sha256": "752a9997882db9ab61609d5192118130784fe51da31d1fd27161fc036a0fb21a",
+    "bytes": 19445
+  },
+  {
+    "candidate_path": "docs/r1_historical_source.json",
+    "repository_path": "docs/r1_historical_source.json",
+    "sha256": "b4755018f5fa9879a3a1c04e37fe19188e97b004fe9f39bdd472fc41ab5f53ac",
+    "bytes": 2459
+  },
+  {
+    "candidate_path": "docs/Stage3.md",
+    "repository_path": "docs/Stage3.md",
+    "sha256": "40ba52b2dda9f4bcdec320aca9467b39209444aa3762c7b2fbaa961fd9ebe9b2",
+    "bytes": 28841
+  },
+  {
+    "candidate_path": "docs/Stage4.md",
+    "repository_path": "docs/Stage4.md",
+    "sha256": "936fa867dec4999c998f8fed87d177ff235dec00154acf5edd9e1af4cd905089",
+    "bytes": 13967
+  },
+  {
+    "candidate_path": "docs/Stage5.md",
+    "repository_path": "docs/Stage5.md",
+    "sha256": "f456e53afc21a194c7771b3ddd0d4c6096d4f30c22ab8467dad1956d57a62e7e",
+    "bytes": 17906
+  },
+  {
+    "candidate_path": "docs/Stage6A.md",
+    "repository_path": "docs/Stage6A.md",
+    "sha256": "e9ffcc2d8b9c67861fec30f33e1d62a9fc157e826d285b8c7fc798bd7d49f3cd",
+    "bytes": 4729
+  },
+  {
+    "candidate_path": "docs/Stage6B.md",
+    "repository_path": "docs/Stage6B.md",
+    "sha256": "787c4ad2e2a18eb1fc6a94c2f22d24b769f6c2dd36d4632d615eec2cfb4698e9",
+    "bytes": 2628
+  },
+  {
+    "candidate_path": "docs/Stage6C.md",
+    "repository_path": "docs/Stage6C.md",
+    "sha256": "d1410ca08aeb5a88f8419ca7a07688e1bb6f5cf230f66e2e48a98d2ca2cec7a7",
+    "bytes": 5760
+  },
+  {
+    "candidate_path": "evidence/g4a/G4A.json",
+    "repository_path": "evidence/g4a/G4A.json",
+    "sha256": "fd1b617c9067806c9e0c16fabb1d3c12cacfb5faa2e7fdc604ec548175129288",
+    "bytes": 1893
+  },
+  {
+    "candidate_path": "evidence/g4a/unittest.txt",
+    "repository_path": "evidence/g4a/unittest.txt",
+    "sha256": "0ef5b6b04b7dfcdcc5ed6e37861f6fd5dc96569d5156a1f56ca9482d96f25530",
+    "bytes": 4525
+  },
+  {
+    "candidate_path": "evidence/g4b/G4B-review-evidence.zip",
+    "repository_path": "evidence/g4b/G4B-review-evidence.zip",
+    "sha256": "06cfaad9d2c38d1c6c12d948ea9edcddc678196003ddb3b35920aae410b9f021",
+    "bytes": 55322
+  },
+  {
+    "candidate_path": "evidence/stage5/SELF-EDIT_Stage5_Development_Evidence.zip",
+    "repository_path": "evidence/stage5/SELF-EDIT_Stage5_Development_Evidence.zip",
+    "sha256": "e50a62ea12bbe4c0ee4992e2bcc3ad634c5d92d5643f3dc3da82606b5996e302",
+    "bytes": 20575796
+  },
+  {
+    "candidate_path": "evidence/stage6a/SELF-EDIT_Stage6A_Evidence.zip",
+    "repository_path": "evidence/stage6a/SELF-EDIT_Stage6A_Evidence.zip",
+    "sha256": "3bf68f9b09e962f078dae9547a9378de93ec4a3a6ee2d24772908e1f2591da80",
+    "bytes": 27436171
+  },
+  {
+    "candidate_path": "evidence/stage6b/SELF-EDIT_Stage6B_Evidence.zip",
+    "repository_path": "evidence/stage6b/SELF-EDIT_Stage6B_Evidence.zip",
+    "sha256": "278b4c3096a345a0deb715fdebd6e249a5f690bfcc4e11c3601599d0e3632578",
+    "bytes": 27480048
+  },
+  {
+    "candidate_path": "evidence/stage6c/SELF-EDIT_Stage6C_Evidence.zip",
+    "repository_path": "evidence/stage6c/SELF-EDIT_Stage6C_Evidence.zip",
+    "sha256": "f2bf17e5c544dc331a3ae967b859d599059217ebb83f415bbde9af4a84080e3a",
+    "bytes": 34432190
+  },
+  {
+    "candidate_path": "historical/archives/Desktop/model-editing-main.zip",
+    "repository_path": "historical/archives/Desktop/model-editing-main.zip",
+    "sha256": "8e5f3c5cc3ecaef23398cc0ff34a92fabac12a72034eca89ccecb01656620c7e",
+    "bytes": 182692
+  },
+  {
+    "candidate_path": "historical/archives/Downloads/model-editing-main.zip",
+    "repository_path": "historical/archives/Downloads/model-editing-main.zip",
+    "sha256": "c85e7b250ad74d0e3dbddc5260ed3bcc5b552871c3c2bf313c2835c07b594bae",
+    "bytes": 154766
+  },
+  {
+    "candidate_path": "historical/archives/Downloads/SELF-EDIT_R1_Source.zip",
+    "repository_path": "historical/archives/Downloads/SELF-EDIT_R1_Source.zip",
+    "sha256": "c4ce8d492742658e4c1689bbb55c1327a9f9b4872296a60b475779e64f339a16",
+    "bytes": 213695
+  },
+  {
+    "candidate_path": "historical/archives/Downloads/SELF-EDIT_Stage3_Coordinator.zip",
+    "repository_path": "historical/archives/Downloads/SELF-EDIT_Stage3_Coordinator.zip",
+    "sha256": "acb6baa89201dcfb501417843d454b230fe330bf8b30429a0c620163c7ad77a7",
+    "bytes": 514734
+  },
+  {
+    "candidate_path": "historical/archives/Downloads/SELF-EDIT_Stage4_Coordinator.zip",
+    "repository_path": "historical/archives/Downloads/SELF-EDIT_Stage4_Coordinator.zip",
+    "sha256": "f3339cd30b34bc321852243419fdd1b7e2a7d430f947310293705377d86690b0",
+    "bytes": 556384
+  },
+  {
+    "candidate_path": "historical/archives/Downloads/SELF-EDIT_Stage4_Source.zip",
+    "repository_path": "historical/archives/Downloads/SELF-EDIT_Stage4_Source.zip",
+    "sha256": "db8bb0c33b56d50ebad0e0b7f2994983f5cb607de0824b01c92566d214acf468",
+    "bytes": 264035
+  },
+  {
+    "candidate_path": "historical/archives/Downloads/SELF-EDIT_Stage4_vs_Stage3.patch",
+    "repository_path": "historical/archives/Downloads/SELF-EDIT_Stage4_vs_Stage3.patch",
+    "sha256": "c0644a2ec4e5de7a53a9e7cb06fcfdf0d2fc88cb6b97927f86fdc015775825a5",
+    "bytes": 70432
+  },
+  {
+    "candidate_path": "historical/archives/Downloads/SELF-EDIT_Stage5.1_Review.zip",
+    "repository_path": "historical/archives/Downloads/SELF-EDIT_Stage5.1_Review.zip",
+    "sha256": "583836af540851a1b7e9e191f558c2989e9e019b9555f0db90d431bbf35ac589",
+    "bytes": 329091
+  },
+  {
+    "candidate_path": "historical/archives/Downloads/SELF-EDIT_Stage5.1_Source.zip",
+    "repository_path": "historical/archives/Downloads/SELF-EDIT_Stage5.1_Source.zip",
+    "sha256": "20ff110fcbecda2aa47170f464ea739e02173788b7c1a9654a10d875831bb4e4",
+    "bytes": 298473
+  },
+  {
+    "candidate_path": "historical/archives/Downloads/SELF-EDIT_Stage5_Coordinator.zip",
+    "repository_path": "historical/archives/Downloads/SELF-EDIT_Stage5_Coordinator.zip",
+    "sha256": "5241c3aa9844aa29f152c3c9dc753703e0ab5761c7e3c882ea05f32e8eb76019",
+    "bytes": 631009
+  },
+  {
+    "candidate_path": "historical/archives/Downloads/SELF-EDIT_Stage5_Source.zip",
+    "repository_path": "historical/archives/Downloads/SELF-EDIT_Stage5_Source.zip",
+    "sha256": "80eddd2377cc28618c007dc77528b99f232dd4e0d13be8928e0eb8afdfb209bf",
+    "bytes": 297880
+  },
+  {
+    "candidate_path": "historical/archives/Downloads/SELF-EDIT_Stage6A_Source.zip",
+    "repository_path": "historical/archives/Downloads/SELF-EDIT_Stage6A_Source.zip",
+    "sha256": "16bf415efc071ace1aaf6b33ab1c8f1d433e63af52b43130bf61850ba429a847",
+    "bytes": 308606
+  },
+  {
+    "candidate_path": "historical/archives/Downloads/SELF-EDIT_Stage6B_Source.zip",
+    "repository_path": "historical/archives/Downloads/SELF-EDIT_Stage6B_Source.zip",
+    "sha256": "9d8a795814d1d8038facb29549dcd5887f59eb037b3daa92ae7099bade51d63c",
+    "bytes": 316347
+  },
+  {
+    "candidate_path": "historical/archives/Downloads/SELF-EDIT_Stage6C_Source.zip",
+    "repository_path": "historical/archives/Downloads/SELF-EDIT_Stage6C_Source.zip",
+    "sha256": "f1bfdc6dffb6bfc85fb253d63552a01660c3c5733c4c736273646e8cdfebcb7a",
+    "bytes": 333602
+  },
+  {
+    "candidate_path": "historical/archives/Stage3-Coordinator/SELF-EDIT_Stage3_History.bundle",
+    "repository_path": "historical/archives/Stage3-Coordinator/SELF-EDIT_Stage3_History.bundle",
+    "sha256": "2cac057135ddbae240156dac21b0e4e27667bebf78833cfde7f6ec4ddbd722dd",
+    "bytes": 235353
+  },
+  {
+    "candidate_path": "historical/archives/Stage3-Coordinator/SELF-EDIT_Stage3_Source.zip",
+    "repository_path": "historical/archives/Stage3-Coordinator/SELF-EDIT_Stage3_Source.zip",
+    "sha256": "da4829cf1a5285359f1ed8d95e3fee4081ad11fe0703d13679e664f91c9d4544",
+    "bytes": 238455
+  },
+  {
+    "candidate_path": "historical/archives/Stage3-Coordinator/SELF-EDIT_Stage3_vs_R1.patch",
+    "repository_path": "historical/archives/Stage3-Coordinator/SELF-EDIT_Stage3_vs_R1.patch",
+    "sha256": "a0f90ea9dd7060ec34e1444b61027ef6f206e58126b6b9002ac1090eaf729564",
+    "bytes": 77255
+  },
+  {
+    "candidate_path": "pyproject.toml",
+    "repository_path": "historical/snapshots/stage6c-root/pyproject.toml",
+    "sha256": "a0e7e7318d5ee8bee722a06e20e442be4d98fe83485f321ead27e9ab532dbb48",
+    "bytes": 144
+  },
+  {
+    "candidate_path": "README.md",
+    "repository_path": "historical/snapshots/stage6c-root/README.md",
+    "sha256": "04a93e4ea17f0ad54f0763acdc11e6cd5281f22ac651e48a3e8f216833b17bbe",
+    "bytes": 1006
+  },
+  {
+    "candidate_path": "reproducibility/environment-packages.txt",
+    "repository_path": "reproducibility/environment-packages.txt",
+    "sha256": "b2d57d35c59faf931bfc18cd23e2d0b5971bac22a6a927bc06209323f24a51a8",
+    "bytes": 199
+  },
+  {
+    "candidate_path": "reproducibility/G2.1-20261204T144026783782Z/checkpoint_manifest.json",
+    "repository_path": "reproducibility/G2.1-20261204T144026783782Z/checkpoint_manifest.json",
+    "sha256": "35b147fc7bce4f415236d80394bc870ea0aa2ee857a05bf98307e07858b0db31",
+    "bytes": 67412
+  },
+  {
+    "candidate_path": "reproducibility/G2.1-20261204T144026783782Z/config.json",
+    "repository_path": "reproducibility/G2.1-20261204T144026783782Z/config.json",
+    "sha256": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+    "bytes": 659
+  },
+  {
+    "candidate_path": "reproducibility/G3.1-20261204T151232242940Z/runtime_report.json",
+    "repository_path": "reproducibility/G3.1-20261204T151232242940Z/runtime_report.json",
+    "sha256": "31edd8b56f8887ddce75c960382377992a7844fbc635f870bdc0ecc8e89f8af5",
+    "bytes": 140457
+  },
+  {
+    "candidate_path": "reproducibility/G4B.1-20261204T160116250688Z/proposed_plan.json",
+    "repository_path": "reproducibility/G4B.1-20261204T160116250688Z/proposed_plan.json",
+    "sha256": "cde93da7d70fa503356ba087c2345336a89ebb9d999aeacdab4723dcce8be527",
+    "bytes": 2079
+  },
+  {
+    "candidate_path": "reproducibility/packages-G2.1-20261204-201027-261.txt",
+    "repository_path": "reproducibility/packages-G2.1-20261204-201027-261.txt",
+    "sha256": "9d33c3f2fc8a59961c5df7e0814f2f70c6bc3b1493b9a7085019f08e4ec0044a",
+    "bytes": 496
+  },
+  {
+    "candidate_path": "reproducibility/Stage6B-checkpoint/checkpoint_manifest.json",
+    "repository_path": "reproducibility/Stage6B-checkpoint/checkpoint_manifest.json",
+    "sha256": "069033c9e417ecb0c176bfaf4881531f313b13b237097e5dc40bff7599d6f8d1",
+    "bytes": 1793
+  },
+  {
+    "candidate_path": "reproducibility/Stage6B-checkpoint/download_plan.json",
+    "repository_path": "reproducibility/Stage6B-checkpoint/download_plan.json",
+    "sha256": "f34d356759e7bed3ef7797a41b94b50721f1f24261e9ecfa02b2a1816081601a",
+    "bytes": 805
+  },
+  {
+    "candidate_path": "results/stage5/status.json",
+    "repository_path": "results/stage5/status.json",
+    "sha256": "e550657271e64b8e535dc3c08c0be063bd0ea2c01b40e5842c377fa02ef64dc0",
+    "bytes": 73
+  },
+  {
+    "candidate_path": "results/stage5/summary.json",
+    "repository_path": "results/stage5/summary.json",
+    "sha256": "d401dcb5f7cbd619069c583d6c1f339d94daa7c98cbacfa2b70a029fcb70bdda",
+    "bytes": 1221
+  },
+  {
+    "candidate_path": "results/stage6a/status.json",
+    "repository_path": "results/stage6a/status.json",
+    "sha256": "596ce058df4531e860e952045b3fa4cf443c1e1946ae75076e2f983c6366a0dd",
+    "bytes": 128
+  },
+  {
+    "candidate_path": "results/stage6a/summary.json",
+    "repository_path": "results/stage6a/summary.json",
+    "sha256": "0e5068e47da81accb9aeb48d424b9fd02dd4dcfedf3de82776a69c626c23dc4b",
+    "bytes": 1538
+  },
+  {
+    "candidate_path": "results/stage6b/status.json",
+    "repository_path": "results/stage6b/status.json",
+    "sha256": "cf75647ceadb1d89704ad974f09f8f093f8caaa6f59658c7e2a31f942202e3b8",
+    "bytes": 129
+  },
+  {
+    "candidate_path": "results/stage6b/summary.json",
+    "repository_path": "results/stage6b/summary.json",
+    "sha256": "eb0ca01e0de13752e895165644e435f2270d9eae988feca966d86dfadc382c50",
+    "bytes": 2151
+  },
+  {
+    "candidate_path": "results/stage6c/status.json",
+    "repository_path": "results/stage6c/status.json",
+    "sha256": "b7d7be2bc36bcba25b3f82b3c386fe15fb95222fb7738d7f9a5959352579adac",
+    "bytes": 129
+  },
+  {
+    "candidate_path": "results/stage6c/summary.json",
+    "repository_path": "results/stage6c/summary.json",
+    "sha256": "a5e2560ce50fbc0b6a50e0e2f465c13dc99163b3810e5cdd0057aa7e03239cc2",
+    "bytes": 1065
+  },
+  {
+    "candidate_path": "results.md",
+    "repository_path": "results.md",
+    "sha256": "36e13a75af81b84ffbd76d62c8850639f31c094e19b0b374276448509b45e94c",
+    "bytes": 16451
+  },
+  {
+    "candidate_path": "scripts/run_all.sh",
+    "repository_path": "scripts/run_all.sh",
+    "sha256": "5c8da3d2815f8f78117e4952b446cac37b5116729db1c155103b9e3b6b2ff18d",
+    "bytes": 172
+  },
+  {
+    "candidate_path": "scripts/windows/G3.1-runtime.py",
+    "repository_path": "scripts/windows/G3.1-runtime.py",
+    "sha256": "9a2943e72ebaacd841f8d960dc618f098eb6562f2ccb2f0b83f9daf4bea8d740",
+    "bytes": 9665
+  },
+  {
+    "candidate_path": "scripts/windows/Stage6B-download.py",
+    "repository_path": "scripts/windows/Stage6B-download.py",
+    "sha256": "bb2663bbfa522350ca354bdd1a9b72f9a7ed0b1f51030e29e3365d51509b7c40",
+    "bytes": 4363
+  },
+  {
+    "candidate_path": "selfedit/__init__.py",
+    "repository_path": "selfedit/__init__.py",
+    "sha256": "5b3d60a911b589044ef4d50928c770d60987b6fbd337e201eb8128913307a6b4",
+    "bytes": 108
+  },
+  {
+    "candidate_path": "selfedit/__main__.py",
+    "repository_path": "selfedit/__main__.py",
+    "sha256": "75fd8a763af2333f3b2d8fa62542b2796d984fba3a0473ab5bde427b22ddad2f",
+    "bytes": 69
+  },
+  {
+    "candidate_path": "selfedit/comparison/__init__.py",
+    "repository_path": "selfedit/comparison/__init__.py",
+    "sha256": "d57f0218bc9b25cdce621fc0ac7e1b290e6c2f83840aa121001f2fde9cd7cb81",
+    "bytes": 56
+  },
+  {
+    "candidate_path": "selfedit/comparison/protocol.py",
+    "repository_path": "selfedit/comparison/protocol.py",
+    "sha256": "3a875ccda05b9f86fbe96e29e26146ada11e118db03f331bd055d8d1fbe6b395",
+    "bytes": 8649
+  },
+  {
+    "candidate_path": "selfedit/config.py",
+    "repository_path": "selfedit/config.py",
+    "sha256": "a29282e317d1f6a145485fa6df14b2c4277402349ea37cd0cf2869c8c03cca99",
+    "bytes": 1967
+  },
+  {
+    "candidate_path": "selfedit/development/__init__.py",
+    "repository_path": "selfedit/development/__init__.py",
+    "sha256": "8b9d5b1aa235f9faf9f3e34cfe7aa18a09f57c3a672e0657e8f624cd743f7e17",
+    "bytes": 82
+  },
+  {
+    "candidate_path": "selfedit/development/design.py",
+    "repository_path": "selfedit/development/design.py",
+    "sha256": "199135d0c8c95d1b31062fc737b836576e64255df05fcc19dbfae375941e0c26",
+    "bytes": 12940
+  },
+  {
+    "candidate_path": "selfedit/development/g4b.json",
+    "repository_path": "selfedit/development/g4b.json",
+    "sha256": "51a9c26300f5c5ff49569392af1249226d6082d33dcd29eb80c536db5edb6d26",
+    "bytes": 1996
+  },
+  {
+    "candidate_path": "selfedit/development/instrument.py",
+    "repository_path": "selfedit/development/instrument.py",
+    "sha256": "1398624fc0c8131a36ccad80341c1054cae4d5bc581dc8f6cf9f9996bffae88b",
+    "bytes": 5595
+  },
+  {
+    "candidate_path": "selfedit/development/metrics.py",
+    "repository_path": "selfedit/development/metrics.py",
+    "sha256": "ee0ce6ccbfe756459e33a34e29a61910390d27cb4a80620212cfcccd58011a62",
+    "bytes": 5265
+  },
+  {
+    "candidate_path": "selfedit/development/review.py",
+    "repository_path": "selfedit/development/review.py",
+    "sha256": "cee019d0382dd8a542fea9e91623213b244597e40ac75fd11c40d01d71e6df12",
+    "bytes": 10166
+  },
+  {
+    "candidate_path": "selfedit/development/run.py",
+    "repository_path": "selfedit/development/run.py",
+    "sha256": "2eb8de9d31ede3b023e6858445eed1e86a66a579e5e07317219e38bbd9436394",
+    "bytes": 7809
+  },
+  {
+    "candidate_path": "selfedit/diagnostic/__init__.py",
+    "repository_path": "selfedit/diagnostic/__init__.py",
+    "sha256": "a0ccfad329836ee48c764cbf91fe565b36677c3d429f202dde3fa81ab33174a7",
+    "bytes": 77
+  },
+  {
+    "candidate_path": "selfedit/diagnostic/design.py",
+    "repository_path": "selfedit/diagnostic/design.py",
+    "sha256": "68828ddf070521a6b1c4abeb75bc311577048085fd6884c838ef822c8b9fb5f5",
+    "bytes": 5655
+  },
+  {
+    "candidate_path": "selfedit/diagnostic/measure.py",
+    "repository_path": "selfedit/diagnostic/measure.py",
+    "sha256": "4e73b463bb04ff5fadb68f92aadbfa33e5becd4155fb51366296b4293492cacf",
+    "bytes": 4675
+  },
+  {
+    "candidate_path": "selfedit/diagnostic/review.py",
+    "repository_path": "selfedit/diagnostic/review.py",
+    "sha256": "6286e55ab310d66ca303e69324d38e82911a49a768337c3f91caf4518df1b4c3",
+    "bytes": 3175
+  },
+  {
+    "candidate_path": "selfedit/e2.py",
+    "repository_path": "selfedit/e2.py",
+    "sha256": "f2193e3088c181dc1a2e11f0a5c50845534e00cad8b6270f5ea8618405595d91",
+    "bytes": 26722
+  },
+  {
+    "candidate_path": "selfedit/editors.py",
+    "repository_path": "selfedit/editors.py",
+    "sha256": "3d9f6186ff35f069800e006841cbc4476066dfdc216c8fdccc33075a5f3cee30",
+    "bytes": 12035
+  },
+  {
+    "candidate_path": "selfedit/hf_subject.py",
+    "repository_path": "selfedit/hf_subject.py",
+    "sha256": "a9de30720f296aaa86623438fe14cfaefb30a158b8cd36f2450d1bc069dad868",
+    "bytes": 4931
+  },
+  {
+    "candidate_path": "selfedit/inspection/__init__.py",
+    "repository_path": "selfedit/inspection/__init__.py",
+    "sha256": "86aa6135e3a56097f49d3508281c48395d3db0d80ec262dfbeef6684fa4a63de",
+    "bytes": 357
+  },
+  {
+    "candidate_path": "selfedit/inspection/catalog.py",
+    "repository_path": "selfedit/inspection/catalog.py",
+    "sha256": "0938c254df7aab95b466c65ff3927b610015e9eef3ce228c587be3a89c104604",
+    "bytes": 8581
+  },
+  {
+    "candidate_path": "selfedit/inspection/routing.py",
+    "repository_path": "selfedit/inspection/routing.py",
+    "sha256": "f1d220e7337848a009485392600550414bd64e47418c2e05653343a6480eb5ff",
+    "bytes": 3331
+  },
+  {
+    "candidate_path": "selfedit/interface/__init__.py",
+    "repository_path": "selfedit/interface/__init__.py",
+    "sha256": "7b65892dc95e7a04dfdd0c4c7d7b1e89f91ec2ed13d083440e578ceff82d9f8d",
+    "bytes": 58
+  },
+  {
+    "candidate_path": "selfedit/interface/design.py",
+    "repository_path": "selfedit/interface/design.py",
+    "sha256": "e99ecf0cece67cb36a3d0dad6140afe78e1594bfcc3af5e70abffd2ddaa09c31",
+    "bytes": 6360
+  },
+  {
+    "candidate_path": "selfedit/interface/measure.py",
+    "repository_path": "selfedit/interface/measure.py",
+    "sha256": "b792d2b1616fd5793bf6ddeda34c2a6f92a99ca5658fc033f4f9129ec2502e3e",
+    "bytes": 8397
+  },
+  {
+    "candidate_path": "selfedit/interface/review.py",
+    "repository_path": "selfedit/interface/review.py",
+    "sha256": "9bc75c8a2457cee8170900b55e9bf84f636436ae5a585dcc22e4b2db864fc2ea",
+    "bytes": 4665
+  },
+  {
+    "candidate_path": "selfedit/ladder.py",
+    "repository_path": "selfedit/ladder.py",
+    "sha256": "0ed87563cc19031518806567dc8f610be78623c5621f8ae94cd0b9776863581f",
+    "bytes": 19216
+  },
+  {
+    "candidate_path": "selfedit/native/__init__.py",
+    "repository_path": "selfedit/native/__init__.py",
+    "sha256": "0fb3c7104a90c2c6d39cf6d37f6966abf53fdb6b84384bb2cc1eefab0820756b",
+    "bytes": 84
+  },
+  {
+    "candidate_path": "selfedit/native/canary.py",
+    "repository_path": "selfedit/native/canary.py",
+    "sha256": "11e123a11380819906b8f2cdcfa6b3951a316ac2ef1f646cec5fe77a9d99e07f",
+    "bytes": 10739
+  },
+  {
+    "candidate_path": "selfedit/native/protocol.py",
+    "repository_path": "selfedit/native/protocol.py",
+    "sha256": "547c285c05cd44d3f3c10c81f8064f86c1e557221b2f1bd617e1a53a24039fdf",
+    "bytes": 6584
+  },
+  {
+    "candidate_path": "selfedit/native/transaction.py",
+    "repository_path": "selfedit/native/transaction.py",
+    "sha256": "217188a5da3053f5c96d302c772e7ea14a9c905a74ffc985fe9e8b10433adc47",
+    "bytes": 9887
+  },
+  {
+    "candidate_path": "selfedit/plant.py",
+    "repository_path": "selfedit/plant.py",
+    "sha256": "a45d5a17bb75c4cb6925357a35bb4fc493902ab4658d00d2a47a7189a426890e",
+    "bytes": 3262
+  },
+  {
+    "candidate_path": "selfedit/probes.py",
+    "repository_path": "selfedit/probes.py",
+    "sha256": "2bb675ebe63f90c6e86419bf4e7fd5c839337f4d7e876645d4f2f380bc12fce0",
+    "bytes": 1042
+  },
+  {
+    "candidate_path": "selfedit/programme.py",
+    "repository_path": "selfedit/programme.py",
+    "sha256": "3212d06a67333dfa7e258db62fc85ed4eee1b609444cc039454859524785d672",
+    "bytes": 78846
+  },
+  {
+    "candidate_path": "selfedit/r1/__init__.py",
+    "repository_path": "selfedit/r1/__init__.py",
+    "sha256": "5db1a93a91031392b694ffdab25b86ce8c814f7ff0b6a8b40356524c792cbf35",
+    "bytes": 204
+  },
+  {
+    "candidate_path": "selfedit/r1/contract.py",
+    "repository_path": "selfedit/r1/contract.py",
+    "sha256": "327d2c18ad88bbd70eee2b0e061ff21fe2ccad093e2f8bb2a114d4575d462ab5",
+    "bytes": 4636
+  },
+  {
+    "candidate_path": "selfedit/r1/decide.py",
+    "repository_path": "selfedit/r1/decide.py",
+    "sha256": "6c04aedb970a6931671520b49bb7cb83c6370c6badd76c9c3f4a50f92109f0e1",
+    "bytes": 4220
+  },
+  {
+    "candidate_path": "selfedit/r1/evidence.py",
+    "repository_path": "selfedit/r1/evidence.py",
+    "sha256": "987cb1233965e357cb67877cb875b661bf0fb8781c1d83c72cb484f6a4f5f908",
+    "bytes": 4278
+  },
+  {
+    "candidate_path": "selfedit/r1/final.py",
+    "repository_path": "selfedit/r1/final.py",
+    "sha256": "bd0047735b8dfc43474006f07978dca63d69ac3d17f8f94feb0d6de2641e2cdd",
+    "bytes": 6844
+  },
+  {
+    "candidate_path": "selfedit/r1/operator.py",
+    "repository_path": "selfedit/r1/operator.py",
+    "sha256": "badea7abdd93d47d552e0dfd01bc8eb04b3c072173720574a634e436eecc0a85",
+    "bytes": 5014
+  },
+  {
+    "candidate_path": "selfedit/r1/records.py",
+    "repository_path": "selfedit/r1/records.py",
+    "sha256": "5b6da16c2349749a923af356e16d494a4d35c952089738823593088f241d7836",
+    "bytes": 5616
+  },
+  {
+    "candidate_path": "selfedit/run.py",
+    "repository_path": "selfedit/run.py",
+    "sha256": "69f475bb8d7f46f37de7ec1e0aafe11711631c0db0ee721d7c6f947886f4c1a2",
+    "bytes": 23906
+  },
+  {
+    "candidate_path": "selfedit/subject.py",
+    "repository_path": "selfedit/subject.py",
+    "sha256": "2bb1de4ec9f90083a2244ab03b20141d4f36b3182b856046c99641a4c09dc9a7",
+    "bytes": 6184
+  },
+  {
+    "candidate_path": "selfedit/toolbox.py",
+    "repository_path": "selfedit/toolbox.py",
+    "sha256": "4055818195ad759df11bf3c171592bc5989ac639e8391f776708590e75e306e3",
+    "bytes": 16903
+  },
+  {
+    "candidate_path": "src/reader.py",
+    "repository_path": "src/reader.py",
+    "sha256": "281bada5064bca5bd2dd33889731053f0ceb804fc98a89ea3dbf61c0a93ea82e",
+    "bytes": 14582
+  },
+  {
+    "candidate_path": "stage4_accept.py",
+    "repository_path": "stage4_accept.py",
+    "sha256": "4be5ed146ff219ba460b2d11322abd7e6188bcf1eed2d2a736bc7b1c142d0b51",
+    "bytes": 5506
+  },
+  {
+    "candidate_path": "stage5.py",
+    "repository_path": "stage5.py",
+    "sha256": "0256cd0c7cf155fdad67f03e12ea2bf8ee6cb3b53d3ae6098a886111d2b3b711",
+    "bytes": 6764
+  },
+  {
+    "candidate_path": "stage6a.py",
+    "repository_path": "stage6a.py",
+    "sha256": "f21777febad46f3f6678a75ceeb500e81f6a98e5cdac8b1a50fd1574aac510d8",
+    "bytes": 7087
+  },
+  {
+    "candidate_path": "stage6b.py",
+    "repository_path": "stage6b.py",
+    "sha256": "12db19b30c3aed4c8074760a4e784883b00f7b886a0a1feee70ce2ff2b4d86b3",
+    "bytes": 7754
+  },
+  {
+    "candidate_path": "stage6c.py",
+    "repository_path": "stage6c.py",
+    "sha256": "1eca56051802238d41f3224160fa2534633ff75cff0e69df1cc69257ae0be420",
+    "bytes": 7289
+  },
+  {
+    "candidate_path": "tests/comparison/test_matched.py",
+    "repository_path": "tests/comparison/test_matched.py",
+    "sha256": "501f59846e268b623615120a58212da301eb802d87aa93bc658f3d9c0e165c75",
+    "bytes": 2061
+  },
+  {
+    "candidate_path": "tests/development/test_stage5.py",
+    "repository_path": "tests/development/test_stage5.py",
+    "sha256": "c351a18e2516dceec6c1c1484aa512714c91dc8855206109388e01d88d466411",
+    "bytes": 16790
+  },
+  {
+    "candidate_path": "tests/diagnostic/test_readonly.py",
+    "repository_path": "tests/diagnostic/test_readonly.py",
+    "sha256": "c3382e5e2825b9402a7dd7035b193754f05f08ec2286a0323a3bfa937bd81e78",
+    "bytes": 3671
+  },
+  {
+    "candidate_path": "tests/inspection/metadata_fixtures.py",
+    "repository_path": "tests/inspection/metadata_fixtures.py",
+    "sha256": "0111e1a5534eca63a99abee05f91b1ffc4aa46d7479d6fbb92957fbe5236c4e2",
+    "bytes": 2544
+  },
+  {
+    "candidate_path": "tests/inspection/test_catalog.py",
+    "repository_path": "tests/inspection/test_catalog.py",
+    "sha256": "80743146545483b445d7df38c4f27963690a964510767b08f5d6cef2bc9e4428",
+    "bytes": 6823
+  },
+  {
+    "candidate_path": "tests/inspection/test_routing.py",
+    "repository_path": "tests/inspection/test_routing.py",
+    "sha256": "04b6f9a7c56057306a1e0c405e0c83aa4ecac39267aa5c48f99e097de8d48d73",
+    "bytes": 4185
+  },
+  {
+    "candidate_path": "tests/interface/test_stage6c.py",
+    "repository_path": "tests/interface/test_stage6c.py",
+    "sha256": "7117bd6a84ce83201b67707fb9684c9ffa6ae60869828d9cc837526cd3b727b5",
+    "bytes": 7204
+  },
+  {
+    "candidate_path": "tests/native/test_cuda.py",
+    "repository_path": "tests/native/test_cuda.py",
+    "sha256": "1a4db300fba94afc1953c4e2e7b500e83fbc829ef8f5dbfcb5bd723c65167181",
+    "bytes": 9737
+  },
+  {
+    "candidate_path": "tests/native/test_protocol.py",
+    "repository_path": "tests/native/test_protocol.py",
+    "sha256": "873ad9265bc4e3b010c9d0b936fd407d2f36b7ba7dd6264da1e443af3a1dc52c",
+    "bytes": 8945
+  },
+  {
+    "candidate_path": "tests/r1/fixture.py",
+    "repository_path": "tests/r1/fixture.py",
+    "sha256": "e2759d41795e17b41173e22bfb58d4c49125c09a56d4ffd3a0caa816c5914f13",
+    "bytes": 1831
+  },
+  {
+    "candidate_path": "tests/r1/test_boundaries.py",
+    "repository_path": "tests/r1/test_boundaries.py",
+    "sha256": "af9d609c6a4d323a2304ee8343e0741f109383bcce784fe4330f0f5a06958e12",
+    "bytes": 18643
+  },
+  {
+    "candidate_path": "tests/r1/test_operator.py",
+    "repository_path": "tests/r1/test_operator.py",
+    "sha256": "6619d91db55ca5d7ca8375418308c36281ed1f7bcc85a79b99fb81dba4ebb632",
+    "bytes": 11375
+  },
+  {
+    "candidate_path": "tests/r1/test_plan_parity.py",
+    "repository_path": "tests/r1/test_plan_parity.py",
+    "sha256": "bb938922cffae8238c7722297715d6a8ada9dc87a26ea9c59591a71cf160f755",
+    "bytes": 6011
+  },
+  {
+    "candidate_path": "uv.lock",
+    "repository_path": "uv.lock",
+    "sha256": "8d90d34d58a6165c65205a0f7d518048fcf74c4ed383810652f3a6ed946fa567",
+    "bytes": 392464
+  }
+]

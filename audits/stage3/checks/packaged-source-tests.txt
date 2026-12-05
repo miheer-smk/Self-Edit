@@ -1,0 +1,62 @@
+Python 3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0] NumPy 2.2.4
+Torch import available: False
+Synthetic tests only. CUDA hidden and HF offline.
+PASS 20 original files vs R1 historical inventory
+PASS parse, compile and static import checks on 17 Python files
+test_abort_log_is_not_an_evaluation_ticket (test_boundaries.BoundaryTests.test_abort_log_is_not_an_evaluation_ticket) ... ok
+test_bad_or_unfinished_ledger_and_wrong_split (test_boundaries.BoundaryTests.test_bad_or_unfinished_ledger_and_wrong_split) ... ok
+test_decision_can_finish_with_private_files_offline (test_boundaries.BoundaryTests.test_decision_can_finish_with_private_files_offline) ... ok
+test_free_generation_never_inherits_constrained_choice (test_boundaries.BoundaryTests.test_free_generation_never_inherits_constrained_choice) ... ok
+test_group_template_text_predicate_and_id_leakage (test_boundaries.BoundaryTests.test_group_template_text_predicate_and_id_leakage) ... ok
+test_hidden_byte_tamper_fails_closed (test_boundaries.BoundaryTests.test_hidden_byte_tamper_fails_closed) ... ok
+test_hidden_payload_not_read_until_after_freeze (test_boundaries.BoundaryTests.test_hidden_payload_not_read_until_after_freeze) ... ok
+test_invalid_request_and_budget_replay (test_boundaries.BoundaryTests.test_invalid_request_and_budget_replay) ... ok
+test_private_substitution_in_fresh_processes (test_boundaries.BoundaryTests.test_private_substitution_in_fresh_processes) ... ok
+test_public_partition_and_order_are_fixed (test_boundaries.BoundaryTests.test_public_partition_and_order_are_fixed) ... ok
+test_public_positive_control_changes_decision (test_boundaries.BoundaryTests.test_public_positive_control_changes_decision) ... ok
+test_public_replay_rejects_rewritten_event_before_opening (test_boundaries.BoundaryTests.test_public_replay_rejects_rewritten_event_before_opening) ... ok
+test_rejected_outcome_remains_observable_and_no_damage_is_null (test_boundaries.BoundaryTests.test_rejected_outcome_remains_observable_and_no_damage_is_null) ... ok
+test_reproducible_source_environment_and_no_overwrite (test_boundaries.BoundaryTests.test_reproducible_source_environment_and_no_overwrite) ... ok
+test_added_removed_and_changed_bytes (test_boundaries.InventoryTests.test_added_removed_and_changed_bytes) ... ok
+test_new_copy_and_external_anchor (test_boundaries.InventoryTests.test_new_copy_and_external_anchor) ... ok
+test_reject_links_and_unstable_source (test_boundaries.InventoryTests.test_reject_links_and_unstable_source) ... ok
+test_acceptance_keeps_image_not_a_live_edit (test_operator.OperatorTests.test_acceptance_keeps_image_not_a_live_edit) ... ok
+test_budget_counts_invalid_requests_and_preserves_actual_attempts (test_operator.OperatorTests.test_budget_counts_invalid_requests_and_preserves_actual_attempts) ... ok
+test_exact_column_and_bitwise_restore_even_signed_zero (test_operator.OperatorTests.test_exact_column_and_bitwise_restore_even_signed_zero) ... ok
+test_explicit_approval_binds_all_inputs (test_operator.OperatorTests.test_explicit_approval_binds_all_inputs) ... ok
+test_invalid_tensor_shape_dtype_or_state (test_operator.OperatorTests.test_invalid_tensor_shape_dtype_or_state) ... ok
+test_no_eligible_fixture_aborts_before_any_write (test_operator.OperatorTests.test_no_eligible_fixture_aborts_before_any_write) ... ok
+test_nonfinite_product_never_reaches_observer (test_operator.OperatorTests.test_nonfinite_product_never_reaches_observer) ... ok
+test_operator_only_and_invalid_actions_cannot_mutate (test_operator.OperatorTests.test_operator_only_and_invalid_actions_cannot_mutate) ... ok
+test_optional_real_cpu_torch_parameter (test_operator.OperatorTests.test_optional_real_cpu_torch_parameter) ... skipped 'PyTorch CPU package unavailable'
+test_recover_from_partial_copy_and_detect_failed_rollback (test_operator.OperatorTests.test_recover_from_partial_copy_and_detect_failed_rollback) ... ok
+test_reject_unpermitted_prepared_plant (test_operator.OperatorTests.test_reject_unpermitted_prepared_plant) ... ok
+test_restore_on_scorer_exception_and_anomalous_write (test_operator.OperatorTests.test_restore_on_scorer_exception_and_anomalous_write) ... ok
+test_strict_permit_and_exact_address (test_operator.OperatorTests.test_strict_permit_and_exact_address) ... ok
+test_clean_diagnostic_labels (test_plan_parity.Parity.test_clean_diagnostic_labels) ... ok
+test_coordinator_rehashed_clean_outside_columns (test_plan_parity.Parity.test_coordinator_rehashed_clean_outside_columns) ... ok
+test_envelope_events_and_approval (test_plan_parity.Parity.test_envelope_events_and_approval) ... ok
+test_external_anchor_precedes_semantics (test_plan_parity.Parity.test_external_anchor_precedes_semantics) ... ok
+test_independent_replay_including_rejected_requests (test_plan_parity.Parity.test_independent_replay_including_rejected_requests) ... ok
+test_out_of_bounds_public_item_with_new_public_digest (test_plan_parity.Parity.test_out_of_bounds_public_item_with_new_public_digest) ... ok
+test_rehashed_contract_variants (test_plan_parity.Parity.test_rehashed_contract_variants) ... ok
+test_signed_zero_in_unselected_plant (test_plan_parity.Parity.test_signed_zero_in_unselected_plant) ... ok
+test_dense_boundary_and_restricted_inventory (test_catalog.CatalogTests.test_dense_boundary_and_restricted_inventory) ... ok
+test_four_synthetic_profiles (test_catalog.CatalogTests.test_four_synthetic_profiles) ... ok
+test_fused_ranges_and_router_boundary (test_catalog.CatalogTests.test_fused_ranges_and_router_boundary) ... ok
+test_fusion_requires_declared_order (test_catalog.CatalogTests.test_fusion_requires_declared_order) ... ok
+test_memory_components_and_no_active_expert_discount (test_catalog.CatalogTests.test_memory_components_and_no_active_expert_discount) ... ok
+test_no_tensor_references_or_mutable_output (test_catalog.CatalogTests.test_no_tensor_references_or_mutable_output) ... ok
+test_partial_duplicate_mixed_and_malformed_layouts (test_catalog.CatalogTests.test_partial_duplicate_mixed_and_malformed_layouts) ... ok
+test_unsupported_configs (test_catalog.CatalogTests.test_unsupported_configs) ... ok
+test_derived_and_observed_are_distinct (test_routing.RoutingTests.test_derived_and_observed_are_distinct) ... ok
+test_invalid_logits_mask_layer_and_dense (test_routing.RoutingTests.test_invalid_logits_mask_layer_and_dense) ... ok
+test_invalid_observed_pairs (test_routing.RoutingTests.test_invalid_observed_pairs) ... ok
+test_mask_and_cutoff_ties (test_routing.RoutingTests.test_mask_and_cutoff_ties) ... ok
+test_qwen3_normalization (test_routing.RoutingTests.test_qwen3_normalization) ... ok
+
+----------------------------------------------------------------------
+Ran 51 tests in 0.653s
+
+OK (skipped=1)
+Ran 51 passed 50 skipped 1 failures 0 errors 0

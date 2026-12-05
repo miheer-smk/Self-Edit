@@ -1,0 +1,35 @@
+{
+  "files": {
+    "config.json": {
+      "bytes": 660,
+      "lfs_sha256": null
+    },
+    "generation_config.json": {
+      "bytes": 242,
+      "lfs_sha256": null
+    },
+    "merges.txt": {
+      "bytes": 1671839,
+      "lfs_sha256": null
+    },
+    "model.safetensors": {
+      "bytes": 3087467144,
+      "lfs_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee"
+    },
+    "tokenizer.json": {
+      "bytes": 7031645,
+      "lfs_sha256": null
+    },
+    "tokenizer_config.json": {
+      "bytes": 7305,
+      "lfs_sha256": null
+    },
+    "vocab.json": {
+      "bytes": 2776833,
+      "lfs_sha256": null
+    }
+  },
+  "license": "apache-2.0",
+  "repository": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+}

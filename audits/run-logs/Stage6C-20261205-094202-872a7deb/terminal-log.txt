@@ -1,0 +1,172 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261205094202
+Username: LAPTOP-7QEJ024H\Miheer
+RunAs User: LAPTOP-7QEJ024H\Miheer
+Configuration Name: 
+Machine: LAPTOP-7QEJ024H (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 13252
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is E:\SELF-EDIT-Dev\Stage6C-20261205-094202-872a7deb\terminal-log.txt
+
+===== ISOLATED EXTRACTION =====
+Python: E:\SELF-EDIT-Dev\.venv\Scripts\python.exe
+Runner: E:\SELF-EDIT-Dev\Stage6C-20261205-094202-872a7deb\SELF-EDIT_Stage5\stage6c.py
+Evidence: E:\SELF-EDIT-Dev\evidence\SELF-EDIT-Stage6C-interface24-v1
+
+===== REASONING INTERFACE INVESTIGATION =====
+Model: Qwen2.5-1.5B-Instruct
+24 fresh numerical panels.
+Five reasoning approaches.
+Maximum 2568 forward calls.
+Zero weight modifications.
+No checkpoint downloads.
+
+IMPORTANT:
+Copy the ENTIRE approval line printed below,
+including its 64-character SHA-256 digest.
+
+
+===== VERIFYING COMPLETION =====
+
+===== ACTUAL SCIENTIFIC RESULTS =====
+
+Method      Correct Accuracy_pct Invalid Conflict Calls
+------      ------- ------------ ------- -------- -----
+direct      6/24              25       0 3/12        24
+reason      0/24               0      24 0/12      2304
+pairwise    2/24            8.33      10 1/12       144
+permutation 6/24              25       1 3/12        96
+assisted    10/24          41.67       0 5/12        24
+
+
+
+===== COMPLETE EXPERIMENTAL RECORD =====
+{
+    "assisted_ties":  1,
+    "cases":  24,
+    "controls":  {
+                     "additive":  12,
+                     "multiplicative":  24,
+                     "uniform_expected":  6
+                 },
+    "direct_ties":  4,
+    "forward_calls":  2568,
+    "methods":  {
+                    "assisted":  {
+                                     "by_group":  {
+                                                      "agreement":  5,
+                                                      "conflict":  5
+                                                  },
+                                     "calls":  24,
+                                     "hits":  10,
+                                     "invalid":  0,
+                                     "paired_vs_direct":  {
+                                                              "00":  11,
+                                                              "01":  7,
+                                                              "10":  3,
+                                                              "11":  3
+                                                          },
+                                     "processed_tokens":  2040
+                                 },
+                    "direct":  {
+                                   "by_group":  {
+                                                    "agreement":  3,
+                                                    "conflict":  3
+                                                },
+                                   "calls":  24,
+                                   "hits":  6,
+                                   "invalid":  0,
+                                   "paired_vs_direct":  {
+                                                            "00":  18,
+                                                            "11":  6
+                                                        },
+                                   "processed_tokens":  2533
+                               },
+                    "pairwise":  {
+                                     "by_group":  {
+                                                      "agreement":  1,
+                                                      "conflict":  1
+                                                  },
+                                     "calls":  144,
+                                     "hits":  2,
+                                     "invalid":  10,
+                                     "paired_vs_direct":  {
+                                                              "00":  16,
+                                                              "01":  2,
+                                                              "10":  6
+                                                          },
+                                     "processed_tokens":  12639
+                                 },
+                    "permutation":  {
+                                        "by_group":  {
+                                                         "agreement":  3,
+                                                         "conflict":  3
+                                                     },
+                                        "calls":  96,
+                                        "hits":  6,
+                                        "invalid":  1,
+                                        "paired_vs_direct":  {
+                                                                 "00":  15,
+                                                                 "01":  3,
+                                                                 "10":  3,
+                                                                 "11":  3
+                                                             },
+                                        "processed_tokens":  10132
+                                    },
+                    "reason":  {
+                                   "by_group":  {
+                                                    "agreement":  0,
+                                                    "conflict":  0
+                                                },
+                                   "calls":  2304,
+                                   "hits":  0,
+                                   "invalid":  24,
+                                   "paired_vs_direct":  {
+                                                            "00":  18,
+                                                            "10":  6
+                                                        },
+                                   "processed_tokens":  403296
+                               }
+                },
+    "pair_ties":  6,
+    "permutation_all_same":  5,
+    "permutation_view_ties":  8,
+    "processed_tokens":  428107,
+    "reason_stop":  {
+                        "limit":  24
+                    },
+    "stage":  "6C-development-only"
+}
+{
+    "calls":  2568,
+    "cases":  24,
+    "peak_allocated":  3138175488,
+    "peak_reserved":  3177185280,
+    "seconds":  409.6800510000903,
+    "status":  "complete"
+}
+
+===== PACKAGING EVIDENCE =====
+Plan SHA-256: a0649b869b3a300556ff10b0d8d9beb9f2589c973ba7b5f9f246ff0a9f5b2517
+Manifest SHA-256: 446df8a88cc3cf31f0c40ee15c4ea8947a0e6d17bad8981b0ee757817e32ed5b
+Evidence ZIP SHA-256: f2bf17e5c544dc331a3ae967b859d599059217ebb83f415bbde9af4a84080e3a
+Evidence ZIP: E:\SELF-EDIT-Dev\Stage6C-20261205-094202-872a7deb\SELF-EDIT_Stage6C_Evidence.zip
+
+========== STAGE 6C COMPLETE ==========
+All 24 development panels completed.
+Original model weights preserved.
+STOP FOR COORDINATOR ANALYSIS.
+**********************
+Windows PowerShell transcript end
+End time: 20261205095041
+**********************

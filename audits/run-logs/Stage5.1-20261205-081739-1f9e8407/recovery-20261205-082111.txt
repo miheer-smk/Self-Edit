@@ -1,0 +1,38 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261205082111
+Username: LAPTOP-7QEJ024H\Miheer
+RunAs User: LAPTOP-7QEJ024H\Miheer
+Configuration Name: 
+Machine: LAPTOP-7QEJ024H (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 13252
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is E:\SELF-EDIT-Dev\Stage5.1-20261205-081739-1f9e8407\recovery-20261205-082111.txt
+
+
+===== EXPERIMENTAL RESULTS =====
+{"case_seconds":79.15407529962249,"cases":24,"effects":{"logits_only":24},"forward_calls":288,"peak_allocated":1037030912,"peak_reserved":1040187392,"processed_input_tokens":23370,"stage":"development_only","target_fixed_in_shuffle":8,"truth_vs_shuffle_discordance":{"00":17,"10":2,"11":5},"views":{"alternate":{"constrained_hits":3,"control_hits":{"first_row":6,"fixed_A":6,"log_deviation":24,"maximum":12,"minimum":12},"free_hits":null,"invalid":null,"ties":2},"clean_table":{"constrained_hits":5,"control_hits":{"first_row":6,"fixed_A":6,"log_deviation":24,"maximum":12,"minimum":12},"free_hits":null,"invalid":null,"ties":6},"mask":{"constrained_hits":4,"control_hits":{"first_row":6,"fixed_A":6},"free_hits":4,"invalid":0,"ties":2},"shuffle":{"constrained_hits":5,"control_hits":{"first_row":6,"fixed_A":6,"log_deviation":8,"maximum":9,"minimum":4},"free_hits":5,"invalid":0,"ties":4},"trace":{"constrained_hits":3,"control_hits":{"copy_prior":3,"first_row":6,"fixed_A":6,"log_deviation":24,"maximum":12,"minimum":12},"free_hits":null,"invalid":null,"ties":0},"truth":{"constrained_hits":7,"control_hits":{"first_row":6,"fixed_A":6,"log_deviation":24,"maximum":12,"minimum":12},"free_hits":7,"invalid":0,"ties":5}}}
+{"calls":288,"cases":24,"seconds":89.80243489984423,"status":"complete"}
+
+===== EVIDENCE HASHES =====
+
+Algorithm       Hash                                                                   Path
+---------       ----                                                                   ----
+SHA256          D57500500D9035A014448A531F195DF6E6AB93850400AB9A307C4C73716C22B0       E:\SELF-EDIT-Dev\evidence\SEL...
+SHA256          76EB7309AF383262BF392BD9B3DC9E6A978B55C4038A05DE39DDC7CDBFF2F092       E:\SELF-EDIT-Dev\evidence\SEL...
+SHA256          E50A62EA12BBE4C0EE4992E2BCC3AD634C5D92D5643F3DC3DA82606B5996E302       E:\SELF-EDIT-Dev\Stage5.1-202...
+Evidence ZIP: E:\SELF-EDIT-Dev\Stage5.1-20261205-081739-1f9e8407\SELF-EDIT_Stage5_Development_Evidence.zip
+========== STAGE 5.1 COMPLETE ==========
+**********************
+Windows PowerShell transcript end
+End time: 20261205082345
+**********************

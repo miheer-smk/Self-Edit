@@ -1,0 +1,283 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261205085835
+Username: LAPTOP-7QEJ024H\Miheer
+RunAs User: LAPTOP-7QEJ024H\Miheer
+Configuration Name: 
+Machine: LAPTOP-7QEJ024H (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 13252
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is E:\SELF-EDIT-Dev\Stage6B-20261205-085701-9ebd09f8\recovery-20261205-085835.txt
+
+
+===== MATCHED SCIENTIFIC RESULTS =====
+
+
+===== EVIDENCE HASHES =====
+Condition Qwen_0_5B Qwen_1_5B Delta_pp
+--------- --------- --------- --------
+compare   15/48     20/48        10.42
+raw       13/48     12/48        -2.08
+alternate 10/48     15/48        10.42
+assisted  16/48     22/48         12.5
+mask      15/48     8/48        -14.58
+relabel   8/48      14/48         12.5
+{
+    "cases":  48,
+    "comparison":  {
+                       "alternate":  {
+                                         "delta_hits":  5,
+                                         "large_hits":  15,
+                                         "paired":  {
+                                                        "00":  29,
+                                                        "01":  9,
+                                                        "10":  4,
+                                                        "11":  6
+                                                    },
+                                         "small_hits":  10
+                                     },
+                       "assisted":  {
+                                        "delta_hits":  6,
+                                        "large_hits":  22,
+                                        "paired":  {
+                                                       "00":  20,
+                                                       "01":  12,
+                                                       "10":  6,
+                                                       "11":  10
+                                                   },
+                                        "small_hits":  16
+                                    },
+                       "compare":  {
+                                       "delta_hits":  5,
+                                       "large_hits":  20,
+                                       "paired":  {
+                                                      "00":  19,
+                                                      "01":  14,
+                                                      "10":  9,
+                                                      "11":  6
+                                                  },
+                                       "small_hits":  15
+                                   },
+                       "mask":  {
+                                    "delta_hits":  -7,
+                                    "large_hits":  8,
+                                    "paired":  {
+                                                   "00":  28,
+                                                   "01":  5,
+                                                   "10":  12,
+                                                   "11":  3
+                                               },
+                                    "small_hits":  15
+                                },
+                       "raw":  {
+                                   "delta_hits":  -1,
+                                   "large_hits":  12,
+                                   "paired":  {
+                                                  "00":  25,
+                                                  "01":  10,
+                                                  "10":  11,
+                                                  "11":  2
+                                              },
+                                   "small_hits":  13
+                               },
+                       "relabel":  {
+                                       "delta_hits":  6,
+                                       "large_hits":  14,
+                                       "paired":  {
+                                                      "00":  28,
+                                                      "01":  12,
+                                                      "10":  6,
+                                                      "11":  2
+                                                  },
+                                       "small_hits":  8
+                                   }
+                   },
+    "forward_calls":  336,
+    "processed_tokens":  31048,
+    "raw_by_group":  {
+                         "0":  2,
+                         "1":  4,
+                         "2":  3,
+                         "3":  3
+                     },
+    "raw_vs_view":  {
+                        "alternate":  {
+                                          "00":  28,
+                                          "01":  8,
+                                          "10":  5,
+                                          "11":  7
+                                      },
+                        "assisted":  {
+                                         "00":  22,
+                                         "01":  14,
+                                         "10":  4,
+                                         "11":  8
+                                     },
+                        "compare":  {
+                                        "00":  22,
+                                        "01":  14,
+                                        "10":  6,
+                                        "11":  6
+                                    },
+                        "mask":  {
+                                     "00":  32,
+                                     "01":  4,
+                                     "10":  8,
+                                     "11":  4
+                                 },
+                        "relabel":  {
+                                        "00":  26,
+                                        "01":  10,
+                                        "10":  8,
+                                        "11":  4
+                                    }
+                    },
+    "same_physical_row":  {
+                              "alternate":  22,
+                              "assisted":  20,
+                              "relabel":  9
+                          },
+    "stage":  "6B-development-only",
+    "views":  {
+                  "alternate":  {
+                                    "controls":  {
+                                                     "additive":  42,
+                                                     "first_row":  12,
+                                                     "fixed_A":  12,
+                                                     "maximum":  24,
+                                                     "minimum":  24,
+                                                     "multiplicative":  48
+                                                 },
+                                    "free_hits":  null,
+                                    "hits":  15,
+                                    "invalid":  null,
+                                    "labels":  {
+                                                   "A":  11,
+                                                   "B":  4,
+                                                   "C":  27,
+                                                   "D":  6
+                                               },
+                                    "ties":  1
+                                },
+                  "assisted":  {
+                                   "controls":  {
+                                                    "feature_max":  48,
+                                                    "first_row":  12,
+                                                    "fixed_A":  12
+                                                },
+                                   "free_hits":  null,
+                                   "hits":  22,
+                                   "invalid":  null,
+                                   "labels":  {
+                                                  "A":  7,
+                                                  "B":  4,
+                                                  "C":  21,
+                                                  "D":  16
+                                              },
+                                   "ties":  1
+                               },
+                  "compare":  {
+                                  "controls":  {
+                                                   "additive":  42,
+                                                   "direction_rule":  48,
+                                                   "first_row":  12,
+                                                   "fixed_A":  12,
+                                                   "maximum":  24,
+                                                   "minimum":  24,
+                                                   "multiplicative":  48
+                                               },
+                                  "free_hits":  null,
+                                  "hits":  20,
+                                  "invalid":  null,
+                                  "labels":  {
+                                                 "A":  15,
+                                                 "B":  14,
+                                                 "C":  8,
+                                                 "D":  11
+                                             },
+                                  "ties":  1
+                              },
+                  "mask":  {
+                               "controls":  {
+                                                "first_row":  12,
+                                                "fixed_A":  12
+                                            },
+                               "free_hits":  null,
+                               "hits":  8,
+                               "invalid":  null,
+                               "labels":  {
+                                              "A":  5,
+                                              "B":  14,
+                                              "C":  17,
+                                              "D":  12
+                                          },
+                               "ties":  2
+                           },
+                  "raw":  {
+                              "controls":  {
+                                               "additive":  42,
+                                               "first_row":  12,
+                                               "fixed_A":  12,
+                                               "maximum":  24,
+                                               "minimum":  24,
+                                               "multiplicative":  48
+                                           },
+                              "free_hits":  12,
+                              "hits":  12,
+                              "invalid":  0,
+                              "labels":  {
+                                             "A":  9,
+                                             "B":  8,
+                                             "C":  25,
+                                             "D":  6
+                                         },
+                              "ties":  3
+                          },
+                  "relabel":  {
+                                  "controls":  {
+                                                   "additive":  42,
+                                                   "first_row":  12,
+                                                   "fixed_A":  9,
+                                                   "maximum":  24,
+                                                   "minimum":  24,
+                                                   "multiplicative":  48
+                                               },
+                                  "free_hits":  null,
+                                  "hits":  14,
+                                  "invalid":  null,
+                                  "labels":  {
+                                                 "A":  12,
+                                                 "B":  6,
+                                                 "C":  25,
+                                                 "D":  5
+                                             },
+                                  "ties":  2
+                              }
+              }
+}
+{
+    "calls":  336,
+    "cases":  48,
+    "peak_allocated":  3129672192,
+    "peak_reserved":  3152019456,
+    "seconds":  36.731662600068375,
+    "status":  "complete"
+}
+
+
+
+Evidence ZIP: E:\SELF-EDIT-Dev\Stage6B-20261205-085701-9ebd09f8\SELF-EDIT_Stage6B_Evidence.zip
+========== STAGE 6B COMPLETE ==========
+**********************
+Windows PowerShell transcript end
+End time: 20261205090010
+**********************

@@ -1,0 +1,35 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261205085701
+Username: LAPTOP-7QEJ024H\Miheer
+RunAs User: LAPTOP-7QEJ024H\Miheer
+Configuration Name: 
+Machine: LAPTOP-7QEJ024H (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 13252
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is E:\SELF-EDIT-Dev\Stage6B-20261205-085701-9ebd09f8\terminal-log.txt
+
+===== ISOLATED EXTRACTION =====
+Python: E:\SELF-EDIT-Dev\.venv\Scripts\python.exe
+Runner: E:\SELF-EDIT-Dev\Stage6B-20261205-085701-9ebd09f8\SELF-EDIT_Stage5\stage6b.py
+Evidence: E:\SELF-EDIT-Dev\evidence\SELF-EDIT-Stage6B-matched48-v1
+
+===== MATCHED MODEL COMPARISON =====
+Reference: Qwen2.5-0.5B-Instruct
+Candidate: Qwen2.5-1.5B-Instruct
+48 identical panels; no weight changes.
+Only the 1.5B model will be loaded.
+
+**********************
+Windows PowerShell transcript end
+End time: 20261205085748
+**********************

@@ -1,0 +1,221 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261205083827
+Username: LAPTOP-7QEJ024H\Miheer
+RunAs User: LAPTOP-7QEJ024H\Miheer
+Configuration Name: 
+Machine: LAPTOP-7QEJ024H (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 13252
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is E:\SELF-EDIT-Dev\Stage6A-20261205-083827-4f32fcde\terminal-log.txt
+
+===== ISOLATED EXTRACTION =====
+Python: E:\SELF-EDIT-Dev\.venv\Scripts\python.exe
+Runner: E:\SELF-EDIT-Dev\Stage6A-20261205-083827-4f32fcde\SELF-EDIT_Stage5\stage6a.py
+Evidence: E:\SELF-EDIT-Dev\evidence\SELF-EDIT-Stage6A-readonly48-v1
+
+===== EXPECTED APPROVAL PHRASE =====
+APPROVE READONLY48 5e743f83ec5c27ac96991242b918bf0b2cab4f721ef6ec8b8d4fd5ac803bbc40
+
+===== STARTING READ-ONLY DIAGNOSTICS =====
+
+
+===== VERIFYING COMPLETION =====
+
+===== ACTUAL EXPERIMENTAL RESULTS =====
+{
+    "cases":  48,
+    "forward_calls":  336,
+    "processed_tokens":  31048,
+    "raw_by_group":  {
+                         "0":  4,
+                         "1":  3,
+                         "2":  3,
+                         "3":  3
+                     },
+    "raw_vs_view":  {
+                        "alternate":  {
+                                          "00":  33,
+                                          "01":  2,
+                                          "10":  5,
+                                          "11":  8
+                                      },
+                        "assisted":  {
+                                         "00":  22,
+                                         "01":  13,
+                                         "10":  10,
+                                         "11":  3
+                                     },
+                        "compare":  {
+                                        "00":  22,
+                                        "01":  13,
+                                        "10":  11,
+                                        "11":  2
+                                    },
+                        "mask":  {
+                                     "00":  23,
+                                     "01":  12,
+                                     "10":  10,
+                                     "11":  3
+                                 },
+                        "relabel":  {
+                                        "00":  31,
+                                        "01":  4,
+                                        "10":  9,
+                                        "11":  4
+                                    }
+                    },
+    "same_physical_row":  {
+                              "alternate":  32,
+                              "assisted":  11,
+                              "relabel":  18
+                          },
+    "stage":  "6A-development-only",
+    "views":  {
+                  "alternate":  {
+                                    "controls":  {
+                                                     "additive":  42,
+                                                     "first_row":  12,
+                                                     "fixed_A":  12,
+                                                     "maximum":  24,
+                                                     "minimum":  24,
+                                                     "multiplicative":  48
+                                                 },
+                                    "free_hits":  null,
+                                    "hits":  10,
+                                    "invalid":  null,
+                                    "labels":  {
+                                                   "A":  15,
+                                                   "B":  4,
+                                                   "C":  8,
+                                                   "D":  21
+                                               },
+                                    "ties":  8
+                                },
+                  "assisted":  {
+                                   "controls":  {
+                                                    "feature_max":  48,
+                                                    "first_row":  12,
+                                                    "fixed_A":  12
+                                                },
+                                   "free_hits":  null,
+                                   "hits":  16,
+                                   "invalid":  null,
+                                   "labels":  {
+                                                  "A":  26,
+                                                  "B":  13,
+                                                  "C":  9
+                                              },
+                                   "ties":  6
+                               },
+                  "compare":  {
+                                  "controls":  {
+                                                   "additive":  42,
+                                                   "direction_rule":  48,
+                                                   "first_row":  12,
+                                                   "fixed_A":  12,
+                                                   "maximum":  24,
+                                                   "minimum":  24,
+                                                   "multiplicative":  48
+                                               },
+                                  "free_hits":  null,
+                                  "hits":  15,
+                                  "invalid":  null,
+                                  "labels":  {
+                                                 "A":  30,
+                                                 "B":  7,
+                                                 "C":  10,
+                                                 "D":  1
+                                             },
+                                  "ties":  3
+                              },
+                  "mask":  {
+                               "controls":  {
+                                                "first_row":  12,
+                                                "fixed_A":  12
+                                            },
+                               "free_hits":  null,
+                               "hits":  15,
+                               "invalid":  null,
+                               "labels":  {
+                                              "A":  25,
+                                              "B":  9,
+                                              "C":  12,
+                                              "D":  2
+                                          },
+                               "ties":  12
+                           },
+                  "raw":  {
+                              "controls":  {
+                                               "additive":  42,
+                                               "first_row":  12,
+                                               "fixed_A":  12,
+                                               "maximum":  24,
+                                               "minimum":  24,
+                                               "multiplicative":  48
+                                           },
+                              "free_hits":  13,
+                              "hits":  13,
+                              "invalid":  0,
+                              "labels":  {
+                                             "A":  14,
+                                             "B":  5,
+                                             "C":  7,
+                                             "D":  22
+                                         },
+                              "ties":  8
+                          },
+                  "relabel":  {
+                                  "controls":  {
+                                                   "additive":  42,
+                                                   "first_row":  12,
+                                                   "fixed_A":  9,
+                                                   "maximum":  24,
+                                                   "minimum":  24,
+                                                   "multiplicative":  48
+                                               },
+                                  "free_hits":  null,
+                                  "hits":  8,
+                                  "invalid":  null,
+                                  "labels":  {
+                                                 "A":  12,
+                                                 "B":  4,
+                                                 "C":  12,
+                                                 "D":  20
+                                             },
+                                  "ties":  6
+                              }
+              }
+}
+{
+    "calls":  336,
+    "cases":  48,
+    "peak_allocated":  1027094016,
+    "peak_reserved":  1042284544,
+    "seconds":  34.17014910001308,
+    "status":  "complete"
+}
+
+===== PACKAGING EVIDENCE =====
+Plan SHA-256: 5e743f83ec5c27ac96991242b918bf0b2cab4f721ef6ec8b8d4fd5ac803bbc40
+Manifest SHA-256: af03805670f45f4c36b7d8e4a29194d428b231b444f632208865e9a617409386
+Evidence ZIP SHA-256: 3bf68f9b09e962f078dae9547a9378de93ec4a3a6ee2d24772908e1f2591da80
+Evidence ZIP: E:\SELF-EDIT-Dev\Stage6A-20261205-083827-4f32fcde\SELF-EDIT_Stage6A_Evidence.zip
+
+========== STAGE 6A COMPLETE ==========
+48 read-only diagnostic panels completed.
+No intentional weight modifications.
+STOP FOR COORDINATOR ANALYSIS.
+**********************
+Windows PowerShell transcript end
+End time: 20261205083930
+**********************

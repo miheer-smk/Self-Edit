@@ -1,0 +1,22 @@
+commit b6afbb96fcd94ec6f855fbc5b78355f66261e524 Validate public fixture plans identically and add read-only dense and MoE inspection
+commit cc3395944487fc6c96e9a3b6c498df1584cc6f4b Add isolated R1 synthetic measurement, custody and CPU rollback checks
+commit 4e894d95f48fac61f661224bf1102e5e75efb99f Preserve supplied SELF-EDIT ZIP as local review baseline
+PASS git diff --check
+Archive SHA-256 values
+8e5f3c5cc3ecaef23398cc0ff34a92fabac12a72034eca89ccecb01656620c7e  model-editing-main(2).zip
+c4ce8d492742658e4c1689bbb55c1327a9f9b4872296a60b475779e64f339a16  SELF-EDIT_R1_Source(1).zip
+da4829cf1a5285359f1ed8d95e3fee4081ad11fe0703d13679e664f91c9d4544  SELF-EDIT_Stage3_Source.zip
+a0f90ea9dd7060ec34e1444b61027ef6f206e58126b6b9002ac1090eaf729564  SELF-EDIT_Stage3_vs_R1.patch
+40ba52b2dda9f4bcdec320aca9467b39209444aa3762c7b2fbaa961fd9ebe9b2  SELF-EDIT_Stage3_Review.md
+PASS original ZIP vs Stage 3 archive, 20/20 historical files byte-identical, launcher mode preserved.
+PASS coordinator R1 archive vs parent commit, 31/31 file bytes identical.
+PASS Stage 3 source archive vs HEAD, 40/40 files identical. No deletions, 9 additions, 2 R1 files changed.
+PASS patch applied to R1 index. Matched committed Stage 3 tree including modes 26b9263d8d347c1d6b8e09df3c609dd87b93307d.
+PASS reproduced before.txt on the independently supplied R1 archive
+PASS git apply --check and git apply in fresh coordinator R1 extraction. File tree identical to unpacked Stage 3.
+PASS packaged reproducer output and synthetic memory table match recorded files.
+----------------------------------------------------------------------
+Ran 51 tests in 0.653s
+
+OK (skipped=1)
+Ran 51 passed 50 skipped 1 failures 0 errors 0
