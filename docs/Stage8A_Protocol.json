@@ -1,0 +1,157 @@
+﻿{
+    "schema":  "selfedit.stage8a.scope.v1",
+    "parent_commit":  "fea84d22881b84c2b8fe897403111af7da49814f",
+    "parent_plan_sha256":  "1812a0fd109acb9f682c66e6737c61c6f9a5d7bee0bfdecd386bd90e4abb7e0b",
+    "parent_manifest_sha256":  "aa3577a1db959be076661756c252da8fd74991874b493b2a91685e664ff830d0",
+    "parent_evidence_sha256":  "826df2047009129f256b26daf32e1381c4cabed1bfd37c9dfadf6dc06f4b448a",
+    "model":  "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision":  "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "evaluation_status":  "exploratory development",
+    "selection":  "retrospective from Stage 7B",
+    "families":  [
+                     {
+                         "family":  1,
+                         "tasks":  [
+                                       2,
+                                       3
+                                   ],
+                         "role":  "primary",
+                         "capability":  "rule precedence"
+                     },
+                     {
+                         "family":  8,
+                         "tasks":  [
+                                       16,
+                                       17
+                                   ],
+                         "role":  "primary",
+                         "capability":  "state tracking"
+                     },
+                     {
+                         "family":  11,
+                         "tasks":  [
+                                       22,
+                                       23
+                                   ],
+                         "role":  "primary",
+                         "capability":  "state tracking"
+                     },
+                     {
+                         "family":  12,
+                         "tasks":  [
+                                       24,
+                                       25
+                                   ],
+                         "role":  "primary",
+                         "capability":  "logical eligibility"
+                     },
+                     {
+                         "family":  16,
+                         "tasks":  [
+                                       32,
+                                       33
+                                   ],
+                         "role":  "primary",
+                         "capability":  "conditional instructions"
+                     },
+                     {
+                         "family":  7,
+                         "tasks":  [
+                                       14,
+                                       15
+                                   ],
+                         "role":  "control",
+                         "capability":  "state tracking"
+                     },
+                     {
+                         "family":  9,
+                         "tasks":  [
+                                       18,
+                                       19
+                                   ],
+                         "role":  "control",
+                         "capability":  "state tracking"
+                     }
+                 ],
+    "tasks":  [
+                  2,
+                  3,
+                  16,
+                  17,
+                  22,
+                  23,
+                  24,
+                  25,
+                  32,
+                  33,
+                  14,
+                  15,
+                  18,
+                  19
+              ],
+    "views":  [
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15,
+                  64,
+                  65,
+                  66,
+                  67,
+                  68,
+                  69,
+                  70,
+                  71,
+                  88,
+                  89,
+                  90,
+                  91,
+                  92,
+                  93,
+                  94,
+                  95,
+                  96,
+                  97,
+                  98,
+                  99,
+                  100,
+                  101,
+                  102,
+                  103,
+                  128,
+                  129,
+                  130,
+                  131,
+                  132,
+                  133,
+                  134,
+                  135,
+                  56,
+                  57,
+                  58,
+                  59,
+                  60,
+                  61,
+                  62,
+                  63,
+                  72,
+                  73,
+                  74,
+                  75,
+                  76,
+                  77,
+                  78,
+                  79
+              ],
+    "planned_forward_calls":  56,
+    "weight_modification":  false,
+    "training":  false,
+    "model_download":  false,
+    "inference_authorized_by_this_record":  false,
+    "causal_claim_authorized":  false,
+    "status":  "scope_frozen_execution_pending"
+}
