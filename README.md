@@ -1,25 +1,72 @@
 # SELF-EDIT
 
-## Setup
+## Neural weight introspection and model-directed editing research
 
-```bash
-uv sync --python /Library/Frameworks/Python.framework/Versions/3.13/bin/python3.13
-```
+SELF-EDIT investigates the scientific distinction between neural
+weight introspection, self-repair, self-improvement and bounded
+recursive self-improvement (RSI).
 
-## Harness check
+The project is currently an experimental research system.
+Closed-loop RSI has not been demonstrated.
 
-This uses a tiny map, with no download. The norm oracle must undo the planted column. A random editor with the same budget of three proposals must accept at most 6 of 40 seeds.
+## Research checkpoint
 
-```bash
-.venv/bin/python -m selfedit selftest
-```
+Development completed through Stage 6C.
 
-## M3 on a small model
+| Stage | Research focus | Outcome |
+|---|---|---|
+| Historical E1-E37 | Exploratory weight editing | Exploratory evidence |
+| R1 and Stage 3 | Measurement and verification | Technical gates completed |
+| Stage 4 | Native CUDA BF16 transactions | Controlled write and restoration |
+| Stage 5 | Weight intervention calibration | 24 cases; measurable logit changes |
+| Stage 6A | Numerical diagnostics | Weak unaided performance |
+| Stage 6B | Matched checkpoint comparison | No unaided improvement with 1.5B |
+| Stage 6C | Reasoning interface | Screening criteria not met |
 
-Default checkpoint is `Qwen/Qwen2.5-0.5B-Instruct`,. The same command takes any causal LM that has `mlp.down_proj.weight`.
+## Models
 
-```bash
-.venv/bin/python -m selfedit m3 --rounds 1 --conditions live,oracle,random,blind,no_edit
-.venv/bin/python -m selfedit m3
-```
+- Qwen2.5-0.5B-Instruct
+- Qwen2.5-1.5B-Instruct
 
+Exact checkpoint revisions and experimental environment records
+are retained in reproducibility/.
+
+## Repository organization
+
+- selfedit/: canonical implementation
+- tests/: existing verification suites
+- docs/: protocols and historical research documents
+- scripts/: supporting execution utilities
+- results/: machine-readable experimental summaries
+- evidence/: original experimental evidence archives
+- audits/: verification reports and execution records
+- historical/: original source archives and historical snapshots
+- reproducibility/: environment and checkpoint records
+
+## Scientific status
+
+Controlled weight modification and restoration have been
+demonstrated within the tested scope.
+
+Independent functional diagnosis, independent repair,
+above-original capability improvement and recursive
+improvement of editing competence remain unproven.
+
+See RESEARCH_STATUS.md for results and limitations.
+
+## Reproducibility
+
+Historical source releases and evidence archives are preserved.
+Several original experiment runners depend on the original
+Windows E: drive layout and recorded approval artifacts.
+
+This consolidation is not a claim of portable installation
+or successful reproduction on a new machine.
+
+## Publication status
+
+Research consolidation checkpoint. Development results are
+not a sealed confirmatory evaluation or peer-reviewed finding.
+
+Third-party material, unpublished proposals and original
+evidence require appropriate release authorization.

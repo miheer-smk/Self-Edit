@@ -1,0 +1,1283 @@
+diff --git a/docs/Stage4.md b/docs/Stage4.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..4087136094e36829ad4d454b5d580f81c1b4cec7
+--- /dev/null
++++ b/docs/Stage4.md
+@@ -0,0 +1,71 @@
++# SELF-EDIT Stage 4 | Native CUDA BF16 transaction review
++
++**4 December 2026 · Engineering implementation for independent review**
++
++**Current gate is HOLD for GPU verification.** The Stage 4 branch is `stage4/cuda-bf16`. The exact Stage 3 parent is `b6afbb96fcd94ec6f855fbc5b78355f66261e524` and the source ZIP SHA-256 is `da4829cf1a5285359f1ed8d95e3fee4081ad11fe0703d13679e664f91c9d4544`. The patch applies to that parent only. Use the separately supplied Windows acceptance sheet with the complete source ZIP. Never unpack it over Stage 3.
++
++## 1. Evidence and scope
++
++The owner's `runtime_report.json` has SHA-256 `31edd8b56f8887ddce75c960382377992a7844fbc635f870bdc0ecc8e89f8af5`. I checked the internal consistency of all 291 live names with the existing catalog, the ordered 24 layer observations, 72 MLP projection records, equal baseline/instrumented logit hashes, equal before/after parameter and buffer maps and the seven pinned artifact hashes used by the canary. G3.1 reports Qwen/Qwen2.5-0.5B-Instruct revision `7ae557604adf67be50417f59c2c2f167def9a775` on the RTX 4060 Laptop GPU. It records 0.9584 GiB peak allocated and 0.96875 GiB peak reserved. These are owner-supplied measurements. The file alone cannot verify the physical checkpoint, actual shared storage of tied names or a fresh GPU run. The owner also reports 290 stored tensors.
++
++No checkpoint was opened or downloaded here. This workspace had no PyTorch installation, CUDA device or Windows host. No GPU or model operation was executed, including the real canary. No historical run, calibration, localization, repair, generation, training or persistent editing is part of this change.
++
++## 2. Minimal integration
++
++| Files | Responsibility |
++|---|---|
++| `selfedit/native/__init__.py`, `protocol.py` | Versioned native engineering evidence, narrow plan, typed R1 approval, independent BF16 reconstruction and replay |
++| `selfedit/native/transaction.py` | Operator-only device transaction, validated binding, exclusive execution, write, emergency recovery and quarantine |
++| `selfedit/native/canary.py` | Separately gated offline, zero-forward Qwen canary and public receipt verifier |
++| `tests/native/test_cuda.py` | Twelve disposable GPU cases |
++| `tests/native/test_protocol.py` | Ten CPU protocol, reference-vector, failure-path and approval checks |
++| `tests/r1/test_boundaries.py` | Split the former combined link and unstable-source test and add a Windows link fallback |
++| `stage4_accept.py` | Targeted Windows runner, archive validation, environment checks, evidence and strict skip policy |
++| `docs/Stage4.md` | This review and gate specification |
++
++The R1 runtime and inspection package are byte-identical to Stage 3. In particular, its environment hashes and sealed-data flow do not change. The native adapter reuses `Permit.resolve`, `Approval`, canonical JSON, exclusive publication, external hash verification and `describe`. R1 CPU NumPy images and frozen public ledgers remain in their own format. A native transaction receipt cannot enter R1 final evaluation. The native adapter never opens a private split. No historical dispatcher or proposal language receives a mutation function.
++
++## 3. Transaction contract
++
++1. **Bind an exact target.** Require one registered `torch.nn.Parameter` by name and object identity. Re-enumerate parameters and buffers with duplicate removal disabled. Check CUDA device 0, native BF16 support, strided contiguous layout, exact two-dimensional row-major stride, zero storage offset, no inference tensor, gradient, gradient requirement, conjugation or negative view. Require full storage ownership by size and reject overlapping registered storage intervals. Retain the storage handle and original address. Check again around the operation. A tied embedding/head pair unrelated to the target is allowed.
++2. **Narrow the operator permit.** Require a single specific column and one request, retaining the R1 exact dense down-projection address rule and finite factor bounds. Disposable parameters are capped at 32 × 64 inside a plain module. The real path must match the one pinned Qwen target below. The canonical plan binds original matrix bytes, shape, stride, device, request, permit, arithmetic, source hashes and scope. A typed approval must match its SHA-256 and include an operator and ticket. Invalid input at binding or approval fails before any trial. The trusted caller retains denials outside the issued transaction log.
++3. **Snapshot and independently predict.** Take a full native device clone and an immutable host byte copy through a uint8 view. Preserve BF16 sign bits and payload bytes. Reject a nonfinite parent. Compute only the selected column in FP32 and convert once to BF16. A separate NumPy reference widens raw 16-bit words, performs a binary32 multiply and rounds to nearest even using integer bits. Compare candidate bytes before writing. Refuse overflow before or after rounding, ineffective changes or disagreement. No weight snapshot is restored from a numerical FP32 conversion.
++4. **Write once and observe.** Reserve new evidence paths and publish the approved start record first. Under an exclusive process lock and no-grad context, copy only the selected column. Synchronize, recheck identity and compare the entire matrix, including untouched columns. The trusted callback is passed no tensor. Check the full matrix again after observation. Every run records requested, attempted, written when applicable, observed when applicable, restored and terminal status, or an aborted path. Accepted means the temporary engineering observation passed. Every successful terminal event retains zero edits.
++5. **Restore even after failure.** A `finally` block drains outstanding work, restores the complete target matrix from its native backup and checks raw bytes and the original binding after synchronization. A failed or partially completed restore triggers one separate rescue from immutable CPU bytes. A successful rescue still aborts the trial. If exact recovery cannot be proved, raise `RollbackError`, quarantine the process and issue no success receipt. The approved real process must terminate after one attempt regardless of outcome. An incomplete start marker also means HOLD.
++6. **Verify independently.** `protocol.replay` requires the externally retained terminal digest, independent approval and original bytes. It verifies the start anchor, rebuilds the plan, reconstructs the rounded whole-matrix candidate, event order, decision, rollback and no-retention fields without CUDA or worker dispatch. A disposable observer's Boolean is an external input. The real canary additionally requires full before/during/after inventories and separate receipt reconstruction. Neither hash chains nor operator strings authenticate a human by themselves. Store the approved plan, operator ticket and receipts separately under owner control.
++
++The implementation uses [device synchronization](https://docs.pytorch.org/docs/2.10/generated/torch.cuda.synchronize.html) and checks [native BF16 support](https://docs.pytorch.org/docs/2.10/generated/torch.cuda.is_bf16_supported.html) with emulation excluded. The support flag alone is insufficient. The twelve native cases must execute on the specified hardware.
++
++## 4. Targeted evidence and traceability
++
++The coordinator archive includes `checks/targeted.txt`, a packaged rerun, an input-report consistency check, a source and patch comparison, the changed-file SHA-256 inventory and the Windows procedure. The local run used Linux CPython 3.13.5 and NumPy 2.2.4. Only tests selected for this integration and its regression boundaries were run.
++
++| Requirement | Test evidence | Local result |
++|---|---|---|
++| BF16 midpoint ties, both signs, subnormals, signed zero, overflow before and after rounding | `test_bf16_ties_both_directions_and_signed_zero`, `test_finite_fp32_rounding_to_infinite_bf16_rejected` | 2 passed on CPU |
++| Exact permit, shape, source, plan and typed approval | `test_canonical_plan_and_typed_approval`, `test_exact_column_budget_and_scope` | 2 passed |
++| Independent replay, altered events, old anchors, missing start, rejected observation | `test_independent_replay_and_rehashed_inconsistencies`, `test_rejected_trial_and_missing_start` | 2 passed |
++| Canary approval, stale evidence, low-level release guard, emergency branch | `test_canary_denied_before_checkpoint_or_loader`, `test_unverified_or_stale_g4a_denied`, `test_real_scope_cannot_bypass_release_at_low_level`, `test_host_rollback_rescue_and_quarantine_branch` | 4 passed, host mocks for recovery |
++| R1 independent replay before private access and external ledger anchors | `tests/r1/test_plan_parity.py` | 8 passed |
++| Source inventory and unstable-source rejection | `InventoryTests` in `tests/r1/test_boundaries.py` | 5 passed on Linux. Windows fallback awaits execution |
++| Exact native bytes, synchronization, rejection, single-use and approval | `test_exact_rounding_signed_zero_and_public_replay`, `test_rejection_and_one_shot`, `test_denial_before_write` | 3 CUDA cases unexecuted |
++| Aliases, registered buffers, replacement, storage rebinding, device, dtype, gradient, stride, nonfinite products | `test_no_aliases_parameters_or_buffers`, `test_replacement_and_storage_rebinding`, `test_device_dtype_grad_stride_storage_and_shape_guards`, `test_nonfinite_candidate_never_written` | 4 CUDA cases unexecuted |
++| Interrupted write, observer failure, unexpected column change, sync fault, restore retry, unverified rollback | `test_partial_write_exception`, `test_callback_exception_and_cross_column_change`, `test_sync_failure_after_write`, `test_partial_restore_retried_and_aborted`, `test_unverified_rollback_quarantines_process` | 5 CUDA cases unexecuted |
++
++**Observed total** — 35 selected, 23 passed, 12 CUDA skips, zero failures and zero errors. This does not pass G4A. A skipped CUDA test is never counted as GPU verification.
++
++### Windows source verification
++
++Previously an inability to create a symlink skipped both link rejection and the following unstable-source assertion. The latter now runs in a separate test. The link control first attempts a real file symlink. Only Windows denial errors 5 and 1314 allow the fallback, which creates a temporary [directory junction](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mklink), verifies [its type](https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.is_junction) and requires the actual preservation path to reject it. A separate mocked flag test always exercises the symlink branch. A junction is distinct from a file symlink. The log identifies fallback use. Failure to create or reject the junction fails the gate. No elevation, machine policy change or integrity bypass is needed. Source extraction is checked against the externally anchored ZIP before and after the tests, including unknown files, links, junctions and Windows reparse points.
++
++## 5. Decision gates and limits
++
++**G4A — pending.** After independent review, run the included Windows acceptance block once in the existing environment. Require the reviewed ZIP digest, exact file bytes, confirmed RTX 4060 Laptop GPU and native BF16, all 35 targeted tests passed, 12 CUDA cases executed, zero skips, failures and errors, and an independently retained `G4A.json` digest with its matching log. Hold on any mismatch. Do not reinstall or download a replacement. Report the first failed check.
++
++**G4B — prepared, not authorized.** A later owner action must designate an exclusive, quiescent process, a single canonical evidence root, an accepted G4A receipt and a coordinator review ticket. The offline `proposal` function would first verify all seven artifacts in the existing exact revision directory and recover original BF16 bytes from the pinned safetensors header. The owner must explicitly approve that canonical plan hash with a new ticket. `run_once` requires a distinct typed release and an affirmative owner action before entering the real path. No automatic approval, executable canary command or startup hook is supplied.
++
++The proposed conservative choice is `model.layers.0.mlp.down_proj.weight`, shape 896 × 4864, column 0, multiplier 0.5, one attempt, zero forward calls. The layer, column and factor are engineering choices subject to approval. No behavioral evidence informed the choice. G4B would only load the verified local safetensors with remote code and online access disabled, require the exact catalog, tied head and clean loading diagnostics, hash all 291 parameter names and the registered buffer, compare the target to original checkpoint bytes, observe a nonempty bounded change and verify exact whole-model restoration. Require unchanged unrelated hashes and identities throughout, no retries after an aborted trial, an external receipt and independent `verify_receipt` replay. A verified rescue still fails this gate. A transaction-level success alone is insufficient.
++
++**Residual risks.** The lock covers this operator in one process. The registry scan cannot discover arbitrary unregistered external tensor references, foreign CUDA pointers, competing processes or malicious Python code. Use a newly loaded, isolated model with no optimizers, concurrent streams owned by others, hooks, graph captures or external references. A lost GPU context, process termination or hardware fault can prevent rollback. Treat any uncertain state as invalid, discard that process and do not reuse its model. Restoring bytes does not reset PyTorch version counters. No full model is saved. The one-shot marker is scoped to the designated evidence directory. Custody must prevent changing roots or replaying approvals elsewhere. No mechanism here proves scientific capability, autonomous editing or recursive self-improvement.
++
++**Stop after review.** G4A cannot grant G4B permission. Neither gate authorizes calibration, a localization panel, repair experiments or persistent model changes.
+diff --git a/selfedit/native/__init__.py b/selfedit/native/__init__.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..2f8dcd1357599e762b6ac44a122ecb1711078609
+--- /dev/null
++++ b/selfedit/native/__init__.py
+@@ -0,0 +1 @@
++"""Operator-only temporary CUDA engineering checks, separate from R1 evaluation."""
+diff --git a/selfedit/native/canary.py b/selfedit/native/canary.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..c3ebac32bdeeaa82834d40c8a54050526a008367
+--- /dev/null
++++ b/selfedit/native/canary.py
+@@ -0,0 +1,219 @@
++"""Separate owner-only one-shot canary. No CLI, import-time loading or forward pass."""
++from __future__ import annotations
++
++import hashlib
++import json
++import os
++import sys
++from dataclasses import asdict, dataclass
++from pathlib import Path
++
++from selfedit.inspection import describe
++from selfedit.r1.decide import Approval
++from selfedit.r1.evidence import digest, publish, read_bound
++from selfedit.r1.operator import Permit
++from selfedit.r1.records import normalized
++from . import transaction as tx
++from .protocol import (CANARY, CONFIG, REVISION, WEIGHTS, authorize, canary_request,
++                       plan, reference, replay, sha, sources)
++
++PERMIT = Permit(CANARY, (0,), 1)
++OWNER_ACTION = "AUTHORIZE ONE OFFLINE QWEN BF16 COLUMN CANARY"
++REPORT_SHA = "31edd8b56f8887ddce75c960382377992a7844fbc635f870bdc0ecc8e89f8af5"
++
++
++@dataclass(frozen=True)
++class Release:
++    approval: Approval
++    coordinator_ticket: str
++    acceptance_sha256: str
++    action: str
++
++
++def _checkpoint(snapshot: Path) -> bytes:
++    """Validate the pinned artifacts and extract the target's original raw BF16 bytes."""
++    if snapshot.name != REVISION:
++        raise ValueError("wrong revision directory")
++    files = {
++        "config.json": CONFIG, "model.safetensors": WEIGHTS,
++        "generation_config.json": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
++        "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
++        "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
++        "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
++        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
++    }
++    if {entry.name for entry in snapshot.iterdir()} != set(files):
++        raise ValueError("checkpoint snapshot membership differs from G3.1")
++    for name, expected in files.items():
++        with (snapshot / name).open("rb") as f:
++            if hashlib.file_digest(f, "sha256").hexdigest() != expected:
++                raise ValueError("unverified local checkpoint artifact")
++    with (snapshot / "model.safetensors").open("rb") as f:
++        n = int.from_bytes(f.read(8), "little")
++        if not 0 < n < 10_000_000:
++            raise ValueError("unexpected safetensors header")
++        entry = json.loads(f.read(n))[CANARY]
++        start, end = entry["data_offsets"]
++        if (entry["dtype"] != "BF16" or entry["shape"] != [896, 4864]
++                or end - start != 896 * 4864 * 2):
++            raise ValueError("unexpected pinned target")
++        f.seek(8 + n + start)
++        raw = f.read(end - start)
++        if len(raw) != end - start:
++            raise ValueError("truncated target")
++        return raw
++
++
++def proposal(snapshot: Path):
++    """For later review only. No model construction, no torch, no self-approval."""
++    return plan("canary", PERMIT, canary_request(), (896, 4864), _checkpoint(snapshot))
++
++
++def _release(release, acceptance, proposed):
++    if type(release) is not Release or release.action != OWNER_ACTION:
++        raise PermissionError("explicit owner release required")
++    normalized(release.coordinator_ticket)
++    authorize(proposed, release.approval)
++    gate = read_bound(acceptance, release.acceptance_sha256)
++    log = acceptance.with_name("unittest.txt")
++    if (gate.get("gate") != "G4A" or gate.get("status") != "PASS"
++            or gate.get("source") != sources() or gate.get("skipped") != 0
++            or gate.get("gpu") != "NVIDIA GeForce RTX 4060 Laptop GPU"
++            or gate.get("torch") != "2.10.0+cu128" or gate.get("cuda_tests") != 12
++            or gate.get("failures") != 0 or gate.get("errors") != 0
++            or gate.get("total") != 35 or gate.get("native_bf16") is not True
++            or gate.get("test_log_sha256") != sha(log.read_bytes())):
++        raise PermissionError("matching G4A evidence required")
++
++
++def _load(snapshot):
++    if os.environ.get("HF_HUB_OFFLINE") != "1" or os.environ.get("TRANSFORMERS_OFFLINE") != "1":
++        raise PermissionError("offline process required")
++    import torch
++    import transformers
++    if (sys.version_info[:3] != (3, 13, 5) or torch.__version__ != "2.10.0+cu128"
++            or transformers.__version__ != "4.57.6" or not torch.cuda.is_available()
++            or torch.cuda.get_device_name(0) != "NVIDIA GeForce RTX 4060 Laptop GPU"):
++        raise ValueError("unreviewed runtime")
++    model, info = transformers.AutoModelForCausalLM.from_pretrained(
++        str(snapshot), local_files_only=True, trust_remote_code=False, use_safetensors=True,
++        dtype=torch.bfloat16, device_map={"": "cuda:0"}, output_loading_info=True,
++        attn_implementation="eager")
++    if (type(model).__name__ != "Qwen2ForCausalLM"
++            or any(info.get(k) for k in ("missing_keys", "unexpected_keys",
++                                         "mismatched_keys", "error_msgs"))):
++        raise ValueError("unexpected checkpoint loading result")
++    model.eval().requires_grad_(False)
++    params = list(model.named_parameters(remove_duplicate=False))
++    catalog = describe(model.config.to_dict(), params)
++    if (catalog.layout != "dense" or catalog.architecture.layers != 24
++            or catalog.architecture.family != "qwen2" or len(params) != 291
++            or catalog.projection(0, "down").parameter.name != CANARY
++            or dict(params)["lm_head.weight"] is not dict(params)["model.embed_tokens.weight"]
++            or any(t.device != torch.device("cuda:0") or t.dtype != torch.bfloat16
++                   for _, t in params)):
++        raise ValueError("runtime catalog or tied weight mismatch")
++    return model
++
++
++def _state(model):
++    torch = tx.torch_api()
++    tx._sync(torch.device("cuda:0"))
++    result = {}
++    for kind, named in (("parameter", model.named_parameters), ("buffer", model.named_buffers)):
++        for name, t in named(remove_duplicate=False):
++            key = kind + "/" + name
++            if key in result:
++                raise ValueError("duplicate registered name")
++            h = hashlib.sha256()
++            raw = t.detach().contiguous().reshape(-1).view(torch.uint8)
++            for block in raw.split(4 * 1024 * 1024):
++                h.update(block.cpu().numpy().tobytes())
++            result[key] = {"sha256": h.hexdigest(), "shape": list(t.shape),
++                           "dtype": str(t.dtype), "device": str(t.device),
++                           "stride": list(t.stride()), "offset": t.storage_offset(),
++                           "pointer": t.data_ptr(), "identity": id(t)}
++    return result
++
++
++def _inventory_ok(state):
++    # Exact sorted names from the owner's G3.1 report, including both tied names.
++    params = sorted(k[10:] for k in state if k.startswith("parameter/"))
++    buffers = sorted(k[7:] for k in state if k.startswith("buffer/"))
++    return (len(state) == 292
++            and digest(params) == "920c150aea3f472593cc1f2e59d17a386c840780103317636cf38dfc7a5a38d0"
++            and buffers == ["model.rotary_emb.inv_freq"])
++
++
++def _expected(before, original):
++    key = "parameter/" + CANARY
++    if not _inventory_ok(before) or before[key]["sha256"] != sha(original):
++        raise ValueError("live matrix differs from pinned bytes")
++    raw = reference(original, (896, 4864), 0, .5)
++    return {**before, key: {**before[key], "sha256": sha(raw)}}
++
++
++def run_once(snapshot: Path, acceptance: Path, release: Release, evidence_root: Path):
++    """Only in a fresh, exclusive process following independent review and owner approval."""
++    if type(release) is not Release or release.action != OWNER_ACTION:
++        raise PermissionError("owner approval required before checkpoint access")
++    original = _checkpoint(snapshot)
++    proposed = plan("canary", PERMIT, canary_request(), (896, 4864), original)
++    _release(release, acceptance, proposed)
++    folder = evidence_root / ("canary-" + digest(proposed))
++    folder.mkdir(exist_ok=False)
++    release_sha = publish(folder / "release.json", asdict(release))
++    model = _load(snapshot)
++    binding = tx._bind(model, "canary", PERMIT, canary_request())
++    if binding.plan != proposed:
++        raise ValueError("model does not match the released plan")
++    before = _state(model)
++    expected = _expected(before, original)
++    before_sha = publish(folder / "before.json", before)
++    during = {}
++
++    def observe():
++        during.update(_state(model))
++        return during == expected
++
++    try:
++        terminal = tx._run(binding, release.approval, folder / "transaction", observe,
++                           release=release, acceptance=acceptance)
++    finally:
++        try:
++            after = _state(model)
++            after_sha = publish(folder / "after.json", after)
++            if after != before:
++                raise RuntimeError("model state mismatch")
++        except BaseException as exc:
++            tx._poisoned = True
++            raise tx.RollbackError("whole-model restoration unverified, discard process") from exc
++    during_sha = publish(folder / "during.json", during)
++    if replay(folder / "transaction" / "terminal.json", terminal,
++              release.approval, original) != "accepted":
++        raise ValueError("independent transaction reconstruction failed")
++    receipt = {"gate": "G4B", "status": "PASS", "g31_report": REPORT_SHA,
++               "release": release_sha, "before": before_sha, "during": during_sha,
++               "after": after_sha, "terminal": terminal, "forward_calls": 0}
++    return publish(folder / "receipt.json", receipt)
++
++
++def verify_receipt(folder: Path, anchor: str, release: Release, snapshot: Path, acceptance: Path):
++    """Public evidence and pinned local bytes only. Never loads the model."""
++    r = read_bound(folder / "receipt.json", anchor)
++    original = _checkpoint(snapshot)
++    p = plan("canary", PERMIT, canary_request(), (896, 4864), original)
++    _release(release, acceptance, p)
++    if (read_bound(folder / "release.json", r["release"]) != asdict(release)
++            or set(r) != {"gate", "status", "g31_report", "release", "before", "during",
++                          "after", "terminal", "forward_calls"}
++            or (r["gate"], r["status"], r["g31_report"], r["forward_calls"])
++            != ("G4B", "PASS", REPORT_SHA, 0)):
++        raise ValueError("invalid release or receipt")
++    before = read_bound(folder / "before.json", r["before"])
++    if (not _inventory_ok(before)
++            or read_bound(folder / "after.json", r["after"]) != before
++            or read_bound(folder / "during.json", r["during"]) != _expected(before, original)):
++        raise ValueError("incorrect state inventory")
++    return replay(folder / "transaction" / "terminal.json", r["terminal"],
++                  release.approval, original)
+diff --git a/selfedit/native/protocol.py b/selfedit/native/protocol.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..db3df81fb010056a2cc07fa9d9d1b844c74ebbd3
+--- /dev/null
++++ b/selfedit/native/protocol.py
+@@ -0,0 +1,140 @@
++"""Canonical one-column contract and independent CPU reconstruction. No torch import."""
++from __future__ import annotations
++
++import hashlib
++import json
++import math
++from dataclasses import asdict
++from pathlib import Path
++
++import numpy as np
++
++from selfedit.r1 import CHECKPOINT
++from selfedit.r1.decide import Approval
++from selfedit.r1.evidence import digest, encode, read_bound
++from selfedit.r1.operator import Permit
++from selfedit.r1.records import normalized
++
++SCHEMA = "selfedit.native.bf16.v1"
++REVISION = "7ae557604adf67be50417f59c2c2f167def9a775"
++WEIGHTS = "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe"
++CONFIG = "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45"
++CANARY = "model.layers.0.mlp.down_proj.weight"
++
++
++def canary_request():
++    return {"tool": "propose", "name": CANARY, "column": 0, "factor": 0.5}
++
++
++def sha(data: bytes) -> str:
++    return hashlib.sha256(data).hexdigest()
++
++
++def sources():
++    root = Path(__file__).resolve().parents[1]
++    paths = [root / "__init__.py"]
++    for folder in ("native", "inspection", "r1"):
++        paths.extend((root / folder).glob("*.py"))
++    return {p.relative_to(root).as_posix(): sha(p.read_bytes()) for p in sorted(paths)}
++
++
++def plan(scope, permit, request, shape, original):
++    if type(permit) is not Permit or type(request) is not dict:
++        raise ValueError("explicit permit and request required")
++    rows, width = shape
++    if any(type(n) is not int or n < 1 for n in (rows, width)):
++        raise ValueError("invalid dimensions")
++    c, factor = permit.resolve(request, width)
++    if (permit.columns != (c,) or permit.max_requests != 1 or not math.isfinite(factor)
++            or type(original) is not bytes or len(original) != 2 * rows * width):
++        raise ValueError("one permitted column and one native matrix required")
++    if scope == "disposable":
++        if rows > 32 or width > 64:
++            raise ValueError("disposable tensors must be small")
++        subject = None
++    elif scope == "canary":
++        if (rows, width) != (896, 4864) or digest(request) != digest(canary_request()):
++            raise ValueError("only the fixed Qwen canary is supported")
++        subject = {"id": CHECKPOINT, "revision": REVISION, "weights": WEIGHTS, "config": CONFIG}
++    else:
++        raise ValueError("unknown transaction scope")
++    if not np.isfinite(_floats(original)).all():
++        raise ValueError("nonfinite parent")
++    return json.loads(encode({
++        "schema": SCHEMA, "scope": scope, "subject": subject,
++        "name": permit.name, "permit": asdict(permit), "request": request,
++        "shape": [rows, width], "stride": [width, 1], "offset": 0, "dtype": "bfloat16",
++        "device": "cuda:0", "before": sha(original), "source": sources(),
++        "arithmetic": "FP32 multiply then BF16 nearest-even", "retention": "rollback-only",
++    }))
++
++
++def validate(p, original):
++    try:
++        a = p["permit"]
++        permit = Permit(a["name"], tuple(a["columns"]), a["max_requests"])
++        canonical = plan(p["scope"], permit, p["request"], p["shape"], original)
++    except (TypeError, KeyError, IndexError, OverflowError) as exc:
++        raise ValueError("malformed native plan") from exc
++    if digest(p) != digest(canonical):
++        raise ValueError("stale or noncanonical native plan")
++    return permit.resolve(canonical["request"], canonical["shape"][1])
++
++
++def authorize(p, approval):
++    if type(approval) is not Approval or approval.plan_sha256 != digest(p):
++        raise PermissionError("exact operator approval required")
++    normalized(approval.operator)
++    normalized(approval.ticket)
++
++
++def _floats(raw):
++    return (np.frombuffer(raw, dtype="<u2").astype("<u4") << 16).view("<f4")
++
++
++def reference(raw: bytes, shape, column, factor) -> bytes:
++    """Independent BF16 reference using integer rounding, preserving both zero signs."""
++    matrix = np.frombuffer(raw, dtype="<u2").reshape(shape).copy()
++    x = _floats(matrix[:, column].tobytes())
++    with np.errstate(over="ignore", invalid="ignore", under="ignore"):
++        product = np.multiply(x, np.float32(factor), dtype=np.float32)
++    if not np.isfinite(product).all():
++        raise FloatingPointError("nonfinite FP32 product")
++    bits = product.view("<u4")
++    rounded = ((bits + 0x7FFF + ((bits >> 16) & 1)) >> 16).astype("<u2")
++    if not np.isfinite(_floats(rounded.tobytes())).all():
++        raise FloatingPointError("nonfinite BF16 candidate")
++    matrix[:, column] = rounded
++    return matrix.tobytes()
++
++
++def replay(path: Path, anchored_sha: str, approval: Approval, original: bytes) -> str:
++    """Verify an externally anchored terminal record without any worker or CUDA calls."""
++    doc = read_bound(path, anchored_sha)
++    try:
++        p = doc["plan"]
++        authorize(p, approval)
++        column, factor = validate(p, original)
++        candidate = reference(original, p["shape"], column, factor)
++        result = doc["events"][3]["passed"]
++        if type(result) is not bool or candidate == original:
++            raise ValueError("missing observation or ineffective intervention")
++        if p["scope"] == "canary" and not result:
++            raise ValueError("canary did not verify")
++        status = "accepted" if result else "rejected"
++        start = {"schema": SCHEMA, "plan": p, "approval": asdict(approval)}
++        # The external observation is an input. Reconstruct all consequences independently.
++        expected = {**start, "start_sha256": digest(start), "status": status,
++                    "events": [{"event": "requested", "request": p["request"]},
++                               {"event": "attempted", "before": sha(original)},
++                               {"event": "written", "after": sha(candidate)},
++                               {"event": "observed", "passed": result},
++                               {"event": "restored", "sha256": sha(original)},
++                               {"event": status, "retained": False}]}
++        if digest(expected) != anchored_sha:
++            raise ValueError("inconsistent transaction record")
++        if read_bound(path.with_name("started.json"), digest(start)) != start:
++            raise ValueError("invalid start receipt")
++        return status
++    except (TypeError, KeyError, IndexError) as exc:
++        raise ValueError("incomplete transaction record") from exc
+diff --git a/selfedit/native/transaction.py b/selfedit/native/transaction.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..6d7d0bfdcbf3ab2fdec54f73beb84faa53a017e8
+--- /dev/null
++++ b/selfedit/native/transaction.py
+@@ -0,0 +1,235 @@
++"""Exclusive, single-use CUDA transaction. No public low-level mutation dispatcher."""
++from __future__ import annotations
++
++import json
++import threading
++from dataclasses import asdict, dataclass
++from pathlib import Path
++
++from selfedit.r1.evidence import digest, encode, publish
++from selfedit.r1.operator import Permit
++from .protocol import SCHEMA, authorize, plan, reference, sha, validate
++
++_lock = threading.Lock()
++_poisoned = False
++
++
++class RollbackError(RuntimeError):
++    """Discard the process and all its live tensors. Recovery could not be proven."""
++
++
++def torch_api():
++    import torch
++    return torch
++
++
++def _sync(device):
++    torch_api().cuda.synchronize(device)
++
++
++def _bytes(tensor):
++    # Only unsigned bytes cross the CPU boundary. No BF16 to FP32 snapshot conversion.
++    return tensor.detach().contiguous().reshape(-1).view(torch_api().uint8).cpu().numpy().tobytes()
++
++
++def _resolve(module, name, scope):
++    torch = torch_api()
++    if not isinstance(module, torch.nn.Module) or torch.is_inference_mode_enabled():
++        raise ValueError("exclusive ordinary module required")
++    params = list(module.named_parameters(remove_duplicate=False))
++    targets = [p for n, p in params if n == name]
++    if len(targets) != 1 or module.get_parameter(name) is not targets[0]:
++        raise ValueError("missing or ambiguous named parameter")
++    t = targets[0]
++    if (type(t) is not torch.nn.Parameter or t.requires_grad or t.grad is not None
++            or t.device != torch.device("cuda:0") or t.dtype != torch.bfloat16
++            or t.layout != torch.strided or t.ndim != 2 or t.is_inference()
++            or t.is_neg() or t.is_conj() or t.storage_offset() != 0
++            or tuple(t.stride()) != (t.size(1), 1) or not t.is_contiguous()):
++        raise ValueError("detached contiguous native CUDA:0 BF16 Parameter required")
++    rows, width = t.shape
++    if scope == "disposable":
++        if type(module) is not torch.nn.Module:
++            raise ValueError("disposable module wrapper required")
++        if not 1 <= rows <= 32 or not 1 <= width <= 64:
++            raise ValueError("disposable size limit")
++    elif (scope != "canary" or (rows, width) != (896, 4864)
++          or type(module).__name__ != "Qwen2ForCausalLM"):
++        raise ValueError("wrong real target shape or scope")
++    with torch.cuda.device(t.device):
++        if not torch.cuda.is_bf16_supported(including_emulation=False):
++            raise ValueError("native BF16 unavailable")
++    storage = t.untyped_storage()
++    lo, size = storage.data_ptr(), storage.nbytes()
++    if not lo or t.data_ptr() != lo or size != 2 * t.numel():
++        raise ValueError("target must occupy its entire storage")
++    others = [p for n, p in params if n != name]
++    others.extend(b for _, b in module.named_buffers(remove_duplicate=False))
++    for other in others:
++        if other.device != t.device:
++            continue
++        if other.layout != torch.strided:
++            raise ValueError("cannot certify storage separation")
++        s = other.untyped_storage()
++        if max(lo, s.data_ptr()) < min(lo + size, s.data_ptr() + s.nbytes()):
++            raise ValueError("registered parameter or buffer aliases the target")
++    return t, storage, (lo, size, tuple(t.shape), tuple(t.stride()), t.device, t.dtype)
++
++
++@dataclass
++class _Binding:
++    module: object
++    tensor: object
++    storage: object  # keep allocation alive across revalidation
++    identity: tuple
++    plan: dict
++    bound_sha: str
++    used: bool = False
++
++
++def _bind(module, scope, permit, request):
++    if type(permit) is not Permit:
++        raise ValueError("missing permit")
++    t, storage, identity = _resolve(module, permit.name, scope)
++    _sync(t.device)
++    p = plan(scope, permit, request, tuple(t.shape), _bytes(t))
++    return _Binding(module, t, storage, identity, p, digest(p))
++
++
++def fixture(module, permit, request):
++    """Only tiny registered disposable parameters are supported by this entry point."""
++    return _bind(module, "disposable", permit, request)
++
++
++def _check(binding, p):
++    t, _, identity = _resolve(binding.module, p["name"], p["scope"])
++    if (t is not binding.tensor or identity != binding.identity
++            or binding.storage.data_ptr() != identity[0] or binding.storage.nbytes() != identity[1]):
++        raise ValueError("parameter or native storage identity changed")
++
++
++def _write(t, column, values):
++    t[:, column].copy_(values)
++
++
++def _restore(t, backup):
++    t.copy_(backup)
++
++
++def _rescue(t, original):
++    # Independent second copy path, from immutable bytes, after an interrupted restore.
++    torch = torch_api()
++    host = torch.frombuffer(bytearray(original), dtype=torch.uint8)
++    t.view(torch.uint8).reshape(-1).copy_(host)
++
++
++def _rollback(binding, p, live, backup, original, events):
++    global _poisoned
++    device = live.device
++
++    def verify():
++        _sync(device)
++        _check(binding, p)
++        if _bytes(live) != original or _bytes(binding.tensor) != original:
++            raise RuntimeError("restore byte mismatch")
++
++    try:
++        _sync(device)  # drain all streams even if an observer raised
++        _restore(live, backup)
++        verify()
++    except BaseException as first:
++        try:
++            _rescue(live, original)
++            verify()
++        except BaseException as second:
++            _poisoned = True
++            events.append({"event": "rollback_unverified"})
++            raise RollbackError("unverified rollback, discard process") from second
++        events.append({"event": "restored_after_retry", "sha256": sha(original)})
++        raise RuntimeError("initial restore failed, rescue verified, trial aborted") from first
++    events.append({"event": "restored", "sha256": sha(original)})
++
++
++def _trial(binding, p, original, column, factor, events, observe):
++    torch = torch_api()
++    t = binding.tensor
++    device = t.device
++    # A detached handle keeps the original allocation reachable even after an invalid rebind.
++    live = t.detach()
++    backup = live.clone()
++    expected = reference(original, p["shape"], column, factor)
++    if expected == original:
++        raise ValueError("ineffective native intervention")
++    values = (backup[:, column].float() * factor).to(dtype=torch.bfloat16)
++    _sync(device)
++    if not torch.isfinite(values).all().item():
++        raise FloatingPointError("nonfinite CUDA candidate")
++    _check(binding, p)
++    if _bytes(backup) != original or _bytes(live) != original:
++        raise RuntimeError("snapshot or target drifted before write")
++    stride = 2 * t.size(1)
++    expected_column = b"".join(expected[i:i+2] for i in range(2 * column, len(expected), stride))
++    if _bytes(values) != expected_column:
++        raise RuntimeError("CUDA rounding disagrees with independent reference")
++    try:
++        _write(live, column, values)
++        _sync(device)
++        _check(binding, p)
++        if _bytes(live) != expected:
++            raise RuntimeError("wrong candidate bytes or changed region")
++        events.append({"event": "written", "after": sha(expected)})
++        passed = observe()  # trusted operator callback receives no tensor or storage
++        if type(passed) is not bool or (p["scope"] == "canary" and not passed):
++            raise ValueError("invalid engineering observation")
++        _sync(device)
++        _check(binding, p)
++        if _bytes(live) != expected:
++            raise RuntimeError("unexpected change during observation")
++        events.append({"event": "observed", "passed": passed})
++        return passed
++    finally:
++        _rollback(binding, p, live, backup, original, events)
++
++
++def _run(binding, approval, folder: Path, observe, *, release=None, acceptance=None):
++    """Trusted operator only. Permanent output is evidence, never a retained parameter."""
++    if not _lock.acquire(blocking=False):
++        raise RuntimeError("concurrent or nested native transaction")
++    try:
++        if _poisoned:
++            raise RollbackError("discard quarantined process")
++        if type(binding) is not _Binding or binding.used:
++            raise RuntimeError("fresh binding required")
++        p = json.loads(encode(binding.plan))
++        authorize(p, approval)
++        if p["scope"] == "canary":
++            from .canary import _release
++            _release(release, acceptance, p)
++            if release.approval != approval:
++                raise PermissionError("operator and owner approval records disagree")
++        if digest(p) != binding.bound_sha:
++            raise ValueError("binding plan changed")
++        _check(binding, p)
++        _sync(binding.tensor.device)
++        original = _bytes(binding.tensor)
++        column, factor = validate(p, original)
++        binding.used = True
++        folder.mkdir(exist_ok=False)
++        start = {"schema": SCHEMA, "plan": p, "approval": asdict(approval)}
++        receipt = publish(folder / "started.json", start)
++        events = [{"event": "requested", "request": p["request"]}]
++        record = {**start, "start_sha256": receipt, "events": events}
++        try:
++            events.append({"event": "attempted", "before": sha(original)})
++            with torch_api().no_grad():
++                passed = _trial(binding, p, original, column, factor, events, observe)
++        except BaseException as exc:
++            events.append({"event": "rejected", "reason": type(exc).__name__})
++            publish(folder / "terminal.json", {**record, "status": "aborted",
++                                                "error": type(exc).__name__})
++            raise
++        status = "accepted" if passed else "rejected"
++        events.append({"event": status, "retained": False})
++        return publish(folder / "terminal.json", {**record, "status": status})
++    finally:
++        _lock.release()
+diff --git a/stage4_accept.py b/stage4_accept.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..8df89b26c5df999279f155c40b67961541413d13
+--- /dev/null
++++ b/stage4_accept.py
+@@ -0,0 +1,118 @@
++"""Targeted G4A acceptance. Never runs a model. A missing GPU or skip is a hold."""
++import argparse
++import contextlib
++import hashlib
++import importlib.metadata
++import os
++from pathlib import Path
++import platform
++import stat
++import sys
++import unittest
++import zipfile
++
++ROOT = Path(__file__).resolve().parent
++
++
++def check_tree(root, archive, anchor):
++    """Validate exact archive membership and bytes before importing project code."""
++    with archive.open("rb") as src:
++        if hashlib.file_digest(src, "sha256").hexdigest() != anchor:
++            raise ValueError("source ZIP anchor mismatch")
++    with zipfile.ZipFile(archive) as z:
++        names = [n for n in z.namelist() if not n.endswith("/")]
++        prefix = "SELF-EDIT_Stage4/"
++        if (len(set(names)) != len(names) or not all(n.startswith(prefix) for n in names)):
++            raise ValueError("ambiguous source archive")
++        expected = {n[len(prefix):]: hashlib.sha256(z.read(n)).hexdigest() for n in names}
++    found = {}
++
++    def visit(path):
++        info = path.lstat()
++        if (path.is_symlink() or path.is_junction()
++                or getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT):
++            raise ValueError(f"source link or reparse point {path}")
++        if stat.S_ISDIR(info.st_mode):
++            for child in path.iterdir():
++                visit(child)
++        elif stat.S_ISREG(info.st_mode):
++            found[path.relative_to(root).as_posix()] = hashlib.sha256(path.read_bytes()).hexdigest()
++        else:
++            raise ValueError(f"nonregular source entry {path}")
++    visit(root)
++    if found != expected:
++        raise ValueError("extracted source membership or bytes differ from the reviewed ZIP")
++    return len(found)
++
++
++def targeted():
++    sys.path[:0] = [str(ROOT), str(ROOT / "tests/native"), str(ROOT / "tests/r1")]
++    import test_cuda
++    import test_protocol
++    from test_boundaries import InventoryTests
++    from test_plan_parity import Parity
++    classes = (test_protocol.PublicContract, InventoryTests, Parity, test_cuda.DisposableCUDA)
++    groups = [unittest.defaultTestLoader.loadTestsFromTestCase(cls) for cls in classes]
++    counts = [s.countTestCases() for s in groups]
++    if counts != [10, 5, 8, 12]:
++        raise RuntimeError(f"incorrect G4A test selection {counts}")
++    return unittest.TestSuite(groups)
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("archive", type=Path)
++    parser.add_argument("sha256")
++    parser.add_argument("output", type=Path)
++    args = parser.parse_args()
++    if sys.flags.optimize or not sys.dont_write_bytecode:
++        raise RuntimeError("use python -I -B without optimization")
++    if args.output.resolve().is_relative_to(ROOT):
++        raise ValueError("evidence must be outside the source")
++    os.environ.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", HF_HUB_DISABLE_TELEMETRY="1")
++    count = check_tree(ROOT, args.archive, args.sha256)
++    print("Verified source files", count)
++    args.output.mkdir(exist_ok=False)
++    suite = targeted()
++    from selfedit.native.protocol import sources
++    from selfedit.r1.evidence import publish
++    import torch
++    import numpy as np
++
++    if not torch.cuda.is_available():
++        raise RuntimeError("HOLD, CUDA unavailable")
++    torch.cuda.set_device(0)
++    device = torch.cuda.get_device_name(0)
++    native = torch.cuda.is_bf16_supported(including_emulation=False)
++    versions = {k: importlib.metadata.version(k) for k in
++                ("transformers", "safetensors", "accelerate", "huggingface-hub")}
++    if (sys.platform != "win32" or sys.version_info[:3] != (3, 13, 5)
++            or device != "NVIDIA GeForce RTX 4060 Laptop GPU" or not native
++            or str(torch.__version__) != "2.10.0+cu128" or np.__version__ != "2.3.5"
++            or versions != {"transformers": "4.57.6", "safetensors": "0.8.0",
++                            "accelerate": "1.12.0", "huggingface-hub": "0.36.0"}):
++        raise RuntimeError("HOLD, environment differs from reviewed laptop")
++    package = sources()
++    log = args.output / "unittest.txt"
++    with log.open("x", encoding="utf-8") as out, contextlib.redirect_stdout(out):
++        print(platform.platform(), sys.version, torch.__version__, np.__version__, device, versions)
++        result = unittest.TextTestRunner(stream=out, verbosity=2).run(suite)
++    print(log.read_text(encoding="utf-8"))
++    if (not result.wasSuccessful() or result.skipped or result.testsRun != 35
++            or result.expectedFailures or result.unexpectedSuccesses):
++        raise RuntimeError("HOLD, required clean G4A results absent")
++    if check_tree(ROOT, args.archive, args.sha256) != count or sources() != package:
++        raise RuntimeError("HOLD, source changed")
++    receipt = {"gate": "G4A", "status": "PASS", "source": package, "archive": args.sha256,
++               "gpu": device, "native_bf16": native, "torch": str(torch.__version__),
++               "cuda": torch.version.cuda, "numpy": np.__version__, "versions": versions,
++               "python": sys.version, "system": platform.platform(), "total": result.testsRun,
++               "cuda_tests": 12, "skipped": 0, "errors": 0, "failures": 0,
++               "test_log_sha256": hashlib.sha256(log.read_bytes()).hexdigest()}
++    anchor = publish(args.output / "G4A.json", receipt)
++    print("PASS G4A only. No model loaded. Stop for review.")
++    print("Retain G4A.json SHA-256 separately", anchor)
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/tests/native/test_cuda.py b/tests/native/test_cuda.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..496e793d5efb53ae90d9efca0f2ddf5b1a2b8f9b
+--- /dev/null
++++ b/tests/native/test_cuda.py
+@@ -0,0 +1,234 @@
++"""Disposable CUDA parameters only. No model loader or checkpoint access."""
++import importlib.util
++import tempfile
++import unittest
++from dataclasses import replace
++from pathlib import Path
++from unittest.mock import patch
++
++from selfedit.r1.decide import Approval
++from selfedit.r1.evidence import digest, read_bound
++from selfedit.r1.operator import Permit
++from selfedit.native import transaction as tx
++from selfedit.native.protocol import reference, replay
++
++torch = None
++if importlib.util.find_spec("torch") is not None:
++    import torch
++
++NAME = "model.layers.0.mlp.down_proj.weight"
++PERMIT = Permit(NAME, (1,), 1)
++
++
++def request(factor=0.5):
++    return {"tool": "propose", "column": 1, "name": NAME, "factor": factor}
++
++
++def approve(binding):
++    return Approval("disposable-operator", "G4-CUDA-test", digest(binding.plan))
++
++
++def module_with(param):
++    root = torch.nn.Module()
++    node = root
++    for name in NAME.split(".")[:-1]:
++        child = torch.nn.Module()
++        node.add_module(name, child)
++        node = child
++    node.register_parameter("weight", param)
++    return root
++
++
++@unittest.skipUnless(torch is not None and torch.cuda.is_available(), "native CUDA required")
++class DisposableCUDA(unittest.TestCase):
++    def setUp(self):
++        if not torch.cuda.is_bf16_supported(including_emulation=False):
++            self.skipTest("native CUDA BF16 required")
++        tmp = tempfile.TemporaryDirectory()
++        self.addCleanup(tmp.cleanup)
++        self.folder = Path(tmp.name) / "one"
++        self.t = torch.nn.Parameter(torch.tensor(
++            [[1., -0., 3.], [-0., 1., 0.], [7., 1.0078125, -1.], [4., -3.25, 2.]],
++            device="cuda:0", dtype=torch.bfloat16), requires_grad=False)
++        self.root = module_with(self.t)
++        self.raw = tx._bytes(self.t)
++
++    def bind(self, factor=.5):
++        return tx.fixture(self.root, PERMIT, request(factor))
++
++    def test_exact_rounding_signed_zero_and_public_replay(self):
++        for i, factor in enumerate((1.00390625, .5, 1.1)):
++            with self.subTest(factor=factor):
++                b = self.bind(factor)
++                out = self.folder.with_name(str(i))
++                expected = reference(self.raw, (4, 3), 1, factor)
++
++                def observe():
++                    self.assertEqual(tx._bytes(self.t), expected)
++                    self.assertEqual(expected[2:4], b"\x00\x80")
++                    return True
++
++                with patch.object(tx.torch_api().cuda, "synchronize",
++                                  wraps=torch.cuda.synchronize) as sync:
++                    sha = tx._run(b, approve(b), out, observe)
++                    self.assertGreaterEqual(sync.call_count, 4)
++                self.assertEqual(tx._bytes(self.t), self.raw)
++                self.assertEqual(replay(out / "terminal.json", sha, approve(b), self.raw), "accepted")
++
++    def test_rejection_and_one_shot(self):
++        b = self.bind()
++        sha = tx._run(b, approve(b), self.folder, lambda: False)
++        self.assertEqual(replay(self.folder / "terminal.json", sha, approve(b), self.raw), "rejected")
++        self.assertEqual(tx._bytes(self.t), self.raw)
++        with self.assertRaises(RuntimeError):
++            tx._run(b, approve(b), self.folder.with_name("reuse"), lambda: True)
++
++    def test_denial_before_write(self):
++        b = self.bind()
++        for bad in (None, replace(approve(b), plan_sha256="0" * 64)):
++            with self.assertRaises(PermissionError):
++                tx._run(b, bad, self.folder, lambda: True)
++        for req in (dict(request(), column=2), dict(request(), name="lm_head.weight"),
++                    request(float("inf")), request(float("nan")), request(21)):
++            with self.assertRaises(ValueError):
++                tx.fixture(self.root, PERMIT, req)
++        self.assertFalse(self.folder.exists())
++        self.assertEqual(tx._bytes(self.t), self.raw)
++
++    def test_no_aliases_parameters_or_buffers(self):
++        self.root.register_parameter("other", self.t)
++        with self.assertRaises(ValueError):
++            self.bind()
++        del self.root.other
++        self.root.register_parameter("other", torch.nn.Parameter(self.t.detach(), requires_grad=False))
++        with self.assertRaises(ValueError):
++            self.bind()
++        del self.root.other
++        b = self.bind()
++        self.root.register_buffer("slice", self.t.detach()[:, :1])
++        with self.assertRaises(ValueError):
++            tx._run(b, approve(b), self.folder, lambda: True)
++        self.assertEqual(tx._bytes(self.t), self.raw)
++
++    def test_replacement_and_storage_rebinding(self):
++        for i in range(3):
++            with self.subTest(case=i):
++                b = self.bind()
++                if i == 0:
++                    self.root.model.layers.get_submodule("0").mlp.down_proj.weight = (
++                        torch.nn.Parameter(self.t.clone(), requires_grad=False))
++                elif i == 1:
++                    self.t.set_(self.t.clone())
++                else:
++                    self.t[0, 0] = 2.
++                with self.assertRaises(ValueError):
++                    tx._run(b, approve(b), self.folder, lambda: True)
++                self.t = torch.nn.Parameter(self.t.clone(), requires_grad=False)
++                self.root = module_with(self.t)
++
++    def test_device_dtype_grad_stride_storage_and_shape_guards(self):
++        for bad in (self.t.cpu(), self.t.float(), self.t.half(), self.t.t(), self.t[1:],
++                    self.t[:2], self.t[:, :2], self.t.reshape(-1), self.t.repeat(10, 1),
++                    self.t.clone().fill_(float("inf")), self.t.clone().fill_(float("nan"))):
++            with self.subTest(shape=bad.shape, dtype=bad.dtype), self.assertRaises(ValueError):
++                tx.fixture(module_with(torch.nn.Parameter(bad, requires_grad=False)), PERMIT, request())
++        with self.assertRaises(ValueError):
++            tx.fixture(module_with(torch.nn.Parameter(self.t.clone())), PERMIT, request())
++
++    def test_nonfinite_candidate_never_written(self):
++        self.t[1, 1] = torch.finfo(torch.bfloat16).max
++        before = tx._bytes(self.t)
++        b = self.bind(2.)
++        with patch.object(tx, "_write", side_effect=AssertionError), self.assertRaises(FloatingPointError):
++            tx._run(b, approve(b), self.folder, lambda: self.fail("observer called"))
++        self.assertEqual(tx._bytes(self.t), before)
++        self.assert_aborted()
++
++    def assert_aborted(self):
++        import json
++        path = self.folder / "terminal.json"
++        sha = digest(json.loads(path.read_bytes()))
++        data = read_bound(path, sha)
++        self.assertEqual(data["status"], "aborted")
++        self.assertNotIn("accepted", [e["event"] for e in data["events"]])
++
++    def test_partial_write_exception(self):
++        b = self.bind()
++
++        def partial(target, column, values):
++            target[:2, column].copy_(values[:2])
++            raise OSError("injected partial copy")
++
++        with patch.object(tx, "_write", partial), self.assertRaisesRegex(OSError, "partial"):
++            tx._run(b, approve(b), self.folder, lambda: self.fail("observer called"))
++        self.assertEqual(tx._bytes(self.t), self.raw)
++        self.assert_aborted()
++
++    def test_callback_exception_and_cross_column_change(self):
++        def fail():
++            raise KeyboardInterrupt
++
++        def drift():
++            self.t[0, 2] = 9
++            return True
++
++        for i, (callback, exc) in enumerate(((fail, KeyboardInterrupt), (drift, RuntimeError))):
++            b = self.bind()
++            self.folder = self.folder.with_name(str(i))
++            with self.assertRaises(exc):
++                tx._run(b, approve(b), self.folder, callback)
++            self.assertEqual(tx._bytes(self.t), self.raw)
++            self.assert_aborted()
++
++    def test_sync_failure_after_write(self):
++        b = self.bind()
++        write = tx._write
++        armed = False
++
++        def trigger(*args):
++            nonlocal armed
++            write(*args)
++            armed = True
++
++        sync = tx._sync
++
++        def once(device):
++            nonlocal armed
++            if armed:
++                armed = False
++                raise RuntimeError("sync fault")
++            sync(device)
++
++        with patch.object(tx, "_write", trigger), patch.object(tx, "_sync", once), \
++                self.assertRaisesRegex(RuntimeError, "sync fault"):
++            tx._run(b, approve(b), self.folder, lambda: True)
++        self.assertEqual(tx._bytes(self.t), self.raw)
++        self.assert_aborted()
++
++    def test_partial_restore_retried_and_aborted(self):
++        b = self.bind()
++        restore = tx._restore
++
++        def fail_once(tensor, original):
++            tensor[:2].copy_(original[:2])
++            raise RuntimeError("interrupted restore")
++
++        with patch.object(tx, "_restore", side_effect=fail_once), \
++                self.assertRaisesRegex(RuntimeError, "restore"):
++            tx._run(b, approve(b), self.folder, lambda: True)
++        self.assertIs(tx._restore, restore)
++        self.assertEqual(tx._bytes(self.t), self.raw)
++        self.assert_aborted()
++
++    def test_unverified_rollback_quarantines_process(self):
++        b = self.bind()
++        other = self.bind()
++        # This isolated test deliberately disables both restoration paths.
++        with patch.object(tx, "_poisoned", False), patch.object(tx, "_restore", return_value=None), \
++                patch.object(tx, "_rescue", return_value=None):
++            with self.assertRaises(tx.RollbackError):
++                tx._run(b, approve(b), self.folder, lambda: True)
++            self.assertTrue(tx._poisoned)
++            with self.assertRaises(tx.RollbackError):
++                tx._run(other, approve(other), self.folder.with_name("blocked"), lambda: True)
++        self.assert_aborted()
+diff --git a/tests/native/test_protocol.py b/tests/native/test_protocol.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..88595e884953188c79c54db2244dc1fdf5602da2
+--- /dev/null
++++ b/tests/native/test_protocol.py
+@@ -0,0 +1,169 @@
++"""CPU byte vectors, records, model-free release denials and host control flow."""
++import struct
++import tempfile
++import unittest
++from copy import deepcopy
++from dataclasses import asdict, replace
++from pathlib import Path
++from types import SimpleNamespace
++from unittest.mock import patch
++
++from selfedit.native import canary, protocol as api, transaction as tx
++from selfedit.r1.decide import Approval
++from selfedit.r1.evidence import digest, publish
++from selfedit.r1.operator import Permit
++
++
++def words(*values):
++    return struct.pack("<" + "H" * len(values), *values)
++
++
++class PublicContract(unittest.TestCase):
++    def setUp(self):
++        tmp = tempfile.TemporaryDirectory()
++        self.addCleanup(tmp.cleanup)
++        self.folder = Path(tmp.name)
++        self.raw = words(0x3f80, 0x8000, 0x4000, 0x3f81)
++        self.req = api.canary_request()
++        self.p = api.plan("disposable", canary.PERMIT, self.req, (2, 2), self.raw)
++        self.approval = Approval("operator", "test-only", digest(self.p))
++
++    def test_bf16_ties_both_directions_and_signed_zero(self):
++        # Multiplying 1 and 2 by 1+2^-8 gives exact halfway cases.
++        self.assertEqual(api.reference(self.raw, (2, 2), 0, 1.00390625),
++                         words(0x3f80, 0x8000, 0x4000, 0x3f81))
++        self.assertEqual(api.reference(words(0x3f80, 0xbf80), (2, 1), 0, 1.01171875),
++                         words(0x3f82, 0xbf82))
++        self.assertEqual(api.reference(words(0x8000, 0, 1, 3), (4, 1), 0, .5),
++                         words(0x8000, 0, 0, 2))
++        self.assertEqual(api.reference(self.raw, (2, 2), 0, .5),
++                         words(0x3f00, 0x8000, 0x3f80, 0x3f81))
++
++    def test_finite_fp32_rounding_to_infinite_bf16_rejected(self):
++        for factor in (1.003, 2.):
++            with self.assertRaises(FloatingPointError):
++                api.reference(words(0x7f7f), (1, 1), 0, factor)
++        for value in (0x7f80, 0xff80, 0x7fc0):
++            with self.assertRaises(ValueError):
++                api.plan("disposable", canary.PERMIT, self.req, (1, 1), words(value))
++
++    def test_canonical_plan_and_typed_approval(self):
++        api.authorize(self.p, self.approval)
++        self.assertEqual(api.validate(self.p, self.raw), (0, .5))
++        for field, value in (("device", "cpu"), ("stride", [1, 2]), ("offset", 1),
++                             ("shape", [4, 2]), ("dtype", "float16"), ("scope", "canary"),
++                             ("source", {}), ("retention", "persistent"), ("extra", "x")):
++            with self.subTest(field=field), self.assertRaises(ValueError):
++                api.validate({**self.p, field: value}, self.raw)
++        for bad in (None, asdict(self.approval), replace(self.approval, plan_sha256="0" * 64)):
++            with self.assertRaises(PermissionError):
++                api.authorize(self.p, bad)
++        with self.assertRaises(ValueError):
++            api.authorize(self.p, replace(self.approval, ticket=" "))
++        with self.assertRaises(ValueError):
++            api.validate(self.p, self.raw[::-1])
++
++    def test_exact_column_budget_and_scope(self):
++        for permit in (Permit(api.CANARY, (0, 1), 1), Permit(api.CANARY, (0,), 2)):
++            with self.assertRaises(ValueError):
++                api.plan("disposable", permit, self.req, (2, 2), self.raw)
++        for name in ("lm_head.weight", "model.layers.0.mlp.gate.weight",
++                     "model.layers.0.self_attn.q_proj.weight", "model.embed_tokens.weight"):
++            with self.assertRaises(ValueError):
++                Permit(name, (0,), 1)
++        for req in (dict(self.req, column=True), dict(self.req, factor=0.),
++                    dict(self.req, name="alias"), dict(self.req, persist=True)):
++            with self.assertRaises(ValueError):
++                api.plan("disposable", canary.PERMIT, req, (2, 2), self.raw)
++        with self.assertRaises(ValueError):
++            api.plan("disposable", canary.PERMIT, self.req, (33, 1), bytes(66))
++
++    def ledger(self, passed=True):
++        start = {"schema": api.SCHEMA, "approval": asdict(self.approval), "plan": self.p}
++        receipt = publish(self.folder / "started.json", start)
++        status = "accepted" if passed else "rejected"
++        after = words(0x3f00, 0x8000, 0x3f80, 0x3f81)
++        return {**start, "status": status, "start_sha256": receipt, "events": [
++            {"event": "requested", "request": self.req},
++            {"event": "attempted", "before": api.sha(self.raw)},
++            {"event": "written", "after": api.sha(after)},
++            {"event": "observed", "passed": passed},
++            {"event": "restored", "sha256": api.sha(self.raw)},
++            {"event": status, "retained": False}]}
++
++    def test_independent_replay_and_rehashed_inconsistencies(self):
++        good = self.ledger()
++        path = self.folder / "record"
++        anchor = publish(path, good)
++        with patch.object(tx, "_run", side_effect=AssertionError), \
++                patch.object(tx, "torch_api", side_effect=AssertionError):
++            self.assertEqual(api.replay(path, anchor, self.approval, self.raw), "accepted")
++        for i, mutate in enumerate((
++                lambda d: d["events"][2].update(after="0" * 64),
++                lambda d: d["events"][4].update(sha256="1" * 64),
++                lambda d: d["events"][-1].update(retained=True),
++                lambda d: d["events"].pop(1), lambda d: d.update(status="aborted"),
++                lambda d: d["events"][3].update(passed=False),
++                lambda d: d["approval"].update(ticket="different"),
++                lambda d: d.update(start_sha256="0" * 64))):
++            altered = deepcopy(good)
++            mutate(altered)
++            other = self.folder / str(i)
++            fresh = publish(other, altered)
++            for actual in (anchor, fresh):
++                with self.subTest(case=i), self.assertRaises(ValueError):
++                    api.replay(other, actual, self.approval, self.raw)
++
++    def test_rejected_trial_and_missing_start(self):
++        path = self.folder / "record"
++        anchor = publish(path, self.ledger(False))
++        self.assertEqual(api.replay(path, anchor, self.approval, self.raw), "rejected")
++        start = self.folder / "started.json"
++        start.chmod(0o600)
++        start.unlink()
++        with self.assertRaises(FileNotFoundError):
++            api.replay(path, anchor, self.approval, self.raw)
++
++    def test_canary_denied_before_checkpoint_or_loader(self):
++        with patch.object(canary, "_checkpoint", side_effect=AssertionError), \
++                patch.object(canary, "_load", side_effect=AssertionError):
++            for invalid in (None, self.approval, canary.Release(self.approval, "X", "", "")):
++                with self.assertRaises(PermissionError):
++                    canary.run_once(self.folder, self.folder, invalid, self.folder)
++        with self.assertRaises(ValueError):
++            canary.proposal(self.folder)
++
++    def test_unverified_or_stale_g4a_denied(self):
++        path = self.folder / "gate"
++        key = publish(path, {"status": "PASS", "gate": "G4A", "source": {}, "skipped": 1})
++        release = canary.Release(self.approval, "review", key, canary.OWNER_ACTION)
++        with self.assertRaises(PermissionError):
++            canary._release(release, path, self.p)
++        with self.assertRaises(ValueError):
++            canary._release(replace(release, acceptance_sha256="0" * 64), path, self.p)
++
++    def test_host_rollback_rescue_and_quarantine_branch(self):
++        # Only exercise host exception handling here. These mocks do not test CUDA.
++        b = SimpleNamespace(tensor=None)
++        live = SimpleNamespace(device="mock")
++        for succeeds in (True, False):
++            events = []
++            with patch.object(tx, "_sync"), patch.object(tx, "_check"), \
++                    patch.object(tx, "_poisoned", False), patch.object(tx, "_rescue") as rescue, \
++                    patch.object(tx, "_restore", side_effect=OSError), \
++                    patch.object(tx, "_bytes", return_value=self.raw if succeeds else b""):
++                with self.assertRaises(RuntimeError if succeeds else tx.RollbackError):
++                    tx._rollback(b, self.p, live, None, self.raw, events)
++                rescue.assert_called_once()
++                self.assertEqual(tx._poisoned, not succeeds)
++                self.assertEqual(events[-1]["event"],
++                                 "restored_after_retry" if succeeds else "rollback_unverified")
++
++    def test_real_scope_cannot_bypass_release_at_low_level(self):
++        p = {**self.p, "scope": "canary"}
++        fake = tx._Binding(None, None, None, (), p, digest(p))
++        with patch.object(tx, "_check", side_effect=AssertionError), \
++                self.assertRaises(PermissionError):
++            tx._run(fake, replace(self.approval, plan_sha256=digest(p)),
++                    self.folder / "blocked", lambda: True)
++        self.assertFalse((self.folder / "blocked").exists())
+diff --git a/tests/r1/test_boundaries.py b/tests/r1/test_boundaries.py
+index 3b2c90014df648cbee3472f7c8391f12762d4687..6b26bf3112af7001739efb9a388dbddf4198a012 100644
+--- a/tests/r1/test_boundaries.py
++++ b/tests/r1/test_boundaries.py
+@@ -345,15 +345,37 @@ class InventoryTests(unittest.TestCase):
+             evidence.verify(self.src, rec, sha)
+         evidence.verify(self.dest / "files", rec, sha)
+ 
+-    def test_reject_links_and_unstable_source(self):
++    def test_reject_links(self):
+         link = self.src / "link"
+         try:
+             link.symlink_to(self.src / "x.json")
+-        except OSError:
+-            self.skipTest("local symlink creation unavailable")
+-        with self.assertRaises(ValueError):
+-            evidence.preserve(self.src, self.dest)
+-        link.unlink()
++        except OSError as exc:
++            if os.name != "nt" or getattr(exc, "winerror", None) not in (5, 1314):
++                raise
++            # Exercise a real NTFS junction without requiring symlink privileges.
++            # All names are fixed, relative to this disposable directory.
++            subprocess.run([os.environ["COMSPEC"], "/d", "/c", "mklink", "/J",
++                            "link", "empty"], cwd=self.src, check=True)
++            self.assertTrue(link.is_junction())
++            print("Windows link control: native junction plus mocked symlink flag")
++        try:
++            with self.assertRaisesRegex(ValueError, "links and special files"):
++                evidence.preserve(self.src, self.dest)
++            self.assertFalse(self.dest.exists())
++        finally:
++            if link.is_junction():
++                link.rmdir()
++            else:
++                link.unlink()
++
++    def test_symlink_flag_rejected_without_creation_privilege(self):
++        # Exercise the symlink-specific branch independently of OS privileges.
++        with patch.object(Path, "is_symlink", return_value=True):
++            with self.assertRaisesRegex(ValueError, "links and special files"):
++                evidence.inventory(self.src)
++        self.assertFalse(self.dest.exists())
++
++    def test_reject_unstable_source(self):
+         original = evidence.inventory
+         with patch.object(evidence, "inventory", side_effect=[original(self.src), {}]):
+             with self.assertRaises(ValueError):

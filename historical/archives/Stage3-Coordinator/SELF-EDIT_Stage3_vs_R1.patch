@@ -1,0 +1,1223 @@
+diff --git a/docs/Stage3.md b/docs/Stage3.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..c5d6a0a5de543a1ebab271c529ba10a26a8c0ddc
+--- /dev/null
++++ b/docs/Stage3.md
+@@ -0,0 +1,202 @@
++# SELF-EDIT Stage 3 | Validation parity and read-only architecture inspection
++
++**4 December 2026 · Review candidate · Synthetic CPU checks only**
++
++**Decision requested** — Have the coordinator reproduce the correction and review the read-only interface. Hold every real checkpoint, DGX action and scientific run. The earlier 30/30 CPU result belongs to R1. This revision has 21 new tests and needs its own independent run with PyTorch installed.
++
++## 1. What changed and why
++
++The supplied coordinator ZIP `SELF-EDIT_R1_Source(1).zip` has SHA-256 `c4ce8d492742658e4c1689bbb55c1327a9f9b4872296a60b475779e64f339a16`. It matches the preserved R1 archive. The isolated local branch `stage3/r1-parity-inspection` starts at `cc3395944487fc6c96e9a3b6c498df1584cc6f4b`. That commit and its original-source parent remain available. Both identifiers refer to the local review history.
++
++**Finding reproduced.** Starting with the normal frozen synthetic ledger, change clean cell `[0,2]` from negative zero to `0.3`, rebuild that image, recompute the internal plan approval digest and keep the recorded events and decision intact. Allowed columns are 0 and 1. No diagnostic or development item queries column 2. The plant images are unchanged. R1 reconstructed decisions from the plants without repeating every clean-versus-plant constraint. The internally consistent hash could therefore accompany an invalid plan. This exercise changes no externally held receipt and demonstrates no defeat of the ledger digest.
++
++| Public-only check | Preserved R1 | Stage 3 |
++|---|---|---|
++| Unchanged ledger | PASS | PASS |
++| Worker on changed plan | Rejected, synthetic defect outside allowlist | Same rejection |
++| Replay on changed ledger | Accepted inconsistent plan | Rejected, synthetic defect outside allowlist |
++
++The coordinator bundle contains `checks/reproduce.py` and both captured outputs. Run this script from either source root. It creates no private data.
++
++### One contract, two independent decision paths
++
++`contract.plan` now constructs a canonical public plan. It also checks clean diagnostic labels, previously checked only at the start of worker decisions. `contract.validate_plan` rebuilds that plan from decoded public inputs and canonical tensor images and checks its full digest against the approval. `decide.plan` and `decide.environment` remain importable. The worker still requires a typed approval, detaches caller data, checks the exact plan digest, validates, then performs the CPU fixture trials. A clean-label mismatch now fails at plan validation, before any trial or abort ledger. A valid plan with no eligible defect still generates an aborted worker ledger.
++
++| Invariant reviewed | Resolution |
++|---|---|
++| Every plant, including unselected plants | Same finite canonical images, dtype, shape and byte equality with clean on every disallowed column, including signed zero |
++| Public data | Both roles required, grouping and unique predicates checked, every address inside the matrix, consistent clean diagnostic labels and rebuilt public digest |
++| Permit and script | Exact address, permit columns within width, budget, nonempty ordered request list, legal backend, nonnegative integer seed and nonblank run ID. Invalid individual requests remain auditable rejection events. |
++| Identity and configuration | Canonical schema, target, fixture flag, policy, public hash, complete environment and R1 source hashes. Missing and extra plan fields fail. |
++| Ledger vs operator | Worker requires explicit `Approval`. Replay requires exact frozen envelope, event list and approval fields with nonblank operator and ticket. External custody authenticates the approved bytes. A free-form name alone proves no identity. |
++| Independent computation | Worker executes bounded, rollback-only trials. Evaluator reconstructs ranking, stable ties, initial scores, request validity, arithmetic, every transition, stop reason and retained image. It never calls `_decisions` or `_trial`. The two paths share the public contract, permit, scalar scoring and image primitives. |
++
++**Order of access** — `release` first verifies the externally anchored canonical ledger bytes. It completes the public plan and event checks before reading the private commitment. Only after checking the split receipt and public digest does it create the exclusive opening marker, read the sealed items and publish a report. No return path supplies private scores to the worker. The negative tests supply a fresh synthetic ledger anchor to exercise semantic rejection and count exactly one bound read, with no publication. A separate valid-but-altered ledger fails against the original anchor before replay is called.
++
++**Compatibility trade-off** — The original worker rebuilt the complete environment. The evaluator now does the same. For this synthetic revision, run both in matching Python, OS/kernel, architecture, package and source environments, with separate data access. A changed environment or a pre-fix source digest fails. Preserve R1 ledgers with the original pinned code and review them under that history. Do not rehash or rewrite them for Stage 3. The fixture schema stays at `selfedit.r1.synthetic.v1` and the source digest distinguishes implementations. Separate access controls and externally stored receipts are still necessary. Python module separation and file modes do not provide hostile-process isolation.
++
++## 2. Code surface
++
++| Change relative to R1 | Responsibility |
++|---|---|
++| Modified `selfedit/r1/decide.py`, `selfedit/r1/final.py` | Share the plan contract and retain separate execution and public reconstruction |
++| Added `selfedit/r1/contract.py` | Canonical construction, environment and replay validation |
++| Added `tests/r1/test_plan_parity.py` | Eight parity, custody and event regression tests |
++| Added `selfedit/inspection/__init__.py`, `catalog.py` and `routing.py` in that package | Immutable physical and logical descriptors, config adapters, logical memory accounting and supplied router observations |
++| Added `tests/inspection/metadata_fixtures.py`, `test_catalog.py` and `test_routing.py` | Thirteen metadata and router tests |
++| Added `docs/Stage3.md` | This report and review protocol |
++
++No historical experiment, result, dependency declaration, R1 test, historical inventory, R1 operator, scoring implementation or prior R1 report was edited. The inventory covers the 20 supplied historical files. Historical raw run directories were absent from the original source archive. Their scientific results remain outside this verification.
++
++## 3. Read-only interface
++
++`selfedit.inspection` has no model loader, forward call, hooks, CUDA operation, optimizer, proposal dispatcher or transaction dependency. Inputs are trusted config mappings, an iterable of named objects exposing only shape and dtype, and optionally detached CPU routing arrays captured elsewhere. Test stubs refuse tensor indexing and writes. Normal Python property getters and iterators are trusted code. This API does not sandbox arbitrary supplied objects.
++
++| Operation | Output and limits |
++|---|---|
++| `identify(config)` | Frozen family, dimensions, attention grouping, experts, top-k and normalization. Checks model type and architecture class when supplied. A structural match does not establish checkpoint identity. |
++| `describe(config, named_parameters, fused_order=...)` | Sorted immutable name, shape, dtype, layer, component and physical expert ID records. Requires complete recognized MLP and router coverage. Other parameters are listed as restricted. No tensor object is retained. |
++| `catalog.projection(layer, part, expert)` | Returns only a physical descriptor and half-open axis ranges. Part is gate, up or down. Dense takes no expert. A router, attention, embedding, norm or output head cannot be requested through this method. Even a recognized projection has no write capability. |
++| `catalog.memory(batch=..., tokens=...)` | Logical bytes for supplied parameters, MLP plus routers, full-history KV and optional FP32 routing logits. No allocation or peak prediction. |
++| `inspect_router(catalog, layer, logits, mask=..., ids=..., weights=...)` | Immutable per-token observations. Only existing finite CPU NumPy arrays, shape `[T,E]` or `[B,S,E]`. Boolean masks preserve original coordinates. Optional IDs and weights must arrive as a pair with matching top-k shape. |
++
++The adapters support the following structural subsets, transcribed from public configurations for synthetic testing. The profiles omit unrelated fields. No real model instance or parameter was accessed.
++
++| Provisional use | Family | Layers | Hidden / MLP width | Q / KV / head width | Experts / selected | Top-k renormalization |
++|---|---|---:|---:|---:|---:|---|
++| [Qwen2.5 0.5B control](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/raw/main/config.json) | qwen2 | 24 | 896 / 4864 | 14 / 2 / 64 | dense | n/a |
++| [Qwen2.5 1.5B capacity comparison](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/raw/main/config.json) | qwen2 | 28 | 1536 / 8960 | 12 / 2 / 128 | dense | n/a |
++| [OLMoE 1B-7B 0125 Instruct](https://huggingface.co/allenai/OLMoE-1B-7B-0125-Instruct/blob/main/config.json) | olmoe | 16 | 2048 / 1024 | 16 / 16 / 128 | 64 / 8 | off |
++| [Qwen3 30B-A3B Instruct 2507](https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507/raw/main/config.json) | qwen3_moe | 48 | 2048 / 768 | 32 / 4 / 128 | 128 / 8 | on |
++
++OLMoE takes `intermediate_size` for its expert width. Qwen3 takes `moe_intermediate_size` and the explicit `head_dim`. Using its dense width 6144 or inferring 2048/32 would give wrong shapes or cache estimates. Qwen3 support here requires all layers sparse, `decoder_sparse_step=1` and an empty `mlp_only_layers` list.
++
++### Physical layouts and router evidence
++
++All recognized names below follow `model.layers.L.mlp.`. Let H be hidden size, I projection width and E expert count.
++
++| Layout | Suffix and expected shape |
++|---|---|
++| Dense | `gate_proj.weight` and `up_proj.weight` are [I,H]. `down_proj.weight` is [H,I]. |
++| Separate experts | Same three suffixes prefixed by `experts.N.` for each N from 0 through E−1 |
++| Fused experts | `experts.gate_up_proj` is [E,2I,H]. `experts.down_proj` is [E,H,I]. Axis 0 identifies the expert. Require an explicit `fused_order=("gate","up")` attestation before interpreting axis 1 halves. |
++| Router | `gate.weight` is [E,H]. It is distinct from the MLP gate projection and always read-only. |
++
++Fused shapes alone cannot prove projection order. Verify the pinned implementation or conversion map before providing the attestation. Unsupported transpositions, duplicate names, missing experts, unexpected MLP names, mixed layouts, invalid dimensions and unsupported dtypes fail closed. The interface expects complete unsharded logical MLPs. It does not certify non-MLP coverage, aliases, storage strides, quantization, wrapper prefixes, distributed ownership or a match between disk shards and runtime packing.
++
++The routing reference computes FP32 softmax and top-k, applies the selected family’s normalization rule and marks cutoff ties. Derived routes use stable expert-index order on ties. A different valid observed tied set is allowed. IDs must be unique in range and select top-k probabilities. Observed weights are compared in ID order (`rtol=1e-5`, `atol=1e-7`) on unmasked tokens. Only caller-supplied pairs are labeled observed. Logits alone support a derived reference, never evidence of actual dispatch. Masked positions are omitted from comparison, with global structural, finiteness and range checks still enforced. No expert output, causality or localization is inferred.
++
++The public [Qwen2](https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen2/modeling_qwen2.py), [OLMoE](https://github.com/huggingface/transformers/blob/main/src/transformers/models/olmoe/modeling_olmoe.py) and [Qwen3 MoE](https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py) implementations informed these candidate patterns. Current MoE code can cast selected weights back to the logits dtype. The strict synthetic FP32 tolerances may reject rounded BF16 outputs. A future gate must verify the cast point and rounding against a separately specified dtype-aware reference before interpreting a mismatch. The linked main branches can change and are not dependency pins.
++
++## 4. Memory and DGX Spark compatibility plan
++
++**Estimates only.** The second column uses rounded public file listings in decimal units converted to GiB. Qwen3 uses the repository total as an approximate proxy. The last three columns come from `checks/memory.py` using synthetic shapes, batch 1, 2,048 cached positions, BF16 weight and cache elements, and optionally retaining FP32 logits for every router. No memory was allocated for any checkpoint.
++
++| Candidate and public file listing | Approx. stored GiB | MLP + routers GiB | KV MiB | Router logits MiB |
++|---|---:|---:|---:|---:|
++| [Qwen2.5 0.5B](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/tree/main) | 0.92 | 0.5845 | 24 | 0 |
++| [Qwen2.5 1.5B](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/tree/main) | 2.88 | 2.1533 | 56 | 0 |
++| [OLMoE](https://huggingface.co/allenai/OLMoE-1B-7B-0125-Instruct/tree/main) | 12.89 | 12.0039 | 256 | 8 |
++| [Qwen3 MoE](https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507/tree/main) | 56.9 | 54.0234 | 192 | 48 |
++
++The MLP column is a subset of the full weight budget and must not be added to the stored total. Logical parameter bytes sum the product of the dimensions times the dtype width for each name supplied. Tied weights can be counted twice if both aliases are supplied. The fixtures supply only MLP and router metadata. All experts are included, regardless of top-k. KV bytes equal `2 × layers × batch × positions × KV heads × head width × element bytes`. Full routing logits use `4 × layers × batch × positions × experts` bytes. Disabling KV caching or streaming only a subset changes those components. Loading copies, dtype conversion, runtime packing, attention/activation buffers, output logits, host records, Python objects, allocator reserves and other services can dominate peak usage. Use measured peaks to refine these estimates.
++
++### Non-disruptive setup proposal only
++
++The owner reports a GB10 with about 121 GiB recognized by Linux and an existing NIM service. No live machine, service, driver or free-memory state was checked here. NVIDIA describes [shared DRAM and the limitations of nvidia-smi memory reporting](https://docs.nvidia.com/dgx/dgx-spark/known-issues.html). Count CPU and GPU use against one pool. Never treat a nominal machine capacity or an old `MemAvailable` reading as a reservation.
++
++1. **Observe only after approval.** Record OS, kernel, ARM64 architecture, driver, Docker and NVIDIA container runtime versions, existing container IDs and health, disk, NIM resource use, free swap and a representative time series of `MemAvailable`. Use existing NIM monitoring for latency and health. Do not send test traffic to the service. The following proposed commands only read status and do not pull or launch anything.
++
++```bash
++uname -m
++uname -r
++cat /etc/os-release
++nvidia-smi
++docker version
++docker info --format '{{json .Runtimes}}'
++docker ps --format '{{.ID}} {{.Names}} {{.Image}} {{.Status}}'
++docker stats --no-stream --format '{{.Name}} {{.MemUsage}} {{.CPUPerc}}'
++grep -E '^(MemTotal|MemAvailable|SwapTotal|SwapFree):' /proc/meminfo
++df -h "$HOME"
++```
++
++2. **Resolve an image before building.** NVIDIA uses `nvcr.io/nvidia/pytorch:25.11-py3` in a [Spark example](https://build.nvidia.com/spark/unsloth/instructions). This is a candidate reference only. The [release notes](https://docs.nvidia.com/deeplearning/frameworks/pytorch-release-notes/rel-25-11.html) and [container matrix](https://docs.nvidia.com/deeplearning/frameworks/pytorch-release-notes/rel-26-01.html) list CUDA 13.0.2 and a PyTorch 2.10 development build for 25.11. The coordinator ran a distinct CPU distribution. Verify the exact Linux ARM64 manifest, image digest, host driver support, GB10 kernel support, available disk, Python ABI and native BF16 capability. The repository requires Python ≥3.13. If the candidate image falls short, hold and select a compatible supported image or submit a separate compatibility proposal. Do not change the project requirement or overwrite the image’s optimized torch package to force compatibility.
++3. **Isolate dependencies and data.** After permission, use a separate immutable derived image with exact compatible Transformers, NumPy, tokenizers, safetensors and transitive versions locked for ARM64. Check package consistency, record image and environment digests, and verify all three architecture classes resolve locally without remote code. Keep weights, caches and logs in dedicated project paths. Mount reviewed source and approved model snapshots read-only. Keep directories for historical evidence and sealed data unmounted. Disable network for verification, use a non-root user, private IPC, bounded shared memory, no ports and no Docker socket. Never modify NIM containers, caches, mounts, networks, driver or daemon configuration. No pruning, restarts, cache dropping or service shutdown.
++4. **Admission and stop rule.** Before any GPU activity require a service-owner-approved idle window, health and latency limits, and a conservative upper bound for the full project peak. Require minimum observed available memory above that bound **plus** an agreed reserve for OS, NIM growth and uncertainty. Account for load-time duplication. If the bound, baseline or reserve is missing, hold. Shared GPU scheduling can still affect NIM even when memory fits. If uninterrupted performance must be guaranteed, use a separate machine. Never assume Docker memory controls guarantee GPU isolation. Stop only the research workload on health deterioration, sustained new swapping, reserve breach or exceeded service limits. Record the before/after service identity and status. Qwen3 remains deferred until independently budgeted.
++
++### R1 transaction limits
++
++`selfedit/r1/operator.py` accepts writable contiguous finite CPU matrices of at most 32 × 64, with little-endian FP16, FP32 or FP64 elements. The optional torch path requires detached, contiguous, strided CPU tensors without gradients. It uses `detach().numpy()`, CPU copies, a full image and byte checks. Its existing permit addresses only a Qwen2.5 0.5B-style dense down projection in layers 0–23. The inspection catalog neither expands the permit nor passes real parameters into that code.
++
++The CPU path does not support BF16, CUDA storage, multi-device aliases, noncontiguous views, fused rank-three experts, asynchronous kernels, concurrent readers, mixed precision, quantization or restoration following a device fault. Casting to FP32 to compare values cannot establish restoration of original storage bytes. A separately authorized future transaction design would need exclusive ownership, exact storage identity and alias checks, device-native same-dtype snapshots, guarded synchronization before observations and post-rollback comparisons, independent changed-region verification, native byte checks including signed zero, and failure-injection tests. Invalidate the whole trial and discard the process if restoration cannot be proved. No such backend is implemented. Routers remain outside any edit scope.
++
++## 5. Proposed engineering gates for later review
++
++**None of these real-environment or checkpoint steps ran.** Each gate requires its stated evidence. A failure stops that track. Passing an engineering check authorizes no scientific study.
++
++| Gate | Minimum evidence to pass | Hold if |
++|---|---|---|
++| G0 — coordinator replication | Recompute the bundle hashes against a separately conveyed digest, compare all 20 historical files, apply the patch to clean R1, reproduce the before/after case, run all 51 tests with CPU PyTorch available, zero failures, errors or skips. Review the denial of private access. | Any discrepancy, or an unresolved portability issue |
++| G1 — environment only | Explicit owner approval, NIM resource plan above, pinned image and package manifest, supported GB10 and BF16 confirmed with separately approved tiny device-only checks. Rerun the synthetic suite. | Unknown ABI, unsupported kernels, missing reserve or service risk |
++| G2 — metadata only per checkpoint | Separately approved immutable revision, license, config, tokenizer, shard index and hashes. Reconcile 100% of expected MLP paths, shapes, dtypes, layers, router count, expert count and packing map against config and pinned implementation. Document ties, unmapped keys and all storage aliases. | Any missing or unexplained descriptor, ambiguous ordering or unbudgeted load |
++| G3 — read-only runtime check | After specific inference permission, one model at a time. Use a fixed tiny public synthetic token sequence, one batch, evaluation mode, no sampling, no edits, cache disabled, no private records. Compare a baseline and an instrumented pass with the same deterministic settings. Require finite outputs, matching token shapes and unchanged parameter bytes. Require equal output bytes under the chosen deterministic mode or stop for a reviewed numerical policy. Record actual memory peaks and NIM health. | Any altered parameter, instrumentation effect, nondeterminism, capacity breach or service impact |
++| G4 — MoE observation only | On the same approved input capture one-to-one layer and token alignment, expert dimension E, unique valid top-k IDs and normalized or unnormalized weights as specified. Compare every unmasked row against an independent dtype-aware reference, flag boundary ties, verify the actual dispatch IDs if available and remove all instrumentation. Dense control must expose zero routers. | Derived logits alone cannot certify dispatch. Hold if the path is unavailable, reference rounding is unresolved, or any unexplained disagreement remains. |
++
++Run the smallest dense control first. OLMoE can then test expert-specific inspection with a smaller resident-weight burden than Qwen3. The 1.5B dense comparison is useful if a later question concerns capacity. The larger MoE is a replication candidate only after verifying the first MoE path and memory envelope. Different training histories, tokenizers and architectures prevent a direct dense-versus-MoE difference from identifying a causal effect of sparsity. None of these checks tests cue interpretation, autonomous localization, editing efficacy or recursive improvement. The 24-case calibration and 192-panel study stay on hold.
++
++## 6. Executed results and requirement-to-test matrix
++
++Local Linux CPython 3.13.5, NumPy 2.2.4. The supplied CPU PyTorch package was unavailable locally. CUDA devices were hidden and offline flags set. No checkpoints, dependencies or containers were downloaded. No real inference, DGX access or GPU work occurred.
++
++```text
++PASS 20 original files vs R1 historical inventory
++PASS parse, compile and static import checks on 17 Python files
++Ran 51 tests in 0.687s
++
++OK (skipped=1)
++Ran 51 passed 50 skipped 1 failures 0 errors 0
++```
++
++This is the initial combined run recorded in `checks/unittest.txt`. The exact packaged-source rerun is logged separately in `checks/packaged-source-tests.txt`. The 21 additions all passed. The 30 original tests produced 29 local passes plus the existing `test_optional_real_cpu_torch_parameter` skip. The coordinator reported all 30 original tests passing with Python 3.13.5, NumPy 2.3.5 and PyTorch 2.10.0+cpu in 5.378 seconds. That unmodified R1 result cannot fill this revision’s skip.
++
++Test names omit the `test_` prefix. The unchanged [R1 matrix](R1.md) in the source maps all 30 inherited cases individually. The rows below cover the added cases and the main retained controls. The standalone copy of this report is identical to `docs/Stage3.md`. Open the sibling `docs/R1.md` from the source ZIP for the historical matrix.
++
++| Requirement | Check or evidence | Local result |
++|---|---|---|
++| Rehashed wrong-column clean cell, guard against unselected-plant and signed-zero changes | `coordinator_rehashed_clean_outside_columns`, `signed_zero_in_unselected_plant` | Pass |
++| Diagnostic truth, public bounds and canonical plan parity | `clean_diagnostic_labels`, `out_of_bounds_public_item_with_new_public_digest`, `rehashed_contract_variants` | Pass |
++| External anchor order and rejection before private commitment, marker or items | `external_anchor_precedes_semantics`, `envelope_events_and_approval` and the common `blocked` assertion in parity tests | Pass |
++| Independent public replay including failed requests and tampered events | `independent_replay_including_rejected_requests`, `public_replay_rejects_rewritten_event_before_opening` | Pass |
++| Four family/size profiles, dimensions, layer and expert coverage, unknown configurations | `four_synthetic_profiles`, `unsupported_configs` | Pass |
++| Separate/fused layout ranges, gate versus router, missing or malformed metadata | `fused_ranges_and_router_boundary`, `fusion_requires_declared_order`, `partial_duplicate_mixed_and_malformed_layouts` | Pass |
++| Read-only descriptors and restricted components | `dense_boundary_and_restricted_inventory`, `no_tensor_references_or_mutable_output` and static import review | Pass |
++| Full expert memory, dtype bytes and KV/logit scenarios | `memory_components_and_no_active_expert_discount`, `four_synthetic_profiles`, `checks/memory.txt` | Pass, logical estimates only |
++| Distinct observed and derived routing, normalization and masked cutoff ties | `derived_and_observed_are_distinct`, `qwen3_normalization`, `mask_and_cutoff_ties` | Pass |
++| Invalid router data, layers, IDs, weights and dense misuse | `invalid_observed_pairs`, `invalid_logits_mask_layer_and_dense` | Pass |
++| Historical evidence, split and leakage controls | `new_copy_and_external_anchor`, `group_template_text_predicate_and_id_leakage`, `private_substitution_in_fresh_processes`, `decision_can_finish_with_private_files_offline` | Pass |
++| Operator approval, event accounting, rollback and finite arithmetic | `explicit_approval_binds_all_inputs`, `budget_counts_invalid_requests_and_preserves_actual_attempts`, `exact_column_and_bitwise_restore_even_signed_zero`, `nonfinite_product_never_reaches_observer` | Pass |
++| Real detached CPU PyTorch parameter | `optional_real_cpu_torch_parameter` | Skipped locally |
++| Byte preservation, patch application and packaging | `checks/packaging.txt`, `checks/packaged-source-tests.txt` | See bundle receipts |
++| Real hardware, native CUDA/BF16 transactions, checkpoint loading and live routing | Proposed G1–G4 and separate future transaction design | Unverified and outside authorization |
++
++### Reproduction and immediate action
++
++Give `SELF-EDIT_Stage3_Coordinator.zip` and the separately reported bundle digest to the independent coordinator. Keep the original R1 ZIP. Extract the coordinator bundle into an empty directory. On Linux with the coordinator’s existing CPU Python environment, run the block below from the extracted directory containing `SHA256SUMS`. It verifies the included files, refuses an existing extraction destination, and runs only the synthetic suite, public reproducer and metadata arithmetic. No package installation is necessary in the reported coordinator environment.
++
++```bash
++set -eu
++sha256sum -c SHA256SUMS
++test ! -e SELF-EDIT_Stage3
++python -B -m zipfile -e SELF-EDIT_Stage3_Source.zip .
++cd SELF-EDIT_Stage3
++export CUDA_VISIBLE_DEVICES=-1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
++python -B ../checks/verify.py
++python -B ../checks/reproduce.py
++python -B ../checks/memory.py
++```
++
++Confirm the summary says 51 passed and zero skipped as well as zero errors and failures. The verifier allows the known optional skip so that NumPy-only hosts can collect evidence. That skip does not pass G0. Both altered-plan calls must print `REJECTED (synthetic defect outside allowlist)`, while unchanged replay must pass. For a source-only checkout, use `python -B -m unittest discover -s tests/r1 -v` and `python -B -m unittest discover -s tests/inspection -v` separately.
++
++To inspect the patch, extract a **separate clean R1 copy** and run `git apply --check /absolute/path/to/SELF-EDIT_Stage3_vs_R1.patch` from its source root. The packaged Stage 3 tree already contains the changes. The included `checks/packaging.txt` records the applied tree equality check. Never apply a patch to historical results or use old ledgers as new evidence.
++
++**Stop here.** Return the independent verification log and review findings to the owner. Resolve any discrepancy before seeking separate written approval for the first environment-only gate. No real-model, service or experimental action is implied by receipt of the package.
+diff --git a/selfedit/inspection/__init__.py b/selfedit/inspection/__init__.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..5410421a353494b979c86c914d0333bebef11ec9
+--- /dev/null
++++ b/selfedit/inspection/__init__.py
+@@ -0,0 +1,6 @@
++"""Read-only architecture descriptors and analysis of supplied router outputs."""
++from .catalog import Architecture, Catalog, Memory, Parameter, Projection, describe, identify
++from .routing import Route, inspect_router
++
++__all__ = ["Architecture", "Catalog", "Memory", "Parameter", "Projection", "Route",
++           "describe", "identify", "inspect_router"]
+diff --git a/selfedit/inspection/catalog.py b/selfedit/inspection/catalog.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..9322a7cd12caf266052fdef82aa9b40e91fc7968
+--- /dev/null
++++ b/selfedit/inspection/catalog.py
+@@ -0,0 +1,216 @@
++"""Read names and shapes only. No checkpoint loader, tensor views or edit permissions."""
++from __future__ import annotations
++
++import re
++from collections.abc import Iterable, Mapping
++from dataclasses import dataclass
++from math import prod
++from typing import Protocol
++
++
++class ParameterMetadata(Protocol):
++    @property
++    def shape(self) -> Iterable[int]: ...
++
++    @property
++    def dtype(self) -> object: ...
++
++
++@dataclass(frozen=True)
++class Architecture:
++    family: str
++    layers: int
++    hidden: int
++    intermediate: int
++    heads: int
++    kv_heads: int
++    head_dim: int
++    experts: int
++    top_k: int
++    renormalize: bool
++
++
++def _positive(n: int) -> int:
++    if type(n) is not int or n <= 0:
++        raise ValueError("expected a positive integer")
++    return n
++
++
++def identify(config: Mapping) -> Architecture:
++    """Recognize structural families, never infer checkpoint identity from a path."""
++    names = {"qwen2": "Qwen2ForCausalLM", "olmoe": "OlmoeForCausalLM",
++             "qwen3_moe": "Qwen3MoeForCausalLM"}
++    family = config.get("model_type")
++    if type(family) is not str or family not in names:
++        raise ValueError("unsupported model family")
++    if "architectures" in config and config["architectures"] != [names[family]]:
++        raise ValueError("model type and architecture disagree")
++
++    def number(key):
++        return _positive(config.get(key))
++
++    layers, hidden = number("num_hidden_layers"), number("hidden_size")
++    heads, kv = number("num_attention_heads"), number("num_key_value_heads")
++    if kv > heads or heads % kv:
++        raise ValueError("unsupported attention grouping")
++    if family == "qwen3_moe":
++        if (config.get("mlp_only_layers") != []
++                or number("decoder_sparse_step") != 1):
++            raise ValueError("mixed dense and sparse layers unsupported")
++        head_dim = number("head_dim")
++        width = number("moe_intermediate_size")
++    else:
++        head_dim = hidden // heads
++        if (hidden % heads or ("head_dim" in config and number("head_dim") != head_dim)):
++            raise ValueError("inconsistent head dimension")
++        width = number("intermediate_size")
++    experts = k = 0
++    renorm = False
++    if family == "qwen2":
++        if any(key in config for key in ("num_experts", "num_experts_per_tok",
++                                         "moe_intermediate_size", "num_local_experts")):
++            raise ValueError("unexpected expert configuration")
++    else:
++        experts, k = number("num_experts"), number("num_experts_per_tok")
++        renorm = config.get("norm_topk_prob")
++        if k > experts or type(renorm) is not bool:
++            raise ValueError("invalid routing configuration")
++    return Architecture(family, layers, hidden, width, heads, kv, head_dim, experts, k, renorm)
++
++
++_BYTES = {"float16": 2, "bfloat16": 2, "float32": 4, "float64": 8}
++_LAYER = re.compile(r"model\.layers\.(0|[1-9][0-9]*)\.(.+)")
++_NAME = re.compile(r"[A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)*")
++
++
++@dataclass(frozen=True)
++class Parameter:
++    name: str
++    shape: tuple[int, ...]
++    dtype: str
++    layer: int | None
++    component: str
++    expert_id: int | None = None
++
++    @property
++    def nbytes(self) -> int:
++        return prod(self.shape) * _BYTES[self.dtype]
++
++
++@dataclass(frozen=True)
++class Projection:
++    """Physical metadata plus half-open ranges. Contains no reference to a tensor."""
++    parameter: Parameter
++    axis_ranges: tuple[tuple[int, int], ...]
++
++
++@dataclass(frozen=True)
++class Memory:
++    listed_parameter_bytes: int
++    mlp_and_router_bytes: int
++    kv_cache_bytes: int
++    router_logits_bytes: int
++
++
++@dataclass(frozen=True)
++class Catalog:
++    architecture: Architecture
++    layout: str
++    parameters: tuple[Parameter, ...]
++
++    def projection(self, layer: int, part: str, expert: int | None = None) -> Projection:
++        a = self.architecture
++        if (type(layer) is not int or not 0 <= layer < a.layers
++                or part not in ("gate", "up", "down")):
++            raise ValueError("invalid layer or MLP projection")
++        if a.experts:
++            if type(expert) is not int or not 0 <= expert < a.experts:
++                raise ValueError("invalid expert")
++        elif expert is not None:
++            raise ValueError("dense layers have no experts")
++        fused = self.layout == "fused"
++        component = "gate_up" if fused and part != "down" else part
++        p = next(p for p in self.parameters
++                 if p.layer == layer and p.component == component
++                 and p.expert_id == (None if fused else expert))
++        ranges = [(0, n) for n in p.shape]
++        if fused:
++            ranges[0] = (expert, expert + 1)
++            if part != "down":
++                start = a.intermediate if part == "up" else 0
++                ranges[1] = (start, start + a.intermediate)
++        return Projection(p, tuple(ranges))
++
++    def memory(self, *, batch: int, tokens: int, kv_element_bytes: int = 2) -> Memory:
++        """Logical sums only. Cache assumes full history, logits assume FP32, all layers."""
++        a = self.architecture
++        positions = _positive(batch) * _positive(tokens) * a.layers
++        return Memory(sum(p.nbytes for p in self.parameters),
++                      sum(p.nbytes for p in self.parameters if p.component != "restricted"),
++                      2 * positions * a.kv_heads * a.head_dim * _positive(kv_element_bytes),
++                      positions * a.experts * 4)
++
++
++def _required(a: Architecture, layout: str):
++    """Build the exact allowed inventory of recognized MLP descriptors per layer."""
++    h, i, e = a.hidden, a.intermediate, a.experts
++    if e:
++        yield "gate.weight", ((e, h), "router", None)
++    if layout == "fused":
++        yield "experts.gate_up_proj", ((e, 2 * i, h), "gate_up", None)
++        yield "experts.down_proj", ((e, h, i), "down", None)
++        return
++    for expert in range(e) if e else (None,):
++        prefix = f"experts.{expert}." if e else ""
++        for part in ("gate", "up", "down"):
++            shape = (h, i) if part == "down" else (i, h)
++            yield f"{prefix}{part}_proj.weight", (shape, part, expert)
++
++
++def describe(config: Mapping, named_parameters: Iterable[tuple[str, ParameterMetadata]],
++             *, fused_order: tuple[str, str] | None = None) -> Catalog:
++    """Require complete MLP coverage. Other parameters are opaque, restricted inventory."""
++    a = identify(config)
++    entries = {}
++    fused = False
++    for name, obj in named_parameters:
++        if type(name) is not str or not _NAME.fullmatch(name) or name in entries:
++            raise ValueError("invalid or duplicate parameter name")
++        shape = tuple(_positive(n) for n in obj.shape)
++        dtype = str(obj.dtype).removeprefix("torch.")
++        if not shape or dtype not in _BYTES:
++            raise ValueError("unsupported shape or dtype")
++        layer, suffix = None, None
++        match = _LAYER.fullmatch(name)
++        if match:
++            layer = int(match[1])
++            if layer >= a.layers:
++                raise ValueError("unknown layer")
++            if match[2].startswith("mlp."):
++                suffix = match[2][4:]
++                fused |= suffix == "experts.gate_up_proj"
++        elif name.startswith("model.layers."):
++            raise ValueError("invalid layer path")
++        if suffix is None and "mlp" in name.split("."):
++            raise ValueError("unrecognized MLP path")
++        entries[name] = (shape, dtype, layer, suffix)
++
++    layout = ("fused" if fused else "separate") if a.experts else "dense"
++    if fused_order != (("gate", "up") if layout == "fused" else None):
++        raise ValueError("fused gate/up order requires explicit independent confirmation")
++    # Check coverage before expanding expected expert names.
++    per_layer = 3 if layout != "separate" else 1 + 3 * a.experts
++    if sum(v[3] is not None for v in entries.values()) != a.layers * per_layer:
++        raise ValueError("incomplete, mixed or unexpected MLP layout")
++    required = dict(_required(a, layout))
++    records = []
++    for name, (shape, dtype, layer, suffix) in sorted(entries.items()):
++        component, expert = "restricted", None
++        if suffix is not None:
++            if suffix not in required:
++                raise ValueError("unknown projection, expert or router path")
++            expected, component, expert = required[suffix]
++            if expected != shape:
++                raise ValueError(f"incompatible dimensions for {name}")
++        records.append(Parameter(name, shape, dtype, layer, component, expert))
++    return Catalog(a, layout, tuple(records))
+diff --git a/selfedit/inspection/routing.py b/selfedit/inspection/routing.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..55f29dda9bdfe40d877262143edd3ed787144775
+--- /dev/null
++++ b/selfedit/inspection/routing.py
+@@ -0,0 +1,75 @@
++"""Inspect already captured CPU arrays. No model access, hooks or forward calls."""
++from __future__ import annotations
++
++from dataclasses import dataclass
++
++import numpy as np
++
++from .catalog import Catalog
++
++
++@dataclass(frozen=True)
++class Route:
++    layer: int
++    position: tuple[int, ...]
++    logits: tuple[float, ...]
++    expert_ids: tuple[int, ...]
++    weights: tuple[float, ...]
++    source: str
++    boundary_tie: bool
++
++
++def _array(x, shape, kinds):
++    if (type(x) is not np.ndarray or x.shape != shape or x.dtype.kind not in kinds
++            or not np.isfinite(x).all()):
++        raise ValueError("invalid router array, dtype, shape or values")
++
++
++def inspect_router(catalog: Catalog, layer: int, logits: np.ndarray, *,
++                   mask: np.ndarray | None = None, ids: np.ndarray | None = None,
++                   weights: np.ndarray | None = None) -> tuple[Route, ...]:
++    """Compare optional observed top-k pairs to a deterministic FP32 CPU reference."""
++    a = catalog.architecture
++    e, k = a.experts, a.top_k
++    if not e or type(layer) is not int or not 0 <= layer < a.layers:
++        raise ValueError("expected an MoE layer")
++    if type(logits) is not np.ndarray or logits.ndim not in (2, 3) or not logits.size:
++        raise ValueError("expected [tokens,E] or [batch,sequence,E] logits")
++    shape = logits.shape[:-1]
++    _array(logits, (*shape, e), "f")
++    if mask is not None:
++        _array(mask, shape, "b")
++    if (ids is None) != (weights is None):
++        raise ValueError("observed expert IDs and weights must be supplied together")
++    if ids is not None:
++        _array(ids, (*shape, k), "iu")
++        _array(weights, (*shape, k), "f")
++        if (np.any(ids < 0) or np.any(ids >= e) or np.any(weights < 0)
++                or np.any(weights > 1) or np.any(np.diff(np.sort(ids, axis=-1)) == 0)):
++            raise ValueError("invalid observed routing")
++    result = []
++    for pos in np.ndindex(shape):
++        if mask is not None and not mask[pos]:
++            continue
++        with np.errstate(over="ignore", under="ignore"):
++            row = logits[pos].astype(np.float32)
++            if not np.isfinite(row).all():
++                raise ValueError("logits outside FP32 range")
++            probs = np.exp(row - row.max())
++            probs /= probs.sum()
++        order = np.argsort(-probs, kind="stable")
++        tied = k < e and bool(probs[order[k - 1]] == probs[order[k]])
++        chosen = order[:k] if ids is None else ids[pos]
++        # Accept alternative permutations at equal probabilities, including cutoff ties.
++        if not np.array_equal(np.sort(probs[chosen]), np.sort(probs[order[:k]])):
++            raise ValueError("observed expert set disagrees with reference top-k")
++        expected = probs[chosen]
++        if a.renormalize:
++            expected = expected / expected.sum()
++        if weights is not None and not np.allclose(weights[pos], expected, rtol=1e-5, atol=1e-7):
++            raise ValueError("observed weights disagree with reference normalization")
++        values = expected if weights is None else weights[pos]
++        result.append(Route(layer, pos, tuple(map(float, logits[pos])), tuple(map(int, chosen)),
++                            tuple(map(float, values)), "derived" if ids is None else "observed",
++                            tied))
++    return tuple(result)
+diff --git a/selfedit/r1/contract.py b/selfedit/r1/contract.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..845fb69b53fd83505761c25f30c753b2f5ef2059
+--- /dev/null
++++ b/selfedit/r1/contract.py
+@@ -0,0 +1,99 @@
++"""Canonical public fixture contract shared by the operator and custodian."""
++from __future__ import annotations
++
++import hashlib
++import math
++import platform
++import sys
++from dataclasses import asdict
++from importlib import metadata
++from pathlib import Path
++
++import numpy as np
++
++from . import CHECKPOINT, SCHEMA
++from .evidence import digest
++from .operator import Permit, restore_image, snapshot
++from .records import OPEN, decode, document, hits, normalized, results, validate
++
++
++def environment() -> dict:
++    def version(package):
++        try:
++            return metadata.version(package)
++        except metadata.PackageNotFoundError:
++            return None
++
++    source = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
++              for p in sorted(Path(__file__).parent.glob("*.py"))}
++    return {"python": sys.version, "implementation": platform.python_implementation(),
++            "system": platform.system(), "release": platform.release(),
++            "machine": platform.machine(), "byteorder": sys.byteorder,
++            "numpy": np.__version__, "torch": version("torch"),
++            "transformers": version("transformers"), "source_sha256": source,
++            "device": "cpu", "checkpoint_loaded": False}
++
++
++def _wire(value):
++    """Retain invalid numeric inputs as tagged JSON. Never coerce them to valid factors."""
++    if type(value) is float and not math.isfinite(value):
++        return {"invalid_float": repr(value)}
++    if type(value) is dict and all(type(k) is str for k in value):
++        return {k: _wire(v) for k, v in value.items()}
++    if type(value) is list:
++        return [_wire(v) for v in value]
++    if type(value) in (bool, str, int, float, type(None)):
++        return value
++    raise ValueError("only JSON input and explicit nonfinite numeric fixtures are supported")
++
++
++def plan(public, clean, plants, requests, permit: Permit, *, run_id: str,
++         seed: int, backend: str = "numpy") -> dict:
++    """Freeze an operator-authored fixture script. No hidden paths or labels here."""
++    validate(public, OPEN)
++    normalized(run_id)
++    if (type(seed) is not int or seed < 0 or backend not in ("numpy", "torch")
++            or type(permit) is not Permit or type(requests) is not list):
++        raise ValueError("invalid plan settings")
++    if not plants or not requests:
++        raise ValueError("empty fixture plan")
++    images = [snapshot(x) for x in plants]
++    base = snapshot(clean)
++    original = restore_image(base)
++    for image in images:
++        if any(image[k] != base[k] for k in ("dtype", "shape")):
++            raise ValueError("mismatched candidate tensor")
++        candidate = restore_image(image)
++        for c in range(original.shape[1]):
++            if c not in permit.columns and original[:, c].tobytes() != candidate[:, c].tobytes():
++                raise ValueError("synthetic defect outside allowlist")
++    if max(permit.columns) >= base["shape"][1]:
++        raise ValueError("allowlist exceeds matrix width")
++    if any(x.row >= base["shape"][0] or x.column >= base["shape"][1] for x in public):
++        raise ValueError("item outside tensor")
++    diagnostic = tuple(x for x in public if x.role == "diagnostic")
++    if hits(results(original, diagnostic)) != len(diagnostic):
++        raise ValueError("diagnostic clean labels are inconsistent")
++    return {"schema": SCHEMA, "run_id": run_id, "seed": seed, "backend": backend,
++            "target": CHECKPOINT, "fixture_only": True, "public": document(public),
++            "public_sha256": digest(document(public)), "clean": base, "plants": images,
++            "requests": _wire(requests), "permit": asdict(permit),
++            "policy": "most-diagnostic-errors/stable-input-order/strict-dev-gain/first-pass",
++            "environment": environment()}
++
++
++def validate_plan(p: dict, approved_sha: str) -> Permit:
++    """Rebuild from public inputs only. A matching hash alone is insufficient."""
++    if type(p) is not dict or digest(p) != approved_sha:
++        raise ValueError("inconsistent plan digest")
++    try:
++        policy = p["permit"]
++        permit = Permit(policy["name"], tuple(policy["columns"]), policy["max_requests"])
++        rebuilt = plan(decode(p["public"], OPEN), restore_image(p["clean"]),
++                       [restore_image(x) for x in p["plants"]], p["requests"], permit,
++                       run_id=p["run_id"], seed=p["seed"], backend=p["backend"])
++    except (KeyError, TypeError, AttributeError, IndexError, OverflowError) as exc:
++        raise ValueError("malformed public plan") from exc
++    if digest(rebuilt) != approved_sha:
++        raise ValueError("noncanonical or stale plan")
++    return permit
+diff --git a/selfedit/r1/decide.py b/selfedit/r1/decide.py
+index d27ca71cada44f1adf9beaa05b935dcfa87959cd..a567473e2ac35396013e93db5f514cf9c8c8b570 100644
+--- a/selfedit/r1/decide.py
++++ b/selfedit/r1/decide.py
+@@ -1,21 +1,15 @@
+ """Public-only decisions over operator-supplied synthetic matrices and requests."""
+ from __future__ import annotations
+ 
+-import hashlib
+ import json
+-import math
+-import platform
+-import sys
+ from dataclasses import asdict, dataclass
+-from importlib import metadata
+ from pathlib import Path
+ 
+-import numpy as np
+-
+-from . import CHECKPOINT, SCHEMA
++from . import SCHEMA
++from .contract import environment as environment, plan as plan, validate_plan
+ from .evidence import digest, encode, publish
+ from .operator import Permit, _trial, restore_image, snapshot
+-from .records import OPEN, decode, document, hits, normalized, results, validate
++from .records import OPEN, decode, hits, normalized, results
+ 
+ 
+ @dataclass(frozen=True)
+@@ -25,75 +19,9 @@ class Approval:
+     plan_sha256: str
+ 
+ 
+-def environment() -> dict:
+-    def version(package):
+-        try:
+-            return metadata.version(package)
+-        except metadata.PackageNotFoundError:
+-            return None
+-
+-    source = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+-              for p in sorted(Path(__file__).parent.glob("*.py"))}
+-    return {"python": sys.version, "implementation": platform.python_implementation(),
+-            "system": platform.system(), "release": platform.release(),
+-            "machine": platform.machine(), "byteorder": sys.byteorder,
+-            "numpy": np.__version__, "torch": version("torch"),
+-            "transformers": version("transformers"), "source_sha256": source,
+-            "device": "cpu", "checkpoint_loaded": False}
+-
+-
+-def _wire(value):
+-    """Retain invalid numeric inputs as tagged JSON. Never coerce them to valid factors."""
+-    if type(value) is float and not math.isfinite(value):
+-        return {"invalid_float": repr(value)}
+-    if type(value) is dict and all(type(k) is str for k in value):
+-        return {k: _wire(v) for k, v in value.items()}
+-    if type(value) is list:
+-        return [_wire(v) for v in value]
+-    if type(value) in (bool, str, int, float, type(None)):
+-        return value
+-    raise ValueError("only JSON input and explicit nonfinite numeric fixtures are supported")
+-
+-
+-def plan(public, clean, plants, requests, permit: Permit, *, run_id: str,
+-         seed: int, backend: str = "numpy") -> dict:
+-    """Freeze an operator-authored fixture script. No hidden paths or labels here."""
+-    validate(public, OPEN)
+-    normalized(run_id)
+-    if (type(seed) is not int or seed < 0 or backend not in ("numpy", "torch")
+-            or type(permit) is not Permit or type(requests) is not list):
+-        raise ValueError("invalid plan settings")
+-    if not plants or not requests:
+-        raise ValueError("empty fixture plan")
+-    images = [snapshot(x) for x in plants]
+-    base = snapshot(clean)
+-    original = restore_image(base)
+-    for image in images:
+-        if any(image[k] != base[k] for k in ("dtype", "shape")):
+-            raise ValueError("mismatched candidate tensor")
+-        candidate = restore_image(image)
+-        for c in range(original.shape[1]):
+-            if c not in permit.columns and original[:, c].tobytes() != candidate[:, c].tobytes():
+-                raise ValueError("synthetic defect outside allowlist")
+-    if max(permit.columns) >= base["shape"][1]:
+-        raise ValueError("allowlist exceeds matrix width")
+-    if any(x.row >= base["shape"][0] or x.column >= base["shape"][1] for x in public):
+-        raise ValueError("item outside tensor")
+-    return {"schema": SCHEMA, "run_id": run_id, "seed": seed, "backend": backend,
+-            "target": CHECKPOINT, "fixture_only": True, "public": document(public),
+-            "public_sha256": digest(document(public)), "clean": base, "plants": images,
+-            "requests": _wire(requests), "permit": asdict(permit),
+-            "policy": "most-diagnostic-errors/stable-input-order/strict-dev-gain/first-pass",
+-            "environment": environment()}
+-
+-
+-def _decisions(p: dict, trace: list) -> dict:
++def _decisions(p: dict, trace: list, permit: Permit) -> dict:
+     rows = decode(p["public"], OPEN)
+     diag, dev = (tuple(x for x in rows if x.role == r) for r in OPEN)
+-    permit = Permit(p["permit"]["name"], tuple(p["permit"]["columns"]),
+-                    p["permit"]["max_requests"])
+-    if hits(results(restore_image(p["clean"]), diag)) != len(diag):
+-        raise ValueError("diagnostic clean labels are inconsistent")
+     ranked = []
+     for i, image in enumerate(p["plants"]):
+         scores = results(restore_image(image), diag)
+@@ -157,20 +85,13 @@ def freeze(proposed: dict, approval: Approval, output: Path) -> str:
+     p = json.loads(encode(proposed))  # detach all mutable caller containers
+     if approval.plan_sha256 != digest(p):
+         raise PermissionError("approval does not match this exact plan")
+-    # Reconstruct the contract to reject extra fields, stale code, or altered settings.
+-    permit = Permit(p["permit"]["name"], tuple(p["permit"]["columns"]),
+-                    p["permit"]["max_requests"])
+-    reconstructed = plan(decode(p["public"], OPEN), restore_image(p["clean"]),
+-                         [restore_image(x) for x in p["plants"]], p["requests"], permit,
+-                         run_id=p["run_id"], seed=p["seed"], backend=p["backend"])
+-    if digest(reconstructed) != approval.plan_sha256:
+-        raise ValueError("noncanonical or stale plan")
++    permit = validate_plan(p, approval.plan_sha256)
+     if output.exists():
+         raise FileExistsError(output)
+     trace = []
+     ledger = {"schema": SCHEMA, "plan": p, "approval": asdict(approval), "events": trace}
+     try:
+-        decision = _decisions(p, trace)
++        decision = _decisions(p, trace, permit)
+     except BaseException as exc:
+         publish(output, {**ledger, "status": "aborted", "error": type(exc).__name__})
+         raise
+diff --git a/selfedit/r1/final.py b/selfedit/r1/final.py
+index b0d64101d0937a296748561ccd90467f5c7293b3..d56b4ba70a207f8a9ef4bac4e39538c4cf4d27af 100644
+--- a/selfedit/r1/final.py
++++ b/selfedit/r1/final.py
+@@ -2,38 +2,34 @@
+ from __future__ import annotations
+ 
+ import argparse
+-import hashlib
+ import platform
+ from pathlib import Path
+ 
+ import numpy as np
+ 
+-from . import CHECKPOINT, SCHEMA
++from . import SCHEMA
++from .contract import validate_plan
+ from .evidence import digest, publish, read_bound
+-from .operator import Permit, restore_image, snapshot
++from .operator import restore_image, snapshot
+ from .records import CLOSED, OPEN, decode, hits, normalized, results, validate
+ 
+ 
+ def _check(ledger: dict) -> None:
+-    if ledger.get("status") != "frozen" or ledger.get("schema") != SCHEMA:
++    fields = {"schema", "plan", "approval", "events", "status", "decision"}
++    if (type(ledger) is not dict or set(ledger) != fields or ledger["status"] != "frozen"
++            or ledger["schema"] != SCHEMA or type(ledger["events"]) is not list):
+         raise ValueError("a complete frozen ledger is required")
++    approval = ledger["approval"]
++    if type(approval) is not dict or set(approval) != {"operator", "ticket", "plan_sha256"}:
++        raise ValueError("invalid approval record")
++    normalized(approval["operator"])
++    normalized(approval["ticket"])
+     p, decision = ledger["plan"], ledger["decision"]
+-    if (digest(p) != ledger["approval"]["plan_sha256"] or p["schema"] != SCHEMA
+-            or p["fixture_only"] is not True or digest(p["public"]) != p["public_sha256"]):
+-        raise ValueError("inconsistent plan")
+-    normalized(ledger["approval"]["operator"])
+-    normalized(ledger["approval"]["ticket"])
+-    source = {f.name: hashlib.sha256(f.read_bytes()).hexdigest()
+-              for f in Path(__file__).parent.glob("*.py")}
+-    if (source != p["environment"]["source_sha256"] or p["target"] != CHECKPOINT
+-            or p["environment"]["checkpoint_loaded"] is not False):
+-        raise ValueError("source or target mismatch")
++    permit = validate_plan(p, approval["plan_sha256"])
+     # Independently replay only public scalar arithmetic. No operator writes, tool
+     # dispatch, model calls, proposal generation or access to the private directory.
+     visible = decode(p["public"], OPEN)
+     diag, dev = (tuple(x for x in visible if x.role == r) for r in OPEN)
+-    permit = Permit(p["permit"]["name"], tuple(p["permit"]["columns"]),
+-                    p["permit"]["max_requests"])
+     events = iter(ledger["events"])
+ 
+     def require(**expected):
+diff --git a/tests/inspection/metadata_fixtures.py b/tests/inspection/metadata_fixtures.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..1b6e96b04441a3eeb154981708e76f9f3ca49169
+--- /dev/null
++++ b/tests/inspection/metadata_fixtures.py
+@@ -0,0 +1,55 @@
++"""Shape-only synthetic objects. The four profiles are structural subsets of config fields."""
++from dataclasses import dataclass
++
++DENSE = dict(model_type="qwen2", architectures=["Qwen2ForCausalLM"], hidden_size=896,
++             intermediate_size=4864, num_hidden_layers=24, num_attention_heads=14,
++             num_key_value_heads=2)
++LARGER = dict(DENSE, hidden_size=1536, intermediate_size=8960, num_hidden_layers=28,
++              num_attention_heads=12)
++OLMOE = dict(model_type="olmoe", architectures=["OlmoeForCausalLM"], hidden_size=2048,
++             intermediate_size=1024, num_hidden_layers=16, num_attention_heads=16,
++             num_key_value_heads=16, num_experts=64, num_experts_per_tok=8,
++             norm_topk_prob=False)
++QWEN3 = dict(model_type="qwen3_moe", architectures=["Qwen3MoeForCausalLM"],
++             hidden_size=2048, intermediate_size=6144, moe_intermediate_size=768,
++             num_hidden_layers=48, num_attention_heads=32, num_key_value_heads=4,
++             head_dim=128, num_experts=128, num_experts_per_tok=8,
++             norm_topk_prob=True, mlp_only_layers=[], decoder_sparse_step=1)
++TINY = dict(OLMOE, hidden_size=6, intermediate_size=5, num_hidden_layers=2,
++            num_attention_heads=2, num_key_value_heads=1, num_experts=4,
++            num_experts_per_tok=2)
++ORDER = ("gate", "up")
++
++
++@dataclass
++class Stub:
++    shape: tuple[int, ...]
++    dtype: str = "torch.bfloat16"
++
++    def __getattr__(self, name):
++        raise AssertionError(f"unexpected tensor access {name}")
++
++    def __getitem__(self, key):
++        raise AssertionError("tensor indexing forbidden")
++
++    def __setitem__(self, key, value):
++        raise AssertionError("writes forbidden")
++
++
++def inventory(config, fused=False):
++    h = config["hidden_size"]
++    width = config.get("moe_intermediate_size", config["intermediate_size"])
++    count = config.get("num_experts", 0)
++    for layer in range(config["num_hidden_layers"]):
++        base = f"model.layers.{layer}.mlp."
++        if count:
++            yield base + "gate.weight", Stub((count, h))
++        if fused:
++            yield base + "experts.gate_up_proj", Stub((count, 2 * width, h))
++            yield base + "experts.down_proj", Stub((count, h, width))
++        else:
++            for index in range(max(1, count)):
++                path = base + (f"experts.{index}." if count else "")
++                yield path + "gate_proj.weight", Stub((width, h))
++                yield path + "up_proj.weight", Stub((width, h))
++                yield path + "down_proj.weight", Stub((h, width))
+diff --git a/tests/inspection/test_catalog.py b/tests/inspection/test_catalog.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..d33edbc58036bda782102802a3fa4cb99e659e43
+--- /dev/null
++++ b/tests/inspection/test_catalog.py
+@@ -0,0 +1,115 @@
++from dataclasses import FrozenInstanceError
++from unittest import TestCase
++
++from metadata_fixtures import DENSE, LARGER, OLMOE, ORDER, QWEN3, TINY, Stub, inventory
++from selfedit.inspection import describe, identify
++
++
++class CatalogTests(TestCase):
++    def test_four_synthetic_profiles(self):
++        for cfg, width, dim, per_layer in ((DENSE, 4864, 64, 3), (LARGER, 8960, 128, 3),
++                                           (OLMOE, 1024, 128, 193), (QWEN3, 768, 128, 385)):
++            with self.subTest(family=cfg["model_type"]):
++                cat = describe(cfg, inventory(cfg))
++                a = cat.architecture
++                self.assertEqual((a.intermediate, a.head_dim), (width, dim))
++                self.assertEqual(len(cat.parameters), per_layer * a.layers)
++                self.assertEqual(cat.layout, "separate" if a.experts else "dense")
++                end = a.experts - 1 if a.experts else None
++                last = cat.projection(a.layers - 1, "down", end)
++                self.assertEqual(last.parameter.shape, (a.hidden, width))
++                self.assertEqual(last.parameter.expert_id, end)
++                self.assertEqual(last.parameter.dtype, "bfloat16")
++                if a.experts:
++                    packed = describe(cfg, inventory(cfg, True), fused_order=ORDER)
++                    self.assertEqual(packed.layout, "fused")
++                    self.assertEqual(packed.memory(batch=1, tokens=4), cat.memory(batch=1, tokens=4))
++                    self.assertEqual(packed.projection(a.layers - 1, "gate", end).axis_ranges,
++                                     ((end, end + 1), (0, width), (0, a.hidden)))
++
++    def test_fused_ranges_and_router_boundary(self):
++        cat = describe(TINY, inventory(TINY, True), fused_order=ORDER)
++        self.assertEqual(cat.projection(1, "up", 3).axis_ranges, ((3, 4), (5, 10), (0, 6)))
++        self.assertEqual(cat.projection(1, "gate", 3).axis_ranges, ((3, 4), (0, 5), (0, 6)))
++        self.assertEqual(cat.projection(0, "down", 0).axis_ranges, ((0, 1), (0, 6), (0, 5)))
++        routers = [p for p in cat.parameters if p.component == "router"]
++        self.assertEqual([p.layer for p in routers], [0, 1])
++        self.assertTrue(all(p.name.endswith("mlp.gate.weight") for p in routers))
++        for address in ((1, "router", 0), (1, "gate.weight", 1), (1, "up", True),
++                        (-1, "down", 0), (2, "up", 0), (True, "up", 0), (1, "up", 4),
++                        (0, "up", None), (0, "down", -1), (0, "gate_up", 0)):
++            with self.subTest(address=address), self.assertRaises(ValueError):
++                cat.projection(*address)
++
++    def test_dense_boundary_and_restricted_inventory(self):
++        rows = list(inventory(DENSE))
++        other = ["model.embed_tokens.weight", "model.layers.0.self_attn.q_proj.weight",
++                 "model.layers.0.input_layernorm.weight", "model.norm.weight", "lm_head.weight"]
++        rows.extend((name, Stub((896,), "float32")) for name in other)
++        cat = describe(DENSE, reversed(rows))
++        self.assertEqual({p.name for p in cat.parameters if p.component == "restricted"}, set(other))
++        self.assertEqual(cat.projection(0, "gate").parameter.name, "model.layers.0.mlp.gate_proj.weight")
++        with self.assertRaises(ValueError):
++            cat.projection(0, "down", 0)
++        with self.assertRaises(ValueError):
++            cat.projection(0, "lm_head")
++
++    def test_no_tensor_references_or_mutable_output(self):
++        rows = list(inventory(TINY))
++        cfg = TINY.copy()
++        cat = describe(cfg, rows)
++        p = cat.projection(0, "gate", 0).parameter
++        rows[1][1].shape = (1,)
++        cfg["num_experts"] = 9
++        self.assertEqual((p.shape, cat.architecture.experts), ((5, 6), 4))
++        with self.assertRaises(FrozenInstanceError):
++            p.shape = ()
++        self.assertEqual(set(vars(p)), {"name", "shape", "dtype", "layer", "component", "expert_id"})
++
++    def test_unsupported_configs(self):
++        for cfg in (dict(TINY, model_type="unknown"), dict(TINY, architectures=["Other"]),
++                    dict(TINY, num_experts_per_tok=5), dict(TINY, norm_topk_prob=1),
++                    dict(TINY, num_hidden_layers=True), dict(TINY, num_key_value_heads=3),
++                    dict(DENSE, num_experts=8), dict(DENSE, hidden_size=895),
++                    dict(DENSE, head_dim=32), dict(QWEN3, decoder_sparse_step=2),
++                    dict(QWEN3, mlp_only_layers=[0]), dict(QWEN3, moe_intermediate_size=0)):
++            with self.subTest(cfg=cfg), self.assertRaises(ValueError):
++                identify(cfg)
++
++    def test_partial_duplicate_mixed_and_malformed_layouts(self):
++        rows = list(inventory(TINY))
++        fused = list(inventory(TINY, True))
++        key, obj = rows[1]
++        bad = [rows[:-1], rows + [rows[0]], rows[:13] + fused[3:], rows + [("extra.mlp.x", obj)],
++               [(rows[0][0], Stub((6, 4)))] + rows[1:],
++               [(fused[0][0], fused[0][1]), (fused[1][0], Stub((4, 6, 10)))] + fused[2:]]
++        for name in (key.replace(".0.mlp", ".2.mlp"), key.replace(".0.mlp", ".00.mlp"),
++                     key.replace("experts.0", "experts.4"), key + ".extra",
++                     key.replace("gate_proj", "gate"), "other.weight"):
++            bad.append([rows[0], (name, obj), *rows[2:]])
++        for stub in (Stub((6, 5)), Stub((0, 6)), Stub((True, 6)), Stub((5, 6), "int8")):
++            bad.append([rows[0], (key, stub), *rows[2:]])
++        for n, data in enumerate(bad):
++            with self.subTest(case=n), self.assertRaises(ValueError):
++                order = ORDER if any(k.endswith("gate_up_proj") for k, _ in data) else None
++                describe(TINY, data, fused_order=order)
++
++    def test_fusion_requires_declared_order(self):
++        for order in (None, ("up", "gate")):
++            with self.assertRaises(ValueError):
++                describe(TINY, inventory(TINY, True), fused_order=order)
++        with self.assertRaises(ValueError):
++            describe(TINY, inventory(TINY), fused_order=ORDER)
++
++    def test_memory_components_and_no_active_expert_discount(self):
++        rows = list(inventory(TINY)) + [("model.norm.weight", Stub((6,), "float32"))]
++        m = describe(TINY, rows).memory(batch=2, tokens=3)
++        self.assertEqual(m.mlp_and_router_bytes, 2 * (4 * 6 + 4 * 3 * 5 * 6) * 2)
++        self.assertEqual(m.listed_parameter_bytes, m.mlp_and_router_bytes + 24)
++        self.assertEqual(m.kv_cache_bytes, 2 * 2 * 3 * 2 * 1 * 3 * 2)
++        self.assertEqual(m.router_logits_bytes, 2 * 3 * 2 * 4 * 4)
++        dense = describe(DENSE, inventory(DENSE))
++        self.assertEqual(dense.memory(batch=1, tokens=2048).router_logits_bytes, 0)
++        for invalid in (0, True, -1, 1.5):
++            with self.assertRaises(ValueError):
++                dense.memory(batch=1, tokens=invalid)
+diff --git a/tests/inspection/test_routing.py b/tests/inspection/test_routing.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..81d5455e96944770087cea4c4766a3aab6d9d7df
+--- /dev/null
++++ b/tests/inspection/test_routing.py
+@@ -0,0 +1,78 @@
++from dataclasses import FrozenInstanceError
++from unittest import TestCase
++
++import numpy as np
++
++from metadata_fixtures import DENSE, QWEN3, TINY, inventory
++from selfedit.inspection import describe, inspect_router
++
++
++class RoutingTests(TestCase):
++    def setUp(self):
++        self.cat = describe(TINY, inventory(TINY))
++        self.logits = np.log(np.array([[4., 3., 2., 1.]], dtype=np.float32))
++        self.ids = np.array([[0, 1]])
++        self.weights = np.array([[.4, .3]])
++
++    def test_derived_and_observed_are_distinct(self):
++        ref, = inspect_router(self.cat, 0, self.logits)
++        self.assertEqual((ref.source, ref.expert_ids, ref.position), ("derived", (0, 1), (0,)))
++        self.assertFalse(ref.boundary_tie)
++        self.assertAlmostEqual(sum(ref.weights), .7, places=6)
++        actual, = inspect_router(self.cat, 0, self.logits, ids=self.ids, weights=self.weights)
++        self.assertEqual((actual.source, actual.weights), ("observed", (.4, .3)))
++        self.assertEqual(self.ids.tolist(), [[0, 1]])
++        self.assertEqual(self.weights.tolist(), [[.4, .3]])
++        self.assertEqual(tuple(self.logits[0]), actual.logits)
++        self.ids.fill(3)
++        self.weights.fill(0.)
++        self.logits.fill(0.)
++        self.assertEqual((actual.expert_ids, actual.weights), ((0, 1), (.4, .3)))
++        self.assertGreater(actual.logits[0], 1.)
++        with self.assertRaises(FrozenInstanceError):
++            actual.source = "modified"
++
++    def test_qwen3_normalization(self):
++        cfg = dict(QWEN3, num_hidden_layers=1, num_experts=4, num_experts_per_tok=2)
++        cat = describe(cfg, inventory(cfg))
++        got, = inspect_router(cat, 0, self.logits, ids=self.ids, weights=self.weights / .7)
++        self.assertAlmostEqual(sum(got.weights), 1.)
++        with self.assertRaises(ValueError):
++            inspect_router(cat, 0, self.logits, ids=self.ids, weights=self.weights)
++
++    def test_mask_and_cutoff_ties(self):
++        x = np.zeros((2, 3, 4))
++        x.flags.writeable = False
++        mask = np.array([[True, False, False], [False, True, True]])
++        routes = inspect_router(self.cat, 1, x, mask=mask)
++        self.assertEqual([r.position for r in routes], [(0, 0), (1, 1), (1, 2)])
++        self.assertTrue(all(r.boundary_tie and r.expert_ids == (0, 1) for r in routes))
++        observed = inspect_router(self.cat, 1, x, mask=mask,
++                                  ids=np.tile([3, 0], (2, 3, 1)), weights=np.full((2, 3, 2), .25))
++        self.assertTrue(all(r.boundary_tie and r.expert_ids == (3, 0) for r in observed))
++        self.assertEqual(inspect_router(self.cat, 1, x, mask=~np.ones_like(mask)), ())
++
++    def test_invalid_observed_pairs(self):
++        for ids, weights in ((None, self.weights), (self.ids, None), ([[0, 0]], self.weights),
++                             ([[0, 4]], self.weights), ([[-1, 0]], self.weights),
++                             ([[0., 1.]], self.weights), ([[0, 2]], [[.4, .2]]),
++                             ([[0, 1]], [[.3, .4]]), ([[0]], [[.4]]),
++                             (self.ids, [[0., np.nan]]), (self.ids, [[1., -.1]])):
++            with self.subTest(ids=ids, weights=weights), self.assertRaises(ValueError):
++                inspect_router(self.cat, 0, self.logits,
++                               ids=None if ids is None else np.asarray(ids),
++                               weights=None if weights is None else np.asarray(weights))
++
++    def test_invalid_logits_mask_layer_and_dense(self):
++        for x in (np.empty((0, 4)), np.ones(4), np.ones((2, 3)), np.ones((1, 4), dtype=int),
++                  np.full((1, 4), np.inf), np.full((1, 4), 1.e100), np.full((1, 4), np.nan)):
++            with self.assertRaises(ValueError):
++                inspect_router(self.cat, 0, x)
++        for mask in (np.ones((2,), bool), np.ones((1,), int)):
++            with self.assertRaises(ValueError):
++                inspect_router(self.cat, 0, self.logits, mask=mask)
++        for layer in (-1, True, 2):
++            with self.assertRaises(ValueError):
++                inspect_router(self.cat, layer, self.logits)
++        with self.assertRaises(ValueError):
++            inspect_router(describe(DENSE, inventory(DENSE)), 0, self.logits)
+diff --git a/tests/r1/test_plan_parity.py b/tests/r1/test_plan_parity.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..587db0fea0e3441d8291e7d861da18e30cf6c6cc
+--- /dev/null
++++ b/tests/r1/test_plan_parity.py
+@@ -0,0 +1,139 @@
++"""Public-plan validation, independently replayed events and pre-opening custody."""
++from copy import deepcopy
++from pathlib import Path
++from tempfile import TemporaryDirectory
++from unittest import TestCase
++from unittest.mock import patch
++
++import numpy as np
++
++from fixture import approve, items, make, proposal
++from selfedit.r1 import decide, final
++from selfedit.r1.evidence import digest, publish, read_bound
++from selfedit.r1.operator import restore_image, snapshot
++from selfedit.r1.records import OPEN
++
++
++class Parity(TestCase):
++    def setUp(self):
++        tmp = TemporaryDirectory()
++        self.addCleanup(tmp.cleanup)
++        self.root = Path(tmp.name)
++        self.private = self.root / "never-created"
++        self.public = tuple(i for i in items() if i.role in OPEN)
++        p = make(self.public)
++        path = self.root / "valid"
++        self.anchor = decide.freeze(p, approve(p), path)
++        self.valid = read_bound(path, self.anchor)
++        final._check(self.valid)
++        self.serial = 0
++
++    def blocked(self, ledger, *, old_anchor=False):
++        self.serial += 1
++        path = self.root / str(self.serial)
++        sha = publish(path, ledger)  # fresh test anchor to isolate semantic validation
++        if old_anchor:
++            sha = self.anchor
++        with patch.object(final, "read_bound", wraps=read_bound) as reads, \
++                patch.object(final, "publish") as writes, self.assertRaises(ValueError):
++            final.release(path, sha, self.private, "0" * 64, "synthetic")
++        reads.assert_called_once_with(path, sha)
++        writes.assert_not_called()
++        self.assertFalse(self.private.exists())
++
++    def both_reject(self, p, reason="."):
++        ledger = deepcopy(self.valid)
++        ledger["plan"] = p
++        ledger["approval"]["plan_sha256"] = digest(p)
++        self.assertEqual(ledger["events"], self.valid["events"])
++        output = self.root / "should-not-freeze"
++        with self.assertRaisesRegex(ValueError, reason):
++            decide.freeze(p, approve(p), output)
++        self.assertFalse(output.exists())
++        with self.assertRaisesRegex(ValueError, reason):
++            final._check(ledger)
++        self.blocked(ledger)
++
++    def test_coordinator_rehashed_clean_outside_columns(self):
++        p = deepcopy(self.valid["plan"])
++        self.assertEqual(p["permit"]["columns"], [0, 1])
++        clean = restore_image(p["clean"])
++        clean[0, 2] = 0.3
++        p["clean"] = snapshot(clean)
++        self.both_reject(p, "synthetic defect outside allowlist")
++
++    def test_signed_zero_in_unselected_plant(self):
++        p = deepcopy(self.valid["plan"])
++        self.assertEqual(self.valid["decision"]["selected"], 1)
++        a = restore_image(p["plants"][0])
++        self.assertTrue(np.signbit(a[0, 2]))
++        a[0, 2] = 0.0
++        p["plants"][0] = snapshot(a)
++        self.both_reject(p, "outside allowlist")
++
++    def test_clean_diagnostic_labels(self):
++        p = deepcopy(self.valid["plan"])
++        a = restore_image(p["clean"])
++        a[0, 0] = 0.8
++        p["clean"] = snapshot(a)
++        self.both_reject(p, "clean labels")
++
++    def test_rehashed_contract_variants(self):
++        for path, value in (
++            ("seed", True), ("seed", -1), ("backend", "cuda"), ("run_id", " "),
++            ("policy", "different"), ("unrecorded", 0), ("fixture_only", 1),
++            ("target", "other"), ("permit.columns", [0, 1, 3]),
++            ("permit.columns", [0, 0]), ("permit.unused", "x"),
++            ("environment.device", "gpu"), ("environment.checkpoint_loaded", True),
++            ("environment.numpy", "unknown"), ("environment.source_sha256", {}),
++            ("clean.shape", [4, 6]), ("requests", {}), ("requests", []),
++            ("plants", []), ("plants", [None]), ("public_sha256", "x"),
++            ("public.items", [{}]), ("public.items", [None]),
++        ):
++            with self.subTest(field=path, value=value):
++                p = deepcopy(self.valid["plan"])
++                obj = p
++                *keys, field = path.split(".")
++                for k in keys:
++                    obj = obj[k]
++                obj[field] = value
++                self.both_reject(p)
++
++    def test_out_of_bounds_public_item_with_new_public_digest(self):
++        p = deepcopy(self.valid["plan"])
++        p["public"]["items"][0]["row"] = 8
++        p["public_sha256"] = digest(p["public"])
++        self.both_reject(p, "item outside tensor")
++
++    def test_envelope_events_and_approval(self):
++        for mutate in (
++            lambda x: x.update(extra=True),
++            lambda x: x["approval"].update(extra=True),
++            lambda x: x["approval"].update(ticket=" "),
++            lambda x: x["approval"].update(plan_sha256="0" * 64),
++            lambda x: x["events"][0]["candidates"].reverse(),
++            lambda x: x["events"].append(x["events"][-1]),
++            lambda x: x["decision"].update(stop="budget"),
++        ):
++            with self.subTest(mutation=mutate):
++                ledger = deepcopy(self.valid)
++                mutate(ledger)
++                self.blocked(ledger)
++
++    def test_external_anchor_precedes_semantics(self):
++        ledger = deepcopy(self.valid)
++        ledger["plan"]["seed"] += 1
++        ledger["approval"]["plan_sha256"] = digest(ledger["plan"])
++        final._check(ledger)  # valid plan and trace, different bytes
++        with patch.object(final, "_check", side_effect=AssertionError("unexpected replay")):
++            self.blocked(ledger, old_anchor=True)
++
++    def test_independent_replay_including_rejected_requests(self):
++        path = self.root / "invalid-request"
++        p = make(self.public, [proposal(float("nan")), proposal(2, column=-1), proposal(.25)])
++        ledger = read_bound(path, decide.freeze(p, approve(p), path))
++        with patch.object(decide, "_decisions", side_effect=AssertionError), \
++                patch.object(decide, "_trial", side_effect=AssertionError):
++            final._check(ledger)
++            ledger["events"][3]["attempted"] = True
++            self.blocked(ledger)
