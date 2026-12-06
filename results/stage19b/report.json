@@ -1,0 +1,17 @@
+{
+  "groups": 24,
+  "views": 96,
+  "groups_with_regressions": 5,
+  "groups_with_improvements": 6,
+  "groups_with_both": 4,
+  "net_accuracy_change": 0.0,
+  "bootstrap_interval": [
+    -0.041666666666666664,
+    0.041666666666666664
+  ],
+  "bootstrap_seed": 1920,
+  "bootstrap_samples": 20000,
+  "exact_restoration": true,
+  "capability_preservation_established": false,
+  "retrospective": true
+}

@@ -1,0 +1,24 @@
+{
+  "matched_presentations": 24,
+  "counts_correct": 13,
+  "reported_correct": 24,
+  "counts_failures": 11,
+  "compatible_assignments_in_toy_model": 2048,
+  "possible_derivation_failure_counts_in_toy_model": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "direct_latent_derivation_measurement": false,
+  "failure_specific_neural_cause_identified": false,
+  "interpretation": "Binary response outcomes alone cannot distinguish derivation failure from readout failure in this hypothetical model."
+}

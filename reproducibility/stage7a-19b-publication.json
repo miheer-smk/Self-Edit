@@ -1,0 +1,114 @@
+[
+    {
+        "Stage":  "10A",
+        "OriginalArchive":  "SELF-EDIT_Stage10A_Evidence.zip",
+        "OriginalSHA256":  "d5658733bbe1515010025df80c200aab175a2439c11a6d2a8f7145ff079776ad",
+        "OriginalSizeBytes":  27479162,
+        "OriginalEntries":  103,
+        "PublicationStatus":  "Numeric evidence published; original benchmark-bearing ZIP retained locally."
+    },
+    {
+        "Stage":  "10B",
+        "OriginalArchive":  "SELF_EDIT_Stage10B_Local_Audit.zip",
+        "OriginalSHA256":  "adabea343377c092ce071682dca84aa84aeb7ed958e88bb95ff4430f5ac073ba",
+        "OriginalSizeBytes":  56629,
+        "OriginalEntries":  4,
+        "PublicationStatus":  "Audit and numerical crosswalk published; original annotation packet and quoted justifications retained locally."
+    },
+    {
+        "Stage":  "12D",
+        "OriginalArchive":  "SELF-EDIT_Stage12D_Evidence.zip",
+        "OriginalSHA256":  "6ec8ea639df840b7e7d6b1acb2af0af54fd11d41d525ed731aa339a4f117392d",
+        "OriginalSizeBytes":  13731930,
+        "OriginalEntries":  56,
+        "PublicationStatus":  "Original evidence archive preserved."
+    },
+    {
+        "Stage":  "13A",
+        "OriginalArchive":  "SELF-EDIT_Stage13A_Evidence.zip",
+        "OriginalSHA256":  "34f64353133a6df8b9cfb7dd19ade7c4d2eab5e1eb22b22c9a75f80fb51d1072",
+        "OriginalSizeBytes":  13768341,
+        "OriginalEntries":  56,
+        "PublicationStatus":  "Original evidence archive preserved."
+    },
+    {
+        "Stage":  "13B",
+        "OriginalArchive":  "SELF-EDIT_Stage13B_Evidence.zip",
+        "OriginalSHA256":  "dd9bb007b1d87f29d63652aceaff33018f96631dcc4656348cd10ac44ab6f3e0",
+        "OriginalSizeBytes":  13774877,
+        "OriginalEntries":  56,
+        "PublicationStatus":  "Original evidence archive preserved."
+    },
+    {
+        "Stage":  "14B",
+        "OriginalArchive":  "SELF-EDIT_Stage14B_Evidence.zip",
+        "OriginalSHA256":  "0de65c456d4fe1eaf0a6f48c8e42283b7283d1d2aadc2271ec931d3ebc990997",
+        "OriginalSizeBytes":  6917245,
+        "OriginalEntries":  32,
+        "PublicationStatus":  "Original evidence archive preserved."
+    },
+    {
+        "Stage":  "15B",
+        "OriginalArchive":  "SELF-EDIT_Stage15B_Evidence.zip",
+        "OriginalSHA256":  "d0c265c5c769e15259bf9cda1b0ff1c943aca0e27d2bafc31e232a90064cc5d0",
+        "OriginalSizeBytes":  12285030,
+        "OriginalEntries":  64,
+        "PublicationStatus":  "Original evidence archive preserved."
+    },
+    {
+        "Stage":  "17A",
+        "OriginalArchive":  "SELF-EDIT_Stage17A_Evidence.zip",
+        "OriginalSHA256":  "8ddc1028d5cdd80f0082ca57696da04397e6acb00f9a7e7c89a00479569a4f40",
+        "OriginalSizeBytes":  82001277,
+        "OriginalEntries":  296,
+        "PublicationStatus":  "Original evidence archive preserved."
+    },
+    {
+        "Stage":  "18B",
+        "OriginalArchive":  "SELF-EDIT_Stage18B_Evidence.zip",
+        "OriginalSHA256":  "94363a013efafb36ff02099823f2df9aa8206b46720b76d7a2616f08545e126f",
+        "OriginalSizeBytes":  82174613,
+        "OriginalEntries":  296,
+        "PublicationStatus":  "Numeric evidence published; original benchmark-bearing ZIP retained locally."
+    },
+    {
+        "Stage":  "7A",
+        "OriginalArchive":  "SELF-EDIT_Stage7A_Evidence.zip",
+        "OriginalSHA256":  "8e10c7eb99abbf389fa0ca53520bcb7f0a7fdb85858cf70a99b0e2ebe675c4ba",
+        "OriginalSizeBytes":  27443624,
+        "OriginalEntries":  199,
+        "PublicationStatus":  "Original evidence archive preserved."
+    },
+    {
+        "Stage":  "7B",
+        "OriginalArchive":  "SELF-EDIT_Stage7B_Evidence.zip",
+        "OriginalSHA256":  "826df2047009129f256b26daf32e1381c4cabed1bfd37c9dfadf6dc06f4b448a",
+        "OriginalSizeBytes":  41209366,
+        "OriginalEntries":  295,
+        "PublicationStatus":  "Original evidence archive preserved."
+    },
+    {
+        "Stage":  "8A",
+        "OriginalArchive":  "SELF-EDIT_Stage8A_Evidence.zip",
+        "OriginalSHA256":  "fc020a2d5515eaf5c7180cfe66419fc5a6c734b0b3935774788e782fd8061365",
+        "OriginalSizeBytes":  20758610,
+        "OriginalEntries":  119,
+        "PublicationStatus":  "Original evidence archive preserved."
+    },
+    {
+        "Stage":  "8B",
+        "OriginalArchive":  "SELF-EDIT_Stage8B_Evidence.zip",
+        "OriginalSHA256":  "04a0f5e1ec0536cbb1d114f3a207db0402791926ea2cbf926ac555daa3b8ebc2",
+        "OriginalSizeBytes":  32035745,
+        "OriginalEntries":  119,
+        "PublicationStatus":  "Original evidence archive preserved."
+    },
+    {
+        "Stage":  "9A",
+        "OriginalArchive":  "SELF-EDIT_Stage9A_Evidence.zip",
+        "OriginalSHA256":  "59467302d2f9bbc91dd53182a537044d4e3756a908c9d91304e49efa6f4a7e40",
+        "OriginalSizeBytes":  36543339,
+        "OriginalEntries":  135,
+        "PublicationStatus":  "Original evidence archive preserved."
+    }
+]

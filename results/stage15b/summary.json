@@ -1,0 +1,110 @@
+{
+  "counts_only": {
+    "correct": 1,
+    "incorrect": 3,
+    "invalid": 2
+  },
+  "records": [
+    {
+      "condition": "counts_only",
+      "direct_outcome": "incorrect",
+      "direct_response": "80%",
+      "historical_correct": 2,
+      "record": 0,
+      "termination": "eos"
+    },
+    {
+      "condition": "reported_percentage",
+      "direct_outcome": "correct",
+      "direct_response": "90",
+      "historical_correct": 4,
+      "record": 0,
+      "termination": "eos"
+    },
+    {
+      "condition": "counts_only",
+      "direct_outcome": "incorrect",
+      "direct_response": "60%",
+      "historical_correct": 2,
+      "record": 1,
+      "termination": "eos"
+    },
+    {
+      "condition": "reported_percentage",
+      "direct_outcome": "correct",
+      "direct_response": "70",
+      "historical_correct": 4,
+      "record": 1,
+      "termination": "eos"
+    },
+    {
+      "condition": "counts_only",
+      "direct_outcome": "incorrect",
+      "direct_response": "40%",
+      "historical_correct": 2,
+      "record": 2,
+      "termination": "eos"
+    },
+    {
+      "condition": "reported_percentage",
+      "direct_outcome": "correct",
+      "direct_response": "84",
+      "historical_correct": 4,
+      "record": 2,
+      "termination": "eos"
+    },
+    {
+      "condition": "counts_only",
+      "direct_outcome": "correct",
+      "direct_response": "75",
+      "historical_correct": 2,
+      "record": 3,
+      "termination": "eos"
+    },
+    {
+      "condition": "reported_percentage",
+      "direct_outcome": "correct",
+      "direct_response": "75",
+      "historical_correct": 4,
+      "record": 3,
+      "termination": "eos"
+    },
+    {
+      "condition": "counts_only",
+      "direct_outcome": "invalid",
+      "direct_response": "64",
+      "historical_correct": 2,
+      "record": 4,
+      "termination": "tie"
+    },
+    {
+      "condition": "reported_percentage",
+      "direct_outcome": "correct",
+      "direct_response": "64",
+      "historical_correct": 4,
+      "record": 4,
+      "termination": "eos"
+    },
+    {
+      "condition": "counts_only",
+      "direct_outcome": "invalid",
+      "direct_response": "73.33333",
+      "historical_correct": 3,
+      "record": 5,
+      "termination": "limit"
+    },
+    {
+      "condition": "reported_percentage",
+      "direct_outcome": "correct",
+      "direct_response": "80",
+      "historical_correct": 4,
+      "record": 5,
+      "termination": "eos"
+    }
+  ],
+  "reported_percentage": {
+    "correct": 6,
+    "incorrect": 0,
+    "invalid": 0
+  }
+}

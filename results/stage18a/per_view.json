@@ -1,0 +1,2114 @@
+[
+  {
+    "view": 0,
+    "case": 0,
+    "original": {
+      "log_loss": 4.665962018925133e-08,
+      "correct_probability": 0.9999999533403809,
+      "brier": 3.075035207377433e-15,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 6.985519525444488e-07,
+      "correct_probability": 0.9999993014482914,
+      "brier": 7.430638176001779e-13,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 4.665962018925133e-08,
+      "correct_probability": 0.9999999533403809,
+      "brier": 3.075035207377433e-15,
+      "correct": true
+    }
+  },
+  {
+    "view": 1,
+    "case": 0,
+    "original": {
+      "log_loss": 2.3001185997351027e-07,
+      "correct_probability": 0.9999997699881665,
+      "brier": 7.874182953865945e-14,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 9.100251227063607e-08,
+      "correct_probability": 0.9999999089974919,
+      "brier": 1.217814239519429e-14,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 2.3001185997351027e-07,
+      "correct_probability": 0.9999997699881665,
+      "brier": 7.874182953865945e-14,
+      "correct": true
+    }
+  },
+  {
+    "view": 2,
+    "case": 0,
+    "original": {
+      "log_loss": 5.740034327423231e-08,
+      "correct_probability": 0.9999999425996584,
+      "brier": 4.748153050313624e-15,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 7.051165299263122e-07,
+      "correct_probability": 0.9999992948837186,
+      "brier": 7.862118507589194e-13,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 5.740034327423231e-08,
+      "correct_probability": 0.9999999425996584,
+      "brier": 4.748153050313624e-15,
+      "correct": true
+    }
+  },
+  {
+    "view": 3,
+    "case": 0,
+    "original": {
+      "log_loss": 2.642355793676841e-07,
+      "correct_probability": 0.9999997357644556,
+      "brier": 1.0232886860289311e-13,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 8.583238640070672e-08,
+      "correct_probability": 0.9999999141676172,
+      "brier": 1.0487058899974656e-14,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 2.642355793676841e-07,
+      "correct_probability": 0.9999997357644556,
+      "brier": 1.0232886860289311e-13,
+      "correct": true
+    }
+  },
+  {
+    "view": 4,
+    "case": 1,
+    "original": {
+      "log_loss": 4.1863103509766185e-06,
+      "correct_probability": 0.9999958136984116,
+      "brier": 2.890627131617911e-11,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 5.6030238820042745e-06,
+      "correct_probability": 0.9999943969918149,
+      "brier": 6.081147150787027e-11,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 4.1863103509766185e-06,
+      "correct_probability": 0.9999958136984116,
+      "brier": 2.890627131617911e-11,
+      "correct": true
+    }
+  },
+  {
+    "view": 5,
+    "case": 1,
+    "original": {
+      "log_loss": 1.6460281462184458e-06,
+      "correct_probability": 0.9999983539732085,
+      "brier": 4.0380975687595e-12,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 2.6342141527730554e-05,
+      "correct_probability": 0.9999736582054234,
+      "brier": 1.0854240462469765e-09,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 1.6460281462184458e-06,
+      "correct_probability": 0.9999983539732085,
+      "brier": 4.0380975687595e-12,
+      "correct": true
+    }
+  },
+  {
+    "view": 6,
+    "case": 1,
+    "original": {
+      "log_loss": 6.499311081413266e-06,
+      "correct_probability": 0.9999935007100391,
+      "brier": 6.685594356551754e-11,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 1.5861193698399011e-06,
+      "correct_probability": 0.999998413881888,
+      "brier": 4.41923575851073e-12,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 6.499311081413266e-06,
+      "correct_probability": 0.9999935007100391,
+      "brier": 6.685594356551754e-11,
+      "correct": true
+    }
+  },
+  {
+    "view": 7,
+    "case": 1,
+    "original": {
+      "log_loss": 9.576655967904843e-06,
+      "correct_probability": 0.9999904233898881,
+      "brier": 1.229749480210171e-10,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 6.310200674640985e-05,
+      "correct_probability": 0.9999368999841434,
+      "brier": 5.617992122492207e-09,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 9.576655967904843e-06,
+      "correct_probability": 0.9999904233898881,
+      "brier": 1.229749480210171e-10,
+      "correct": true
+    }
+  },
+  {
+    "view": 8,
+    "case": 2,
+    "original": {
+      "log_loss": 4.697314461952794e-06,
+      "correct_probability": 0.9999953026965704,
+      "brier": 3.003019289815305e-11,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 1.4393121730294583e-06,
+      "correct_probability": 0.9999985606888627,
+      "brier": 2.809249129473054e-12,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 4.697314461952794e-06,
+      "correct_probability": 0.9999953026965704,
+      "brier": 3.003019289815305e-11,
+      "correct": true
+    }
+  },
+  {
+    "view": 9,
+    "case": 2,
+    "original": {
+      "log_loss": 1.4187184088989405e-06,
+      "correct_probability": 0.9999985812825974,
+      "brier": 3.014096479581195e-12,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 6.27557985838509e-07,
+      "correct_probability": 0.999999372442211,
+      "brier": 5.472642725026793e-13,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 1.4187184088989405e-06,
+      "correct_probability": 0.9999985812825974,
+      "brier": 3.014096479581195e-12,
+      "correct": true
+    }
+  },
+  {
+    "view": 10,
+    "case": 2,
+    "original": {
+      "log_loss": 1.4080305989215818e-05,
+      "correct_probability": 0.9999859197931378,
+      "brier": 2.7973078230544376e-10,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 8.942901006990968e-06,
+      "correct_probability": 0.9999910571389806,
+      "brier": 1.1557254218169056e-10,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 1.4080305989215818e-05,
+      "correct_probability": 0.9999859197931378,
+      "brier": 2.7973078230544376e-10,
+      "correct": true
+    }
+  },
+  {
+    "view": 11,
+    "case": 2,
+    "original": {
+      "log_loss": 4.021771048167036e-06,
+      "correct_probability": 0.9999959782370391,
+      "brier": 2.402898727750727e-11,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 7.671192172328836e-07,
+      "correct_probability": 0.999999232881077,
+      "brier": 7.970299415142996e-13,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 4.021771048167036e-06,
+      "correct_probability": 0.9999959782370391,
+      "brier": 2.402898727750727e-11,
+      "correct": true
+    }
+  },
+  {
+    "view": 12,
+    "case": 3,
+    "original": {
+      "log_loss": 1.556855276272027e-06,
+      "correct_probability": 0.9999984431459357,
+      "brier": 4.32591105906765e-12,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 8.278124587814759e-07,
+      "correct_probability": 0.9999991721878838,
+      "brier": 1.2314875291049561e-12,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 1.556855276272027e-06,
+      "correct_probability": 0.9999984431459357,
+      "brier": 4.32591105906765e-12,
+      "correct": true
+    }
+  },
+  {
+    "view": 13,
+    "case": 3,
+    "original": {
+      "log_loss": 1.7663896547853227e-06,
+      "correct_probability": 0.9999982336119053,
+      "brier": 4.764990763204733e-12,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 7.400877785327529e-07,
+      "correct_probability": 0.9999992599124954,
+      "brier": 7.973004035155226e-13,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 1.7663896547853227e-06,
+      "correct_probability": 0.9999982336119053,
+      "brier": 4.764990763204733e-12,
+      "correct": true
+    }
+  },
+  {
+    "view": 14,
+    "case": 3,
+    "original": {
+      "log_loss": 3.316770783133628e-06,
+      "correct_probability": 0.9999966832347174,
+      "brier": 1.9518096115559235e-11,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 2.098488298207301e-06,
+      "correct_probability": 0.9999979015139037,
+      "brier": 7.59706540019305e-12,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 3.316770783133628e-06,
+      "correct_probability": 0.9999966832347174,
+      "brier": 1.9518096115559235e-11,
+      "correct": true
+    }
+  },
+  {
+    "view": 15,
+    "case": 3,
+    "original": {
+      "log_loss": 4.950955989595543e-06,
+      "correct_probability": 0.9999950490562663,
+      "brier": 3.9245362959017245e-11,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 3.1429757132508066e-06,
+      "correct_probability": 0.9999968570292259,
+      "brier": 1.669877127435585e-11,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 4.950955989595543e-06,
+      "correct_probability": 0.9999950490562663,
+      "brier": 3.9245362959017245e-11,
+      "correct": true
+    }
+  },
+  {
+    "view": 16,
+    "case": 4,
+    "original": {
+      "log_loss": 1.1169165412744122e-07,
+      "correct_probability": 0.9999998883083521,
+      "brier": 1.9172993097245673e-14,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 5.212779907985201e-07,
+      "correct_probability": 0.9999994787221451,
+      "brier": 4.342987831454905e-13,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 1.1169165412744122e-07,
+      "correct_probability": 0.9999998883083521,
+      "brier": 1.9172993097245673e-14,
+      "correct": true
+    }
+  },
+  {
+    "view": 17,
+    "case": 4,
+    "original": {
+      "log_loss": 5.617046331462628e-07,
+      "correct_probability": 0.9999994382955246,
+      "brier": 4.877678633413764e-13,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 1.7803536281349328e-07,
+      "correct_probability": 0.999999821964653,
+      "brier": 4.63278942709206e-14,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 5.617046331462628e-07,
+      "correct_probability": 0.9999994382955246,
+      "brier": 4.877678633413764e-13,
+      "correct": true
+    }
+  },
+  {
+    "view": 18,
+    "case": 4,
+    "original": {
+      "log_loss": 1.177381001105013e-07,
+      "correct_probability": 0.9999998822619068,
+      "brier": 2.0950378589940723e-14,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 2.5829490963154553e-07,
+      "correct_probability": 0.9999997417051237,
+      "brier": 9.806593130643537e-14,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 1.177381001105013e-07,
+      "correct_probability": 0.9999998822619068,
+      "brier": 2.0950378589940723e-14,
+      "correct": true
+    }
+  },
+  {
+    "view": 19,
+    "case": 4,
+    "original": {
+      "log_loss": 3.4782328230395946e-07,
+      "correct_probability": 0.9999996521767782,
+      "brier": 1.747937096131224e-13,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 1.6743388761515382e-07,
+      "correct_probability": 0.9999998325661265,
+      "brier": 3.9726071620596974e-14,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 3.4782328230395946e-07,
+      "correct_probability": 0.9999996521767782,
+      "brier": 1.747937096131224e-13,
+      "correct": true
+    }
+  },
+  {
+    "view": 20,
+    "case": 5,
+    "original": {
+      "log_loss": 1.0620505286503859e-06,
+      "correct_probability": 0.9999989379500354,
+      "brier": 1.6410855233511084e-12,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 2.7890512273849927e-07,
+      "correct_probability": 0.9999997210949162,
+      "brier": 1.1750219252563126e-13,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 1.0620505286503859e-06,
+      "correct_probability": 0.9999989379500354,
+      "brier": 1.6410855233511084e-12,
+      "correct": true
+    }
+  },
+  {
+    "view": 21,
+    "case": 5,
+    "original": {
+      "log_loss": 2.1100220096816555e-06,
+      "correct_probability": 0.9999978899802164,
+      "brier": 7.046626469171995e-12,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 7.0438150860817955e-06,
+      "correct_probability": 0.9999929562097215,
+      "brier": 6.750845264086692e-11,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 2.1100220096816555e-06,
+      "correct_probability": 0.9999978899802164,
+      "brier": 7.046626469171995e-12,
+      "correct": true
+    }
+  },
+  {
+    "view": 22,
+    "case": 5,
+    "original": {
+      "log_loss": 6.217412188512256e-07,
+      "correct_probability": 0.9999993782589744,
+      "brier": 6.005075068927775e-13,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 2.5177488655205004e-07,
+      "correct_probability": 0.9999997482251451,
+      "brier": 8.783450588574178e-14,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 6.217412188512256e-07,
+      "correct_probability": 0.9999993782589744,
+      "brier": 6.005075068927775e-13,
+      "correct": true
+    }
+  },
+  {
+    "view": 23,
+    "case": 5,
+    "original": {
+      "log_loss": 6.638951236545778e-07,
+      "correct_probability": 0.9999993361050967,
+      "brier": 7.086138578974158e-13,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 3.7027993167535226e-06,
+      "correct_probability": 0.9999962972075386,
+      "brier": 1.9015593815651904e-11,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 6.638951236545778e-07,
+      "correct_probability": 0.9999993361050967,
+      "brier": 7.086138578974158e-13,
+      "correct": true
+    }
+  },
+  {
+    "view": 24,
+    "case": 6,
+    "original": {
+      "log_loss": 5.061747277012793e-07,
+      "correct_probability": 0.9999994938254004,
+      "brier": 3.779336636187121e-13,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 3.9040233818935973e-07,
+      "correct_probability": 0.999999609597738,
+      "brier": 2.0908189165364017e-13,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 5.061747277012793e-07,
+      "correct_probability": 0.9999994938254004,
+      "brier": 3.779336636187121e-13,
+      "correct": true
+    }
+  },
+  {
+    "view": 25,
+    "case": 6,
+    "original": {
+      "log_loss": 5.170420800439044e-07,
+      "correct_probability": 0.9999994829580536,
+      "brier": 4.297961568341259e-13,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 2.022278289071478e-07,
+      "correct_probability": 0.9999997977721915,
+      "brier": 5.772079579026108e-14,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 5.170420800439044e-07,
+      "correct_probability": 0.9999994829580536,
+      "brier": 4.297961568341259e-13,
+      "correct": true
+    }
+  },
+  {
+    "view": 26,
+    "case": 6,
+    "original": {
+      "log_loss": 1.543558068233954e-06,
+      "correct_probability": 0.999998456443123,
+      "brier": 3.3044289949611438e-12,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 1.3001294340450792e-06,
+      "correct_probability": 0.9999986998714111,
+      "brier": 2.3234427542691147e-12,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 1.543558068233954e-06,
+      "correct_probability": 0.999998456443123,
+      "brier": 3.3044289949611438e-12,
+      "correct": true
+    }
+  },
+  {
+    "view": 27,
+    "case": 6,
+    "original": {
+      "log_loss": 9.238676788075578e-07,
+      "correct_probability": 0.999999076132748,
+      "brier": 1.3123836216061173e-12,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 6.851392491057081e-07,
+      "correct_probability": 0.9999993148609856,
+      "brier": 6.964413137798969e-13,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 9.238676788075578e-07,
+      "correct_probability": 0.999999076132748,
+      "brier": 1.3123836216061173e-12,
+      "correct": true
+    }
+  },
+  {
+    "view": 28,
+    "case": 7,
+    "original": {
+      "log_loss": 5.277444250144015e-07,
+      "correct_probability": 0.9999994722557143,
+      "brier": 3.9895194101417045e-13,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 2.552843177405799e-07,
+      "correct_probability": 0.9999997447157148,
+      "brier": 9.21036180062209e-14,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 5.277444250144015e-07,
+      "correct_probability": 0.9999994722557143,
+      "brier": 3.9895194101417045e-13,
+      "correct": true
+    }
+  },
+  {
+    "view": 29,
+    "case": 7,
+    "original": {
+      "log_loss": 1.273736408495471e-06,
+      "correct_probability": 0.9999987262644027,
+      "brier": 2.306649132492946e-12,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 5.102539203879286e-07,
+      "correct_probability": 0.9999994897462098,
+      "brier": 3.542564764997964e-13,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 1.273736408495471e-06,
+      "correct_probability": 0.9999987262644027,
+      "brier": 2.306649132492946e-12,
+      "correct": true
+    }
+  },
+  {
+    "view": 30,
+    "case": 7,
+    "original": {
+      "log_loss": 3.4477050044578147e-07,
+      "correct_probability": 0.999999655229559,
+      "brier": 1.67891134188056e-13,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 2.4361485969842085e-07,
+      "correct_probability": 0.99999975638517,
+      "brier": 8.41000814730755e-14,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 3.4477050044578147e-07,
+      "correct_probability": 0.999999655229559,
+      "brier": 1.67891134188056e-13,
+      "correct": true
+    }
+  },
+  {
+    "view": 31,
+    "case": 7,
+    "original": {
+      "log_loss": 1.0192829972320175e-06,
+      "correct_probability": 0.9999989807175222,
+      "brier": 1.750264784684817e-12,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 1.2204867637809706e-07,
+      "correct_probability": 0.999999877951331,
+      "brier": 2.1187388057056245e-14,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 1.0192829972320175e-06,
+      "correct_probability": 0.9999989807175222,
+      "brier": 1.750264784684817e-12,
+      "correct": true
+    }
+  },
+  {
+    "view": 32,
+    "case": 8,
+    "original": {
+      "log_loss": 2.6863683592777812e-05,
+      "correct_probability": 0.9999731366772328,
+      "brier": 1.0073192932305447e-09,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 0.0005180905521868413,
+      "correct_probability": 0.9994820436335489,
+      "brier": 4.063713311912314e-07,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 2.6863683592777812e-05,
+      "correct_probability": 0.9999731366772328,
+      "brier": 1.0073192932305447e-09,
+      "correct": true
+    }
+  },
+  {
+    "view": 33,
+    "case": 8,
+    "original": {
+      "log_loss": 0.002841230299892593,
+      "correct_probability": 0.9971628021749486,
+      "brier": 1.5895146108074616e-05,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 0.0007521670888058116,
+      "correct_probability": 0.9992481157179485,
+      "brier": 1.0698935327880233e-06,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 0.002841230299892593,
+      "correct_probability": 0.9971628021749486,
+      "brier": 1.5895146108074616e-05,
+      "correct": true
+    }
+  },
+  {
+    "view": 34,
+    "case": 8,
+    "original": {
+      "log_loss": 2.192927304040646e-05,
+      "correct_probability": 0.9999780709674043,
+      "brier": 6.814404633057204e-10,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 0.00021299047264409582,
+      "correct_probability": 0.9997870322082163,
+      "brier": 6.77927304984551e-08,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 2.192927304040646e-05,
+      "correct_probability": 0.9999780709674043,
+      "brier": 6.814404633057204e-10,
+      "correct": true
+    }
+  },
+  {
+    "view": 35,
+    "case": 8,
+    "original": {
+      "log_loss": 2.4908393786563063e-05,
+      "correct_probability": 0.9999750919164249,
+      "brier": 9.994998270842944e-10,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 0.00014141922234296627,
+      "correct_probability": 0.9998585907768839,
+      "brier": 3.5387054732681516e-08,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 2.4908393786563063e-05,
+      "correct_probability": 0.9999750919164249,
+      "brier": 9.994998270842944e-10,
+      "correct": true
+    }
+  },
+  {
+    "view": 36,
+    "case": 9,
+    "original": {
+      "log_loss": 0.03459081634366323,
+      "correct_probability": 0.9660006070596641,
+      "brier": 0.0020232491761313634,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 0.12483330326567918,
+      "correct_probability": 0.8826440241983101,
+      "brier": 0.021684956927004728,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 0.03459081634366323,
+      "correct_probability": 0.9660006070596641,
+      "brier": 0.0020232491761313634,
+      "correct": true
+    }
+  },
+  {
+    "view": 37,
+    "case": 9,
+    "original": {
+      "log_loss": 7.37618332957512,
+      "correct_probability": 0.0006259855128305855,
+      "brier": 1.9963847155417211,
+      "correct": false
+    },
+    "ablated": {
+      "log_loss": 5.50458185307034,
+      "correct_probability": 0.004068089284327059,
+      "brier": 1.9827587128364226,
+      "correct": false
+    },
+    "restored": {
+      "log_loss": 7.37618332957512,
+      "correct_probability": 0.0006259855128305855,
+      "brier": 1.9963847155417211,
+      "correct": false
+    }
+  },
+  {
+    "view": 38,
+    "case": 9,
+    "original": {
+      "log_loss": 5.260478446126112e-05,
+      "correct_probability": 0.9999473965991461,
+      "brier": 3.921178538035219e-09,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 6.412513713015645e-05,
+      "correct_probability": 0.9999358769188424,
+      "brier": 5.676859512914572e-09,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 5.260478446126112e-05,
+      "correct_probability": 0.9999473965991461,
+      "brier": 3.921178538035219e-09,
+      "correct": true
+    }
+  },
+  {
+    "view": 39,
+    "case": 9,
+    "original": {
+      "log_loss": 0.6423549463173904,
+      "correct_probability": 0.5260521396656186,
+      "brier": 0.44019209070596754,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 0.02985106930145422,
+      "correct_probability": 0.9705900734426667,
+      "brier": 0.0013209235564692594,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 0.6423549463173904,
+      "correct_probability": 0.5260521396656186,
+      "brier": 0.44019209070596754,
+      "correct": true
+    }
+  },
+  {
+    "view": 40,
+    "case": 10,
+    "original": {
+      "log_loss": 0.0013603074990818072,
+      "correct_probability": 0.9986406172997797,
+      "brier": 3.604112308279612e-06,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 0.055123450063853774,
+      "correct_probability": 0.9463683115134137,
+      "brier": 0.005726937255196097,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 0.0013603074990818072,
+      "correct_probability": 0.9986406172997797,
+      "brier": 3.604112308279612e-06,
+      "correct": true
+    }
+  },
+  {
+    "view": 41,
+    "case": 10,
+    "original": {
+      "log_loss": 3.44935209280034e-05,
+      "correct_probability": 0.9999655070739667,
+      "brier": 1.6607634022257747e-09,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 0.00022034523947636625,
+      "correct_probability": 0.999779679034753,
+      "brier": 9.008355953479154e-08,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 3.44935209280034e-05,
+      "correct_probability": 0.9999655070739667,
+      "brier": 1.6607634022257747e-09,
+      "correct": true
+    }
+  },
+  {
+    "view": 42,
+    "case": 10,
+    "original": {
+      "log_loss": 0.000584221687931477,
+      "correct_probability": 0.9994159489363298,
+      "brier": 5.863917511579345e-07,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 0.006357539127661662,
+      "correct_probability": 0.9936626272653755,
+      "brier": 7.521835223016424e-05,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 0.000584221687931477,
+      "correct_probability": 0.9994159489363298,
+      "brier": 5.863917511579345e-07,
+      "correct": true
+    }
+  },
+  {
+    "view": 43,
+    "case": 10,
+    "original": {
+      "log_loss": 4.841868871489769e-05,
+      "correct_probability": 0.9999515824834508,
+      "brier": 3.357409174674259e-09,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 0.0010558883499813892,
+      "correct_probability": 0.9989446689039725,
+      "brier": 2.1795505729787962e-06,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 4.841868871489769e-05,
+      "correct_probability": 0.9999515824834508,
+      "brier": 3.357409174674259e-09,
+      "correct": true
+    }
+  },
+  {
+    "view": 44,
+    "case": 11,
+    "original": {
+      "log_loss": 5.271127368682697e-07,
+      "correct_probability": 0.9999994728874021,
+      "brier": 3.971277891028601e-13,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 9.636201210438238e-07,
+      "correct_probability": 0.9999990363803433,
+      "brier": 1.5116404465895853e-12,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 5.271127368682697e-07,
+      "correct_probability": 0.9999994728874021,
+      "brier": 3.971277891028601e-13,
+      "correct": true
+    }
+  },
+  {
+    "view": 45,
+    "case": 11,
+    "original": {
+      "log_loss": 9.425786019207898e-07,
+      "correct_probability": 0.9999990574218423,
+      "brier": 1.2839155144025355e-12,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 1.1078009932804201e-06,
+      "correct_probability": 0.9999988921996203,
+      "brier": 1.9581342766640466e-12,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 9.425786019207898e-07,
+      "correct_probability": 0.9999990574218423,
+      "brier": 1.2839155144025355e-12,
+      "correct": true
+    }
+  },
+  {
+    "view": 46,
+    "case": 11,
+    "original": {
+      "log_loss": 5.907532254813307e-07,
+      "correct_probability": 0.999999409246949,
+      "brier": 4.8685286723748e-13,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 7.501222558546485e-07,
+      "correct_probability": 0.9999992498780255,
+      "brier": 8.551022179806194e-13,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 5.907532254813307e-07,
+      "correct_probability": 0.999999409246949,
+      "brier": 4.8685286723748e-13,
+      "correct": true
+    }
+  },
+  {
+    "view": 47,
+    "case": 11,
+    "original": {
+      "log_loss": 1.3458036455918608e-05,
+      "correct_probability": 0.9999865420541031,
+      "brier": 2.8998125470602143e-10,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 1.5709766048747234e-05,
+      "correct_probability": 0.9999842903573489,
+      "brier": 4.1996386913534804e-10,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 1.3458036455918608e-05,
+      "correct_probability": 0.9999865420541031,
+      "brier": 2.8998125470602143e-10,
+      "correct": true
+    }
+  },
+  {
+    "view": 48,
+    "case": 12,
+    "original": {
+      "log_loss": 0.48016569762726913,
+      "correct_probability": 0.6186808693604225,
+      "brier": 0.28625281653257056,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 0.5821724831163111,
+      "correct_probability": 0.5586833171322654,
+      "brier": 0.38411355901637895,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 0.48016569762726913,
+      "correct_probability": 0.6186808693604225,
+      "brier": 0.28625281653257056,
+      "correct": true
+    }
+  },
+  {
+    "view": 49,
+    "case": 12,
+    "original": {
+      "log_loss": 0.002600252121666275,
+      "correct_probability": 0.9974031256056001,
+      "brier": 1.2864852631977995e-05,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 0.011518642140729849,
+      "correct_probability": 0.9885474434355787,
+      "brier": 0.0002519105612937996,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 0.002600252121666275,
+      "correct_probability": 0.9974031256056001,
+      "brier": 1.2864852631977995e-05,
+      "correct": true
+    }
+  },
+  {
+    "view": 50,
+    "case": 12,
+    "original": {
+      "log_loss": 0.006743760795510237,
+      "correct_probability": 0.9932789273295785,
+      "brier": 8.996527521442487e-05,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 0.00015517215002313714,
+      "correct_probability": 0.9998448398885522,
+      "brier": 4.0273558557691434e-08,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 0.006743760795510237,
+      "correct_probability": 0.9932789273295785,
+      "brier": 8.996527521442487e-05,
+      "correct": true
+    }
+  },
+  {
+    "view": 51,
+    "case": 12,
+    "original": {
+      "log_loss": 0.005465866452820005,
+      "correct_probability": 0.9945490442162751,
+      "brier": 5.6980365430929305e-05,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 0.012219650393020164,
+      "correct_probability": 0.987854706355523,
+      "brier": 0.0002692765410433481,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 0.005465866452820005,
+      "correct_probability": 0.9945490442162751,
+      "brier": 5.6980365430929305e-05,
+      "correct": true
+    }
+  },
+  {
+    "view": 52,
+    "case": 13,
+    "original": {
+      "log_loss": 1.7192994446642336e-05,
+      "correct_probability": 0.9999828071533521,
+      "brier": 5.746591900481384e-10,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 0.0013276800416142155,
+      "correct_probability": 0.9986732009356039,
+      "brier": 3.51607570230869e-06,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 1.7192994446642336e-05,
+      "correct_probability": 0.9999828071533521,
+      "brier": 5.746591900481384e-10,
+      "correct": true
+    }
+  },
+  {
+    "view": 53,
+    "case": 13,
+    "original": {
+      "log_loss": 0.0004461953226046402,
+      "correct_probability": 0.9995539042077245,
+      "brier": 3.845069944273164e-07,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 0.0001909218139384259,
+      "correct_probability": 0.9998090964104712,
+      "brier": 4.9601978652688314e-08,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 0.0004461953226046402,
+      "correct_probability": 0.9995539042077245,
+      "brier": 3.845069944273164e-07,
+      "correct": true
+    }
+  },
+  {
+    "view": 54,
+    "case": 13,
+    "original": {
+      "log_loss": 0.0008362831015321057,
+      "correct_probability": 0.9991640664857228,
+      "brier": 1.1186249620637586e-06,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 0.010972411638073725,
+      "correct_probability": 0.9890875657047056,
+      "brier": 0.00021445122107295332,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 0.0008362831015321057,
+      "correct_probability": 0.9991640664857228,
+      "brier": 1.1186249620637586e-06,
+      "correct": true
+    }
+  },
+  {
+    "view": 55,
+    "case": 13,
+    "original": {
+      "log_loss": 0.0573138362053215,
+      "correct_probability": 0.9442976680613874,
+      "brier": 0.004934388816957537,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 0.08069288569536567,
+      "correct_probability": 0.9224769538136306,
+      "brier": 0.00893343935781054,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 0.0573138362053215,
+      "correct_probability": 0.9442976680613874,
+      "brier": 0.004934388816957537,
+      "correct": true
+    }
+  },
+  {
+    "view": 56,
+    "case": 14,
+    "original": {
+      "log_loss": 0.00044849366071562046,
+      "correct_probability": 0.9995516068975324,
+      "brier": 3.253589538251665e-07,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 0.0018632465189277424,
+      "correct_probability": 0.9981384882472678,
+      "brier": 6.381776049917478e-06,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 0.00044849366071562046,
+      "correct_probability": 0.9995516068975324,
+      "brier": 3.253589538251665e-07,
+      "correct": true
+    }
+  },
+  {
+    "view": 57,
+    "case": 14,
+    "original": {
+      "log_loss": 0.0004154271842582604,
+      "correct_probability": 0.9995846590936667,
+      "brier": 2.33492376462332e-07,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 0.0003289149398140432,
+      "correct_probability": 0.9996711391467746,
+      "brier": 1.9632558968399784e-07,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 0.0004154271842582604,
+      "correct_probability": 0.9995846590936667,
+      "brier": 2.33492376462332e-07,
+      "correct": true
+    }
+  },
+  {
+    "view": 58,
+    "case": 14,
+    "original": {
+      "log_loss": 3.951496278992033e-06,
+      "correct_probability": 0.9999960485115281,
+      "brier": 2.665727378874116e-11,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 2.2485537087142676e-05,
+      "correct_probability": 0.9999775147157106,
+      "brier": 9.660465003473481e-10,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 3.951496278992033e-06,
+      "correct_probability": 0.9999960485115281,
+      "brier": 2.665727378874116e-11,
+      "correct": true
+    }
+  },
+  {
+    "view": 59,
+    "case": 14,
+    "original": {
+      "log_loss": 4.551324289780263e-07,
+      "correct_probability": 0.9999995448676746,
+      "brier": 2.935380032598144e-13,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 1.607121133594731e-07,
+      "correct_probability": 0.9999998392878996,
+      "brier": 3.617916703214038e-14,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 4.551324289780263e-07,
+      "correct_probability": 0.9999995448676746,
+      "brier": 2.935380032598144e-13,
+      "correct": true
+    }
+  },
+  {
+    "view": 60,
+    "case": 15,
+    "original": {
+      "log_loss": 7.0497865170959425e-06,
+      "correct_probability": 0.9999929502383326,
+      "brier": 7.594930360880203e-11,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 0.0001117305780837735,
+      "correct_probability": 0.9998882756635448,
+      "brier": 2.4345035168091096e-08,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 7.0497865170959425e-06,
+      "correct_probability": 0.9999929502383326,
+      "brier": 7.594930360880203e-11,
+      "correct": true
+    }
+  },
+  {
+    "view": 61,
+    "case": 15,
+    "original": {
+      "log_loss": 1.2139123213347633e-05,
+      "correct_probability": 0.9999878609504655,
+      "brier": 2.0946748804969944e-10,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 2.3884010247709928e-05,
+      "correct_probability": 0.999976116274973,
+      "brier": 8.818638501627758e-10,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 1.2139123213347633e-05,
+      "correct_probability": 0.9999878609504655,
+      "brier": 2.0946748804969944e-10,
+      "correct": true
+    }
+  },
+  {
+    "view": 62,
+    "case": 15,
+    "original": {
+      "log_loss": 2.595268904485655e-06,
+      "correct_probability": 0.9999974047344632,
+      "brier": 9.884391925124149e-12,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 9.604587517326173e-06,
+      "correct_probability": 0.9999903954586066,
+      "brier": 1.451182289241123e-10,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 2.595268904485655e-06,
+      "correct_probability": 0.9999974047344632,
+      "brier": 9.884391925124149e-12,
+      "correct": true
+    }
+  },
+  {
+    "view": 63,
+    "case": 15,
+    "original": {
+      "log_loss": 1.0859479322252666e-05,
+      "correct_probability": 0.9999891405796417,
+      "brier": 1.84729603501196e-10,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 3.0901664675388176e-05,
+      "correct_probability": 0.9999690988127762,
+      "brier": 1.7189506826221994e-09,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 1.0859479322252666e-05,
+      "correct_probability": 0.9999891405796417,
+      "brier": 1.84729603501196e-10,
+      "correct": true
+    }
+  },
+  {
+    "view": 64,
+    "case": 16,
+    "original": {
+      "log_loss": 1.9709937229363498e-06,
+      "correct_probability": 0.9999980290082194,
+      "brier": 7.0126261485980985e-12,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 9.372775163821328e-06,
+      "correct_probability": 0.9999906272687605,
+      "brier": 1.519805278893224e-10,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 1.9709937229363498e-06,
+      "correct_probability": 0.9999980290082194,
+      "brier": 7.0126261485980985e-12,
+      "correct": true
+    }
+  },
+  {
+    "view": 65,
+    "case": 16,
+    "original": {
+      "log_loss": 5.978754565453379e-06,
+      "correct_probability": 0.9999940212633073,
+      "brier": 6.532680726942257e-11,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 1.0620505286503859e-06,
+      "correct_probability": 0.9999989379500354,
+      "brier": 1.6410855233511084e-12,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 5.978754565453379e-06,
+      "correct_probability": 0.9999940212633073,
+      "brier": 6.532680726942257e-11,
+      "correct": true
+    }
+  },
+  {
+    "view": 66,
+    "case": 16,
+    "original": {
+      "log_loss": 5.1818856294139185e-06,
+      "correct_probability": 0.9999948181277966,
+      "brier": 4.5391781416957634e-11,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 1.1199224884189181e-05,
+      "correct_probability": 0.9999888008378269,
+      "brier": 1.861414444650982e-10,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 5.1818856294139185e-06,
+      "correct_probability": 0.9999948181277966,
+      "brier": 4.5391781416957634e-11,
+      "correct": true
+    }
+  },
+  {
+    "view": 67,
+    "case": 16,
+    "original": {
+      "log_loss": 3.052042740879213e-06,
+      "correct_probability": 0.9999969479619166,
+      "brier": 1.4742247498674537e-11,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 1.7663896547853227e-06,
+      "correct_probability": 0.9999982336119053,
+      "brier": 4.764990763204733e-12,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 3.052042740879213e-06,
+      "correct_probability": 0.9999969479619166,
+      "brier": 1.4742247498674537e-11,
+      "correct": true
+    }
+  },
+  {
+    "view": 68,
+    "case": 17,
+    "original": {
+      "log_loss": 4.190280874768947e-07,
+      "correct_probability": 0.9999995809720004,
+      "brier": 2.4966430641293603e-13,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 8.113147564423003e-07,
+      "correct_probability": 0.9999991886855727,
+      "brier": 1.2006504183904496e-12,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 4.190280874768947e-07,
+      "correct_probability": 0.9999995809720004,
+      "brier": 2.4966430641293603e-13,
+      "correct": true
+    }
+  },
+  {
+    "view": 69,
+    "case": 17,
+    "original": {
+      "log_loss": 5.779887401444475e-07,
+      "correct_probability": 0.9999994220114269,
+      "brier": 5.911905046063339e-13,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 1.3368488140177332e-06,
+      "correct_probability": 0.9999986631520795,
+      "brier": 2.680329209092699e-12,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 5.779887401444475e-07,
+      "correct_probability": 0.9999994220114269,
+      "brier": 5.911905046063339e-13,
+      "correct": true
+    }
+  },
+  {
+    "view": 70,
+    "case": 17,
+    "original": {
+      "log_loss": 7.40088150013102e-07,
+      "correct_probability": 0.9999992599121239,
+      "brier": 7.808702087542475e-13,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 8.931731340328303e-07,
+      "correct_probability": 0.9999991068272649,
+      "brier": 1.49116161167413e-12,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 7.40088150013102e-07,
+      "correct_probability": 0.9999992599121239,
+      "brier": 7.808702087542475e-13,
+      "correct": true
+    }
+  },
+  {
+    "view": 71,
+    "case": 17,
+    "original": {
+      "log_loss": 7.701243632754482e-07,
+      "correct_probability": 0.9999992298759333,
+      "brier": 9.394294030967217e-13,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 1.3688121615997214e-06,
+      "correct_probability": 0.9999986311887752,
+      "brier": 2.7402426068744302e-12,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 7.701243632754482e-07,
+      "correct_probability": 0.9999992298759333,
+      "brier": 9.394294030967217e-13,
+      "correct": true
+    }
+  },
+  {
+    "view": 72,
+    "case": 18,
+    "original": {
+      "log_loss": 1.2287106395596786e-05,
+      "correct_probability": 0.9999877129690906,
+      "brier": 2.3951011632935703e-10,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 6.347832071229032e-06,
+      "correct_probability": 0.9999936521880762,
+      "brier": 6.086690385454798e-11,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 1.2287106395596786e-05,
+      "correct_probability": 0.9999877129690906,
+      "brier": 2.3951011632935703e-10,
+      "correct": true
+    }
+  },
+  {
+    "view": 73,
+    "case": 18,
+    "original": {
+      "log_loss": 1.4633943700640128e-06,
+      "correct_probability": 0.9999985366067007,
+      "brier": 3.103584818598698e-12,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 1.6254836572721755e-05,
+      "correct_probability": 0.9999837452955365,
+      "brier": 4.830096524039326e-10,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 1.4633943700640128e-06,
+      "correct_probability": 0.9999985366067007,
+      "brier": 3.103584818598698e-12,
+      "correct": true
+    }
+  },
+  {
+    "view": 74,
+    "case": 18,
+    "original": {
+      "log_loss": 7.259933633738341e-05,
+      "correct_probability": 0.9999274032989307,
+      "brier": 9.659102129415368e-09,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 6.947740612049986e-05,
+      "correct_probability": 0.9999305250073786,
+      "brier": 8.290867193434924e-09,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 7.259933633738341e-05,
+      "correct_probability": 0.9999274032989307,
+      "brier": 9.659102129415368e-09,
+      "correct": true
+    }
+  },
+  {
+    "view": 75,
+    "case": 18,
+    "original": {
+      "log_loss": 1.1741016807363976e-06,
+      "correct_probability": 0.9999988258990086,
+      "brier": 2.0527487283957067e-12,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 6.366266046961767e-06,
+      "correct_probability": 0.9999936337542177,
+      "brier": 7.831570924553203e-11,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 1.1741016807363976e-06,
+      "correct_probability": 0.9999988258990086,
+      "brier": 2.0527487283957067e-12,
+      "correct": true
+    }
+  },
+  {
+    "view": 76,
+    "case": 19,
+    "original": {
+      "log_loss": 0.17958489978903514,
+      "correct_probability": 0.8356170042241468,
+      "brier": 0.04835647984618087,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 0.13368142195426577,
+      "correct_probability": 0.8748687341835822,
+      "brier": 0.029699276772174696,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 0.17958489978903514,
+      "correct_probability": 0.8356170042241468,
+      "brier": 0.04835647984618087,
+      "correct": true
+    }
+  },
+  {
+    "view": 77,
+    "case": 19,
+    "original": {
+      "log_loss": 0.009125491736145644,
+      "correct_probability": 0.9909160191983737,
+      "brier": 0.00015620605619967319,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 0.021292245736248015,
+      "correct_probability": 0.978932833814494,
+      "brier": 0.0008568958042539351,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 0.009125491736145644,
+      "correct_probability": 0.9909160191983737,
+      "brier": 0.00015620605619967319,
+      "correct": true
+    }
+  },
+  {
+    "view": 78,
+    "case": 19,
+    "original": {
+      "log_loss": 2.5831511129987748e-05,
+      "correct_probability": 0.9999741688225007,
+      "brier": 9.194531130022225e-10,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 8.192842134222313e-06,
+      "correct_probability": 0.999991807191427,
+      "brier": 9.451759193219511e-11,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 2.5831511129987748e-05,
+      "correct_probability": 0.9999741688225007,
+      "brier": 9.194531130022225e-10,
+      "correct": true
+    }
+  },
+  {
+    "view": 79,
+    "case": 19,
+    "original": {
+      "log_loss": 2.3320724592812475e-05,
+      "correct_probability": 0.9999766795473332,
+      "brier": 7.639414520451053e-10,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 1.4283056403788819e-05,
+      "correct_probability": 0.9999857170455986,
+      "brier": 2.8348216940510937e-10,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 2.3320724592812475e-05,
+      "correct_probability": 0.9999766795473332,
+      "brier": 7.639414520451053e-10,
+      "correct": true
+    }
+  },
+  {
+    "view": 80,
+    "case": 20,
+    "original": {
+      "log_loss": 1.2499654333266531e-06,
+      "correct_probability": 0.9999987500353479,
+      "brier": 2.3600900433298853e-12,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 8.965133076394393e-06,
+      "correct_probability": 0.9999910349071103,
+      "brier": 1.4319419003674375e-10,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 1.2499654333266531e-06,
+      "correct_probability": 0.9999987500353479,
+      "brier": 2.3600900433298853e-12,
+      "correct": true
+    }
+  },
+  {
+    "view": 81,
+    "case": 20,
+    "original": {
+      "log_loss": 2.1821224435593747e-06,
+      "correct_probability": 0.9999978178799372,
+      "brier": 7.1856423558868746e-12,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 3.514924488794396e-07,
+      "correct_probability": 0.9999996485076129,
+      "brier": 1.7024635865179449e-13,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 2.1821224435593747e-06,
+      "correct_probability": 0.9999978178799372,
+      "brier": 7.1856423558868746e-12,
+      "correct": true
+    }
+  },
+  {
+    "view": 82,
+    "case": 20,
+    "original": {
+      "log_loss": 4.098489222911106e-06,
+      "correct_probability": 0.9999959015191758,
+      "brier": 2.7996764809809694e-11,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 1.4152574850886249e-05,
+      "correct_probability": 0.9999858475252963,
+      "brier": 3.142625461515049e-10,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 4.098489222911106e-06,
+      "correct_probability": 0.9999959015191758,
+      "brier": 2.7996764809809694e-11,
+      "correct": true
+    }
+  },
+  {
+    "view": 83,
+    "case": 20,
+    "original": {
+      "log_loss": 1.546824765775588e-05,
+      "correct_probability": 0.999984531871975,
+      "brier": 3.7898172989518693e-10,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 1.7262211768659234e-05,
+      "correct_probability": 0.9999827379372225,
+      "brier": 4.762505003270279e-10,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 1.546824765775588e-05,
+      "correct_probability": 0.999984531871975,
+      "brier": 3.7898172989518693e-10,
+      "correct": true
+    }
+  },
+  {
+    "view": 84,
+    "case": 21,
+    "original": {
+      "log_loss": 2.7256329007565035e-06,
+      "correct_probability": 0.9999972743708138,
+      "brier": 1.0450171249867275e-11,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 6.308060659161051e-06,
+      "correct_probability": 0.9999936919592366,
+      "brier": 6.966791515537234e-11,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 2.7256329007565035e-06,
+      "correct_probability": 0.9999972743708138,
+      "brier": 1.0450171249867275e-11,
+      "correct": true
+    }
+  },
+  {
+    "view": 85,
+    "case": 21,
+    "original": {
+      "log_loss": 9.775453066901103e-06,
+      "correct_probability": 0.9999902245947127,
+      "brier": 1.4029763712104976e-10,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 5.225728367599189e-05,
+      "correct_probability": 0.999947744081712,
+      "brier": 4.141852286932602e-09,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 9.775453066901103e-06,
+      "correct_probability": 0.9999902245947127,
+      "brier": 1.4029763712104976e-10,
+      "correct": true
+    }
+  },
+  {
+    "view": 86,
+    "case": 21,
+    "original": {
+      "log_loss": 5.60354174381923e-07,
+      "correct_probability": 0.9999994396459826,
+      "brier": 4.82799304158916e-13,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 7.482403857170288e-07,
+      "correct_probability": 0.9999992517598942,
+      "brier": 9.083950857082235e-13,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 5.60354174381923e-07,
+      "correct_probability": 0.9999994396459826,
+      "brier": 4.82799304158916e-13,
+      "correct": true
+    }
+  },
+  {
+    "view": 87,
+    "case": 21,
+    "original": {
+      "log_loss": 9.67282827198756e-07,
+      "correct_probability": 0.9999990327176406,
+      "brier": 1.3408745653052e-12,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 1.3124158402565636e-05,
+      "correct_probability": 0.9999868759277188,
+      "brier": 2.8050481083495005e-10,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 9.67282827198756e-07,
+      "correct_probability": 0.9999990327176406,
+      "brier": 1.3408745653052e-12,
+      "correct": true
+    }
+  },
+  {
+    "view": 88,
+    "case": 22,
+    "original": {
+      "log_loss": 7.356541318565323e-05,
+      "correct_probability": 0.999926437292683,
+      "brier": 9.802936407873733e-09,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 0.018238656134556944,
+      "correct_probability": 0.9819266615709311,
+      "brier": 0.0006500966845844892,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 7.356541318565323e-05,
+      "correct_probability": 0.999926437292683,
+      "brier": 9.802936407873733e-09,
+      "correct": true
+    }
+  },
+  {
+    "view": 89,
+    "case": 22,
+    "original": {
+      "log_loss": 2.6438233926643014e-07,
+      "correct_probability": 0.9999997356176957,
+      "brier": 9.949840897352982e-14,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 3.6860092335177757e-07,
+      "correct_probability": 0.9999996313991446,
+      "brier": 1.84919831782657e-13,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 2.6438233926643014e-07,
+      "correct_probability": 0.9999997356176957,
+      "brier": 9.949840897352982e-14,
+      "correct": true
+    }
+  },
+  {
+    "view": 90,
+    "case": 22,
+    "original": {
+      "log_loss": 7.767236931185329e-05,
+      "correct_probability": 0.9999223306471086,
+      "brier": 9.161418809384675e-09,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 0.0037560436933618217,
+      "correct_probability": 0.9962510014154125,
+      "brier": 2.6984628364450555e-05,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 7.767236931185329e-05,
+      "correct_probability": 0.9999223306471086,
+      "brier": 9.161418809384675e-09,
+      "correct": true
+    }
+  },
+  {
+    "view": 91,
+    "case": 22,
+    "original": {
+      "log_loss": 1.342218366288763e-06,
+      "correct_probability": 0.9999986577825345,
+      "brier": 2.4082946607933962e-12,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 2.0211995057271833e-06,
+      "correct_probability": 0.9999979788025369,
+      "brier": 5.738180151409116e-12,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 1.342218366288763e-06,
+      "correct_probability": 0.9999986577825345,
+      "brier": 2.4082946607933962e-12,
+      "correct": true
+    }
+  },
+  {
+    "view": 92,
+    "case": 23,
+    "original": {
+      "log_loss": 2.1630687125992394e-05,
+      "correct_probability": 0.9999783695468156,
+      "brier": 8.313427635075995e-10,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 5.7346119816509e-06,
+      "correct_probability": 0.9999942654044612,
+      "brier": 4.884485830813249e-11,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 2.1630687125992394e-05,
+      "correct_probability": 0.9999783695468156,
+      "brier": 8.313427635075995e-10,
+      "correct": true
+    }
+  },
+  {
+    "view": 93,
+    "case": 23,
+    "original": {
+      "log_loss": 0.00045063145164146967,
+      "correct_probability": 0.9995494700674613,
+      "brier": 3.8863871388212066e-07,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 2.5213130503506863e-05,
+      "correct_probability": 0.9999747871873448,
+      "brier": 1.0142897669908617e-09,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 0.00045063145164146967,
+      "correct_probability": 0.9995494700674613,
+      "brier": 3.8863871388212066e-07,
+      "correct": true
+    }
+  },
+  {
+    "view": 94,
+    "case": 23,
+    "original": {
+      "log_loss": 6.23091064689937e-07,
+      "correct_probability": 0.9999993769091294,
+      "brier": 6.503045077984479e-13,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 4.630549414390417e-08,
+      "correct_probability": 0.9999999536945069,
+      "brier": 2.960803491894376e-15,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 6.23091064689937e-07,
+      "correct_probability": 0.9999993769091294,
+      "brier": 6.503045077984479e-13,
+      "correct": true
+    }
+  },
+  {
+    "view": 95,
+    "case": 23,
+    "original": {
+      "log_loss": 4.358510395345525e-06,
+      "correct_probability": 0.9999956414991029,
+      "brier": 3.3154978190002515e-11,
+      "correct": true
+    },
+    "ablated": {
+      "log_loss": 3.9953154086344893e-07,
+      "correct_probability": 0.999999600468539,
+      "brier": 2.2928446787456166e-13,
+      "correct": true
+    },
+    "restored": {
+      "log_loss": 4.358510395345525e-06,
+      "correct_probability": 0.9999956414991029,
+      "brier": 3.3154978190002515e-11,
+      "correct": true
+    }
+  }
+]

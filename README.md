@@ -11,7 +11,7 @@ Closed-loop RSI has not been demonstrated.
 
 ## Research checkpoint
 
-Development completed through Stage 6C.
+Research records consolidated through Stage 19B.
 
 | Stage | Research focus | Outcome |
 |---|---|---|
@@ -70,3 +70,13 @@ not a sealed confirmatory evaluation or peer-reviewed finding.
 
 Third-party material, unpublished proposals and original
 evidence require appropriate release authorization.
+
+## Later-stage research
+
+See [Stage 7A-19B research consolidation](docs/Stage7A-19B_Publication.md)
+for the later-stage results, publication scope and limitations.
+
+Original archive provenance is documented in
+[the publication catalogue](reproducibility/stage7a-19b-publication.json).
+
+Closed-loop recursive self-improvement remains unestablished.

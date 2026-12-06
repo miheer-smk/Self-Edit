@@ -1,3 +1,14 @@
+# Research status: Stage 19B consolidation
+
+The original SELF-EDIT development record has been consolidated.
+
+See [later-stage research results](docs/Stage7A-19B_Publication.md).
+
+Independent self-repair and recursive self-improvement remain
+unproven. All negative results are retained.
+
+## Earlier Stage 6C research checkpoint
+
 # Research status: Stage 6C checkpoint
 
 ## Completed technical work
