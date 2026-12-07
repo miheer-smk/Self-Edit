@@ -1,0 +1,25 @@
+{
+  "benchmark": "mmlu.formal_logic.parquet",
+  "population_counts": {
+    "10": 44184,
+    "00": 227492,
+    "11": 65425,
+    "01": 45099
+  },
+  "small_model_scoring_checks": {
+    "records": 382200,
+    "exact_match_agreement": 382200,
+    "exact_match_disagreement": 0,
+    "normalized_match_disagreement": 0
+  },
+  "large_model_scoring_checks": {
+    "records": 382200,
+    "exact_match_agreement": 382200,
+    "exact_match_disagreement": 0,
+    "normalized_match_disagreement": 0,
+    "literal_ground_truth_outputs": 5,
+    "normalized_ground_truth_outputs": 5
+  },
+  "audit_sample_pairs": 48,
+  "historical_reconciliation": true
+}

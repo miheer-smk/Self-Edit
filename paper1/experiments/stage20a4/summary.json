@@ -1,0 +1,213 @@
+{
+  "stage": "20A.4",
+  "completed_utc": "2026-12-06T11:31:11.342036+00:00",
+  "original": {
+    "n": 24,
+    "correct": 11,
+    "format_valid": 20,
+    "eos_reached": 24,
+    "budget_exhausted": 0,
+    "mean_tokens": 6.791666666666667
+  },
+  "edited": {
+    "n": 24,
+    "correct": 11,
+    "format_valid": 20,
+    "eos_reached": 24,
+    "budget_exhausted": 0,
+    "mean_tokens": 6.791666666666667
+  },
+  "suites": {
+    "previous_arithmetic": {
+      "original": {
+        "n": 12,
+        "correct": 2,
+        "format_valid": 10,
+        "eos_reached": 12,
+        "budget_exhausted": 0,
+        "mean_tokens": 7.916666666666667
+      },
+      "edited": {
+        "n": 12,
+        "correct": 2,
+        "format_valid": 10,
+        "eos_reached": 12,
+        "budget_exhausted": 0,
+        "mean_tokens": 7.916666666666667
+      }
+    },
+    "additional_control": {
+      "original": {
+        "n": 12,
+        "correct": 9,
+        "format_valid": 10,
+        "eos_reached": 12,
+        "budget_exhausted": 0,
+        "mean_tokens": 5.666666666666667
+      },
+      "edited": {
+        "n": 12,
+        "correct": 9,
+        "format_valid": 10,
+        "eos_reached": 12,
+        "budget_exhausted": 0,
+        "mean_tokens": 5.666666666666667
+      }
+    }
+  },
+  "gains": 0,
+  "regressions": 0,
+  "pairs": [
+    {
+      "question_id": "Q01",
+      "suite": "previous_arithmetic",
+      "original_correct": false,
+      "edited_correct": false
+    },
+    {
+      "question_id": "Q02",
+      "suite": "previous_arithmetic",
+      "original_correct": false,
+      "edited_correct": false
+    },
+    {
+      "question_id": "Q03",
+      "suite": "previous_arithmetic",
+      "original_correct": false,
+      "edited_correct": false
+    },
+    {
+      "question_id": "Q04",
+      "suite": "previous_arithmetic",
+      "original_correct": false,
+      "edited_correct": false
+    },
+    {
+      "question_id": "Q05",
+      "suite": "previous_arithmetic",
+      "original_correct": false,
+      "edited_correct": false
+    },
+    {
+      "question_id": "Q06",
+      "suite": "previous_arithmetic",
+      "original_correct": false,
+      "edited_correct": false
+    },
+    {
+      "question_id": "Q07",
+      "suite": "previous_arithmetic",
+      "original_correct": false,
+      "edited_correct": false
+    },
+    {
+      "question_id": "Q08",
+      "suite": "previous_arithmetic",
+      "original_correct": true,
+      "edited_correct": true
+    },
+    {
+      "question_id": "Q09",
+      "suite": "previous_arithmetic",
+      "original_correct": true,
+      "edited_correct": true
+    },
+    {
+      "question_id": "Q10",
+      "suite": "previous_arithmetic",
+      "original_correct": false,
+      "edited_correct": false
+    },
+    {
+      "question_id": "Q11",
+      "suite": "previous_arithmetic",
+      "original_correct": false,
+      "edited_correct": false
+    },
+    {
+      "question_id": "Q12",
+      "suite": "previous_arithmetic",
+      "original_correct": false,
+      "edited_correct": false
+    },
+    {
+      "question_id": "R01",
+      "suite": "additional_control",
+      "original_correct": true,
+      "edited_correct": true
+    },
+    {
+      "question_id": "R02",
+      "suite": "additional_control",
+      "original_correct": true,
+      "edited_correct": true
+    },
+    {
+      "question_id": "R03",
+      "suite": "additional_control",
+      "original_correct": true,
+      "edited_correct": true
+    },
+    {
+      "question_id": "R04",
+      "suite": "additional_control",
+      "original_correct": true,
+      "edited_correct": true
+    },
+    {
+      "question_id": "R05",
+      "suite": "additional_control",
+      "original_correct": true,
+      "edited_correct": true
+    },
+    {
+      "question_id": "R06",
+      "suite": "additional_control",
+      "original_correct": true,
+      "edited_correct": true
+    },
+    {
+      "question_id": "R07",
+      "suite": "additional_control",
+      "original_correct": true,
+      "edited_correct": true
+    },
+    {
+      "question_id": "R08",
+      "suite": "additional_control",
+      "original_correct": true,
+      "edited_correct": true
+    },
+    {
+      "question_id": "R09",
+      "suite": "additional_control",
+      "original_correct": true,
+      "edited_correct": true
+    },
+    {
+      "question_id": "R10",
+      "suite": "additional_control",
+      "original_correct": false,
+      "edited_correct": false
+    },
+    {
+      "question_id": "R11",
+      "suite": "additional_control",
+      "original_correct": false,
+      "edited_correct": false
+    },
+    {
+      "question_id": "R12",
+      "suite": "additional_control",
+      "original_correct": false,
+      "edited_correct": false
+    }
+  ],
+  "generation_calls": 48,
+  "parameter_modifications": 0,
+  "training_steps": 0,
+  "checkpoint_files_unchanged": true,
+  "confirmatory_evaluation": false,
+  "source_sha256": "325e56fc5b42385016a3b6913fd2ba9d67109e8ddfed7fda50fd668f4d9197c9",
+  "plan_sha256": "1131d8d5a398154d3a5f674a44898918e9968666309bb48c93b3824b695be960"
+}

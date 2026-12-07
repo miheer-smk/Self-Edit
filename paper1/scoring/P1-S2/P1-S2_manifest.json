@@ -1,0 +1,14 @@
+{
+  "stage": "P1-S2",
+  "packet_sha256": "b88ae2c006aa148d31cee92cbcd7f3073da700cfa7b0c8e38b6e6357a9c942d4",
+  "files": {
+    "P1-S2_blinded_judgments.json": {
+      "sha256": "6cd2d221ed84e288aec3d173221570103f0f3c24c8e338611216cb6d9c6f642f",
+      "bytes": 62028
+    },
+    "P1-S2_blinded_judgments.csv": {
+      "sha256": "bfad2d829004c2a7f230be6d6d18a134ef47e313ef69a434e725d57c119f55dd",
+      "bytes": 29547
+    }
+  }
+}

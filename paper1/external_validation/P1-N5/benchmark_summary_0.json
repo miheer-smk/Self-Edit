@@ -1,0 +1,59 @@
+{
+  "benchmark": "mmlu.professional_law.parquet",
+  "question_units": 100,
+  "format_units": 3822,
+  "matched_pairs": 382200,
+  "mistral_accuracy": 0.3918733647305076,
+  "olmoe_accuracy": 0.36052328623757196,
+  "joint_correctness_counts": {
+    "00": 173867,
+    "10": 70541,
+    "01": 58559,
+    "11": 79233
+  },
+  "correctness_covariance": {
+    "total": 0.06602821906607508,
+    "question": 0.057177130830595745,
+    "format": 0.0013772771508474579,
+    "residual": 0.0074738110846318965,
+    "residual_correlation": 0.05285431301816112
+  },
+  "comparative_variance": {
+    "total": 0.3367984389311817,
+    "question": 0.06053199861114191,
+    "format": 0.007924184614070238,
+    "residual": 0.2683422557059696,
+    "residual_correlation": 1.0
+  },
+  "within_question_covariance": 0.008851088235479355,
+  "residual_comparative_variance_share": 0.7967443571221545,
+  "question_bootstrap_95_intervals": {
+    "within_question_covariance": {
+      "valid_samples": 2000,
+      "interval": [
+        0.005231023018433314,
+        0.012548907479104825
+      ]
+    },
+    "residual_covariance": {
+      "valid_samples": 2000,
+      "interval": [
+        0.004220206028553174,
+        0.010699529715661897
+      ]
+    },
+    "residual_comparative_variance_share": {
+      "valid_samples": 2000,
+      "interval": [
+        0.7490690293503668,
+        0.8318278005745566
+      ]
+    }
+  },
+  "directional_hypotheses_supported": {
+    "H1": true,
+    "H2": true,
+    "H3": true
+  },
+  "full_exact_alignment": true
+}

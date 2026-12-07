@@ -1,0 +1,101 @@
+{
+  "stage": "20A.3",
+  "created_utc": "2026-12-06T10:48:12.607746+00:00",
+  "scope": "Independent fixed-checkpoint exploratory evaluation",
+  "questions": [
+    {
+      "id": "Q01",
+      "category": "arithmetic",
+      "question": "Calculate 18 multiplied by 7, then subtract 23.",
+      "answer": 103
+    },
+    {
+      "id": "Q02",
+      "category": "arithmetic",
+      "question": "Divide 84 by 7 and add 19.",
+      "answer": 31
+    },
+    {
+      "id": "Q03",
+      "category": "word_problem",
+      "question": "A shop receives 3 boxes containing 24 notebooks each. It sells 17 notebooks. How many remain?",
+      "answer": 55
+    },
+    {
+      "id": "Q04",
+      "category": "word_problem",
+      "question": "Five buses carry 16 passengers each. At a station, 29 passengers get off. How many passengers remain?",
+      "answer": 51
+    },
+    {
+      "id": "Q05",
+      "category": "arithmetic",
+      "question": "Calculate 144 divided by 12, plus 27.",
+      "answer": 39
+    },
+    {
+      "id": "Q06",
+      "category": "word_problem",
+      "question": "A warehouse has 120 units. Four customers each purchase 18 units. How many remain?",
+      "answer": 48
+    },
+    {
+      "id": "Q07",
+      "category": "word_problem",
+      "question": "A student reads 35 pages per day for three days. Of those pages, 26 were revision pages. How many were not revision pages?",
+      "answer": 79
+    },
+    {
+      "id": "Q08",
+      "category": "percentage",
+      "question": "What is 15 percent of 240?",
+      "answer": 36
+    },
+    {
+      "id": "Q09",
+      "category": "algebra",
+      "question": "Solve for the integer x: 7x + 9 = 65.",
+      "answer": 8
+    },
+    {
+      "id": "Q10",
+      "category": "unit_reasoning",
+      "question": "How many minutes are there in 3 hours and 25 minutes?",
+      "answer": 205
+    },
+    {
+      "id": "Q11",
+      "category": "word_problem",
+      "question": "There are 8 tables with 7 chairs each and 5 tables with 4 chairs each. How many chairs are there altogether?",
+      "answer": 76
+    },
+    {
+      "id": "Q12",
+      "category": "word_problem",
+      "question": "A customer buys 4 items costing 17 rupees each and 3 items costing 9 rupees each. What is the total cost in rupees?",
+      "answer": 95
+    }
+  ],
+  "instruction": "\nSolve the problem. After your reasoning, write the final answer on its own line using exactly this format: FINAL: integer",
+  "model_order": [
+    "original",
+    "edited"
+  ],
+  "thinking_enabled": true,
+  "do_sample": false,
+  "max_new_tokens": 2048,
+  "dtype": "bfloat16",
+  "attention_implementation": "eager",
+  "primary_metrics": [
+    "thinking_closed",
+    "strict_correctness"
+  ],
+  "secondary_metrics": [
+    "format_valid",
+    "eos_reached",
+    "budget_exhausted",
+    "generated_tokens"
+  ],
+  "scoring": "Correctness requires a FINAL: integer line after the generated closing thinking marker. Missing or conflicting final answers are not correct.",
+  "manifest_sha256": "509846ee7c361d7f73778f00b48a91e57b9c902e57590e8bf55eb50184c22e3f"
+}

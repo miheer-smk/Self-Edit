@@ -1,0 +1,158 @@
+{
+  "stage": "20A.3",
+  "status": "EVALUATION_COMPLETE",
+  "completed_utc": "2026-12-06T11:22:11.358354+00:00",
+  "evaluation_plan_sha256": "a459558607b80d267b4cdb45278da20b3ebf236b9dedfde8e4622169e17ca839",
+  "source_sha256": "ec28dbe458489a4ff759a9006334c8377aa02cdaf7f63aacda5b78e58cb70430",
+  "manifest_sha256": "509846ee7c361d7f73778f00b48a91e57b9c902e57590e8bf55eb50184c22e3f",
+  "torch_version": "2.10.0+cu128",
+  "transformers_version": "5.5.0",
+  "original": {
+    "questions": 12,
+    "thinking_completed": 0,
+    "format_valid": 0,
+    "correct": 0,
+    "eos_reached": 0,
+    "budget_exhausted": 12,
+    "mean_generated_tokens": 2048,
+    "median_generated_tokens": 2048.0,
+    "total_generation_seconds": 1006.4387990999967
+  },
+  "edited": {
+    "questions": 12,
+    "thinking_completed": 0,
+    "format_valid": 0,
+    "correct": 0,
+    "eos_reached": 0,
+    "budget_exhausted": 12,
+    "mean_generated_tokens": 2048,
+    "median_generated_tokens": 2048.0,
+    "total_generation_seconds": 1020.1784642999992
+  },
+  "paired_correctness_gains": 0,
+  "paired_correctness_regressions": 0,
+  "paired_completion_gains": 0,
+  "paired_completion_regressions": 0,
+  "correctness_delta_percentage_points": 0.0,
+  "completion_delta_percentage_points": 0.0,
+  "correctness_exact_mcnemar_p": 1.0,
+  "completion_exact_mcnemar_p": 1.0,
+  "paired_results": [
+    {
+      "question_id": "Q01",
+      "original_correct": false,
+      "edited_correct": false,
+      "original_thinking_closed": false,
+      "edited_thinking_closed": false,
+      "original_tokens": 2048,
+      "edited_tokens": 2048
+    },
+    {
+      "question_id": "Q02",
+      "original_correct": false,
+      "edited_correct": false,
+      "original_thinking_closed": false,
+      "edited_thinking_closed": false,
+      "original_tokens": 2048,
+      "edited_tokens": 2048
+    },
+    {
+      "question_id": "Q03",
+      "original_correct": false,
+      "edited_correct": false,
+      "original_thinking_closed": false,
+      "edited_thinking_closed": false,
+      "original_tokens": 2048,
+      "edited_tokens": 2048
+    },
+    {
+      "question_id": "Q04",
+      "original_correct": false,
+      "edited_correct": false,
+      "original_thinking_closed": false,
+      "edited_thinking_closed": false,
+      "original_tokens": 2048,
+      "edited_tokens": 2048
+    },
+    {
+      "question_id": "Q05",
+      "original_correct": false,
+      "edited_correct": false,
+      "original_thinking_closed": false,
+      "edited_thinking_closed": false,
+      "original_tokens": 2048,
+      "edited_tokens": 2048
+    },
+    {
+      "question_id": "Q06",
+      "original_correct": false,
+      "edited_correct": false,
+      "original_thinking_closed": false,
+      "edited_thinking_closed": false,
+      "original_tokens": 2048,
+      "edited_tokens": 2048
+    },
+    {
+      "question_id": "Q07",
+      "original_correct": false,
+      "edited_correct": false,
+      "original_thinking_closed": false,
+      "edited_thinking_closed": false,
+      "original_tokens": 2048,
+      "edited_tokens": 2048
+    },
+    {
+      "question_id": "Q08",
+      "original_correct": false,
+      "edited_correct": false,
+      "original_thinking_closed": false,
+      "edited_thinking_closed": false,
+      "original_tokens": 2048,
+      "edited_tokens": 2048
+    },
+    {
+      "question_id": "Q09",
+      "original_correct": false,
+      "edited_correct": false,
+      "original_thinking_closed": false,
+      "edited_thinking_closed": false,
+      "original_tokens": 2048,
+      "edited_tokens": 2048
+    },
+    {
+      "question_id": "Q10",
+      "original_correct": false,
+      "edited_correct": false,
+      "original_thinking_closed": false,
+      "edited_thinking_closed": false,
+      "original_tokens": 2048,
+      "edited_tokens": 2048
+    },
+    {
+      "question_id": "Q11",
+      "original_correct": false,
+      "edited_correct": false,
+      "original_thinking_closed": false,
+      "edited_thinking_closed": false,
+      "original_tokens": 2048,
+      "edited_tokens": 2048
+    },
+    {
+      "question_id": "Q12",
+      "original_correct": false,
+      "edited_correct": false,
+      "original_thinking_closed": false,
+      "edited_thinking_closed": false,
+      "original_tokens": 2048,
+      "edited_tokens": 2048
+    }
+  ],
+  "generation_calls": 24,
+  "training_steps": 0,
+  "parameter_modifications": 0,
+  "checkpoint_files_unchanged": true,
+  "confirmatory_evaluation": false,
+  "global_capability_preservation_established": false,
+  "self_repair_established": false,
+  "rsi_established": false
+}

@@ -1,0 +1,58 @@
+{
+  "stage": "P1-N7",
+  "protected_inputs": {
+    "P1-N5": "2a0157435d31f9fc8c0b144a1e026e2a895f83296da439a6eceb9f1eb3f08c01",
+    "P1-N6": "6b37e99b4f3cdf49ee30020ed10dcc54b9067285d7c034417641b314b11c5905"
+  },
+  "benchmarks": [
+    "professional_law",
+    "high_school_chemistry"
+  ],
+  "data_policy": "Existing local Parquet files only. No substitutions or downloads.",
+  "metadata_reconstruction": "Original P1-N5 identity hashing and sorting. Reconstructed scores must equal archived grids.",
+  "question_analysis": {
+    "leave_one_question_out": true,
+    "remove_top_10_residual_contributors": true,
+    "status": "Exploratory stress tests already previewed by the research coordinator."
+  },
+  "configuration_analysis": {
+    "factors": [
+      "quantization",
+      "dimensions_1: enumerator",
+      "dimensions_2: separator",
+      "dimensions_3: choices_order",
+      "dimensions_4: instruction_phrasing_text",
+      "dimensions_5: shots"
+    ],
+    "within_each_level": true,
+    "leave_one_level_out": true,
+    "minimum_configurations": 2,
+    "inference": "Descriptive sensitivity analysis"
+  },
+  "analytic_R2_reference": "Covariance of projected fitted probability matrices. Reuse the full-grid probability fit when restricting to subsets.",
+  "profile_permutation": {
+    "statistic": "Mean product of two-way-centered logistic residual matrices.",
+    "strata": "Joint model-specific question accuracies in four fixed equal-width bins per model.",
+    "bin_edges": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1
+    ],
+    "permutation": "Whole model-B residual question vectors permuted within joint strata; model A fixed.",
+    "replicates": 999,
+    "seed": 7101,
+    "tail": "upper",
+    "multiplicity": "Holm across two benchmarks",
+    "alpha": 0.05,
+    "interpretation": "Conditional sensitivity diagnostic. Approximate within-stratum exchangeability is assumed, not established."
+  },
+  "logistic_margin_tolerance": 1e-08,
+  "logistic_max_iterations": 300,
+  "report_all_results": true,
+  "model_inference": 0,
+  "training_steps": 0,
+  "weight_modifications": 0,
+  "new_downloads": 0
+}

@@ -1,0 +1,103 @@
+{
+  "scope": "derived from saved token IDs; no inference",
+  "pairs": 24,
+  "identical_sequences": 24,
+  "pairs_comparison": [
+    {
+      "id": "Q01",
+      "identical": true
+    },
+    {
+      "id": "Q02",
+      "identical": true
+    },
+    {
+      "id": "Q03",
+      "identical": true
+    },
+    {
+      "id": "Q04",
+      "identical": true
+    },
+    {
+      "id": "Q05",
+      "identical": true
+    },
+    {
+      "id": "Q06",
+      "identical": true
+    },
+    {
+      "id": "Q07",
+      "identical": true
+    },
+    {
+      "id": "Q08",
+      "identical": true
+    },
+    {
+      "id": "Q09",
+      "identical": true
+    },
+    {
+      "id": "Q10",
+      "identical": true
+    },
+    {
+      "id": "Q11",
+      "identical": true
+    },
+    {
+      "id": "Q12",
+      "identical": true
+    },
+    {
+      "id": "R01",
+      "identical": true
+    },
+    {
+      "id": "R02",
+      "identical": true
+    },
+    {
+      "id": "R03",
+      "identical": true
+    },
+    {
+      "id": "R04",
+      "identical": true
+    },
+    {
+      "id": "R05",
+      "identical": true
+    },
+    {
+      "id": "R06",
+      "identical": true
+    },
+    {
+      "id": "R07",
+      "identical": true
+    },
+    {
+      "id": "R08",
+      "identical": true
+    },
+    {
+      "id": "R09",
+      "identical": true
+    },
+    {
+      "id": "R10",
+      "identical": true
+    },
+    {
+      "id": "R11",
+      "identical": true
+    },
+    {
+      "id": "R12",
+      "identical": true
+    }
+  ]
+}

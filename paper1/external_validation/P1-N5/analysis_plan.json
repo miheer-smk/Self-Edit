@@ -1,0 +1,32 @@
+{
+  "stage": "P1-N5",
+  "repository": "nlphuji/DOVE_Lite",
+  "revision": "bc1129e223f3f48f0e4180694cde261e02da685e",
+  "models": [
+    "Mistral-7B-Instruct-v0.3",
+    "OLMoE-1B-7B-0924-Instruct"
+  ],
+  "benchmarks": [
+    "mmlu.professional_law.parquet",
+    "mmlu.high_school_chemistry.parquet"
+  ],
+  "language": "en",
+  "shots": 0,
+  "hypotheses": {
+    "H1": "Within-question covariance > 0",
+    "H2": "Residual covariance > 0",
+    "H3": "Residual comparative variance share > 0.5"
+  },
+  "matching": "Question ID, quantization, prompt dimensions, exact prompt hash and ground-truth hash",
+  "missing_pair_policy": "Stop",
+  "duplicate_policy": "Stop",
+  "scoring": "Published binary DOVE scores",
+  "bootstrap_unit": "Question",
+  "bootstrap_samples": 2000,
+  "bootstrap_seed": 5101,
+  "formats_held_fixed_in_bootstrap": true,
+  "download_limit_bytes": 1073741824,
+  "report_negative_results": true,
+  "model_inference": 0,
+  "weight_modifications": 0
+}

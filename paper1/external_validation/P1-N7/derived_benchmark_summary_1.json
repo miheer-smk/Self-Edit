@@ -1,0 +1,605 @@
+{
+  "benchmark": "high_school_chemistry",
+  "shape": [
+    100,
+    3822
+  ],
+  "full_grid_effect": {
+    "observed_covariance": 0.0074968304010409855,
+    "analytic_expected_covariance": 6.45900166506176e-05,
+    "excess_covariance": 0.007432240384390368,
+    "previous_R2_simulated_mean": 5.2120937534330866e-05
+  },
+  "logistic_fit_a": {
+    "iterations": 6,
+    "maximum_margin_error": 1.3263202758295733e-09
+  },
+  "logistic_fit_b": {
+    "iterations": 7,
+    "maximum_margin_error": 7.758098607979491e-10
+  },
+  "question_robustness": {
+    "positive_contributors": 74,
+    "total_questions": 100,
+    "median_contribution": 0.004350002060559359,
+    "top_10_share_of_net_contribution": 0.5787337770381101,
+    "minimum_loo_covariance": 0.006916524337312166,
+    "maximum_loo_covariance": 0.007893249929558293,
+    "minimum_loo_excess_covariance": 0.006853612788687123,
+    "maximum_loo_excess_covariance": 0.007829740542564943,
+    "all_loo_excess_positive": true,
+    "top_10_removed": {
+      "observed_covariance": 0.00345331927977929,
+      "analytic_expected_covariance": 5.247181174903692e-05,
+      "excess_covariance": 0.003400847468030253
+    },
+    "removed_row_indices": [
+      2,
+      60,
+      79,
+      73,
+      66,
+      8,
+      84,
+      63,
+      59,
+      62
+    ]
+  },
+  "configuration_families": [
+    {
+      "factor": "quantization",
+      "status": "CONSTANT",
+      "value": "\"float16\""
+    },
+    {
+      "factor": "dimensions_1: enumerator",
+      "status": "ANALYZED",
+      "number_of_levels": 6,
+      "eligible_within_level_count": 6,
+      "positive_within_level_count": 6,
+      "eligible_leave_level_out_count": 6,
+      "positive_leave_level_out_count": 6,
+      "minimum_leave_level_out_excess": 0.006193247674979429,
+      "levels": [
+        {
+          "level": "level_01",
+          "configurations": 637,
+          "within_level": {
+            "observed_covariance": 0.005380631590880525,
+            "analytic_expected_covariance": 6.134148578926716e-05,
+            "excess_covariance": 0.005319290105091259
+          },
+          "leave_level_out": {
+            "observed_covariance": 0.007520710236612456,
+            "analytic_expected_covariance": 6.440202363054548e-05,
+            "excess_covariance": 0.007456308212981911
+          }
+        },
+        {
+          "level": "level_02",
+          "configurations": 637,
+          "within_level": {
+            "observed_covariance": 0.004622647861221533,
+            "analytic_expected_covariance": 1.8633218779479355e-05,
+            "excess_covariance": 0.004604014642442054
+          },
+          "leave_level_out": {
+            "observed_covariance": 0.00791809486678381,
+            "analytic_expected_covariance": 7.466040367966731e-05,
+            "excess_covariance": 0.007843434463104143
+          }
+        },
+        {
+          "level": "level_03",
+          "configurations": 637,
+          "within_level": {
+            "observed_covariance": 0.01086490022648354,
+            "analytic_expected_covariance": 4.311155804877242e-05,
+            "excess_covariance": 0.010821788668434768
+          },
+          "leave_level_out": {
+            "observed_covariance": 0.006256934758446308,
+            "analytic_expected_covariance": 6.368708346687938e-05,
+            "excess_covariance": 0.006193247674979429
+          }
+        },
+        {
+          "level": "level_04",
+          "configurations": 637,
+          "within_level": {
+            "observed_covariance": 0.002877607456459217,
+            "analytic_expected_covariance": 4.262518877096603e-05,
+            "excess_covariance": 0.002834982267688251
+          },
+          "leave_level_out": {
+            "observed_covariance": 0.00826484472692591,
+            "analytic_expected_covariance": 6.883046824829019e-05,
+            "excess_covariance": 0.00819601425867762
+          }
+        },
+        {
+          "level": "level_05",
+          "configurations": 637,
+          "within_level": {
+            "observed_covariance": 0.004831850634227848,
+            "analytic_expected_covariance": 8.107080607790575e-05,
+            "excess_covariance": 0.004750779828149942
+          },
+          "leave_level_out": {
+            "observed_covariance": 0.007921023892904583,
+            "analytic_expected_covariance": 6.102805745695632e-05,
+            "excess_covariance": 0.007859995835447626
+          }
+        },
+        {
+          "level": "level_06",
+          "configurations": 637,
+          "within_level": {
+            "observed_covariance": 0.010168050787517036,
+            "analytic_expected_covariance": 0.0001287337151199314,
+            "excess_covariance": 0.010039317072397105
+          },
+          "leave_level_out": {
+            "observed_covariance": 0.0068499621705945994,
+            "analytic_expected_covariance": 5.445109832867157e-05,
+            "excess_covariance": 0.006795511072265928
+          }
+        }
+      ]
+    },
+    {
+      "factor": "dimensions_2: separator",
+      "status": "ANALYZED",
+      "number_of_levels": 7,
+      "eligible_within_level_count": 7,
+      "positive_within_level_count": 7,
+      "eligible_leave_level_out_count": 7,
+      "positive_leave_level_out_count": 7,
+      "minimum_leave_level_out_excess": 0.006989470202085258,
+      "levels": [
+        {
+          "level": "level_01",
+          "configurations": 546,
+          "within_level": {
+            "observed_covariance": 0.006538079472420131,
+            "analytic_expected_covariance": 2.3632269177149303e-05,
+            "excess_covariance": 0.006514447203242982
+          },
+          "leave_level_out": {
+            "observed_covariance": 0.007622317598965951,
+            "analytic_expected_covariance": 7.139876816528599e-05,
+            "excess_covariance": 0.007550918830800665
+          }
+        },
+        {
+          "level": "level_02",
+          "configurations": 546,
+          "within_level": {
+            "observed_covariance": 0.0076627168618926865,
+            "analytic_expected_covariance": 4.3029569950421064e-05,
+            "excess_covariance": 0.0076196872919422655
+          },
+          "leave_level_out": {
+            "observed_covariance": 0.007407459996928861,
+            "analytic_expected_covariance": 6.73027488879953e-05,
+            "excess_covariance": 0.007340157248040866
+          }
+        },
+        {
+          "level": "level_03",
+          "configurations": 546,
+          "within_level": {
+            "observed_covariance": 0.007225105663567203,
+            "analytic_expected_covariance": 8.090567802003889e-05,
+            "excess_covariance": 0.007144199985547164
+          },
+          "leave_level_out": {
+            "observed_covariance": 0.007488852717286784,
+            "analytic_expected_covariance": 6.197746774520187e-05,
+            "excess_covariance": 0.007426875249541582
+          }
+        },
+        {
+          "level": "level_04",
+          "configurations": 546,
+          "within_level": {
+            "observed_covariance": 0.006738342121858606,
+            "analytic_expected_covariance": 6.600893691139789e-05,
+            "excess_covariance": 0.0066723331849472085
+          },
+          "leave_level_out": {
+            "observed_covariance": 0.007613660910890764,
+            "analytic_expected_covariance": 6.415275847242609e-05,
+            "excess_covariance": 0.007549508152418338
+          }
+        },
+        {
+          "level": "level_05",
+          "configurations": 546,
+          "within_level": {
+            "observed_covariance": 0.00560073025265333,
+            "analytic_expected_covariance": 5.675059586732429e-05,
+            "excess_covariance": 0.005543979656786005
+          },
+          "leave_level_out": {
+            "observed_covariance": 0.00781681362661216,
+            "analytic_expected_covariance": 6.543962982521093e-05,
+            "excess_covariance": 0.00775137399678695
+          }
+        },
+        {
+          "level": "level_06",
+          "configurations": 546,
+          "within_level": {
+            "observed_covariance": 0.009896961585423124,
+            "analytic_expected_covariance": 7.357974854599229e-05,
+            "excess_covariance": 0.009823381836877133
+          },
+          "leave_level_out": {
+            "observed_covariance": 0.007052145995369439,
+            "analytic_expected_covariance": 6.26757932841811e-05,
+            "excess_covariance": 0.006989470202085258
+          }
+        },
+        {
+          "level": "level_07",
+          "configurations": 546,
+          "within_level": {
+            "observed_covariance": 0.007279189308859639,
+            "analytic_expected_covariance": 9.640375520252463e-05,
+            "excess_covariance": 0.007182785553657115
+          },
+          "leave_level_out": {
+            "observed_covariance": 0.007433876196215939,
+            "analytic_expected_covariance": 5.885462898292539e-05,
+            "excess_covariance": 0.007375021567233014
+          }
+        }
+      ]
+    },
+    {
+      "factor": "dimensions_3: choices_order",
+      "status": "ANALYZED",
+      "number_of_levels": 7,
+      "eligible_within_level_count": 7,
+      "positive_within_level_count": 7,
+      "eligible_leave_level_out_count": 7,
+      "positive_leave_level_out_count": 7,
+      "minimum_leave_level_out_excess": 0.006673559489046009,
+      "levels": [
+        {
+          "level": "level_01",
+          "configurations": 546,
+          "within_level": {
+            "observed_covariance": 0.007950368983885467,
+            "analytic_expected_covariance": 1.837750016923337e-05,
+            "excess_covariance": 0.007931991483716233
+          },
+          "leave_level_out": {
+            "observed_covariance": 0.006751216416875758,
+            "analytic_expected_covariance": 7.765692782974835e-05,
+            "excess_covariance": 0.006673559489046009
+          }
+        },
+        {
+          "level": "level_02",
+          "configurations": 546,
+          "within_level": {
+            "observed_covariance": 0.0038877198808517483,
+            "analytic_expected_covariance": 0.00019012075042210564,
+            "excess_covariance": 0.0036975991304296425
+          },
+          "leave_level_out": {
+            "observed_covariance": 0.008346634717880141,
+            "analytic_expected_covariance": 4.811272661681648e-05,
+            "excess_covariance": 0.008298521991263325
+          }
+        },
+        {
+          "level": "level_03",
+          "configurations": 546,
+          "within_level": {
+            "observed_covariance": 0.004654168176146198,
+            "analytic_expected_covariance": 0.00010103067132344457,
+            "excess_covariance": 0.004553137504822753
+          },
+          "leave_level_out": {
+            "observed_covariance": 0.007747836375400477,
+            "analytic_expected_covariance": 4.160203773193099e-05,
+            "excess_covariance": 0.007706234337668546
+          }
+        },
+        {
+          "level": "level_04",
+          "configurations": 546,
+          "within_level": {
+            "observed_covariance": 0.006054257403158502,
+            "analytic_expected_covariance": 1.087778232925332e-05,
+            "excess_covariance": 0.006043379620829248
+          },
+          "leave_level_out": {
+            "observed_covariance": 0.007473176641903749,
+            "analytic_expected_covariance": 6.782592963036537e-05,
+            "excess_covariance": 0.007405350712273383
+          }
+        },
+        {
+          "level": "level_05",
+          "configurations": 546,
+          "within_level": {
+            "observed_covariance": 0.008350805055750109,
+            "analytic_expected_covariance": 2.6114352020635394e-05,
+            "excess_covariance": 0.008324690703729473
+          },
+          "leave_level_out": {
+            "observed_covariance": 0.007292572009627872,
+            "analytic_expected_covariance": 6.974977634841765e-05,
+            "excess_covariance": 0.007222822233279454
+          }
+        },
+        {
+          "level": "level_06",
+          "configurations": 546,
+          "within_level": {
+            "observed_covariance": 0.0049488896939446385,
+            "analytic_expected_covariance": 8.360620415518916e-06,
+            "excess_covariance": 0.004940529073529119
+          },
+          "leave_level_out": {
+            "observed_covariance": 0.0076855844797923565,
+            "analytic_expected_covariance": 7.089188320027986e-05,
+            "excess_covariance": 0.007614692596592076
+          }
+        },
+        {
+          "level": "level_07",
+          "configurations": 546,
+          "within_level": {
+            "observed_covariance": 0.009087706127816017,
+            "analytic_expected_covariance": 1.2771726572676114e-05,
+            "excess_covariance": 0.009074934401243342
+          },
+          "leave_level_out": {
+            "observed_covariance": 0.006971239457869494,
+            "analytic_expected_covariance": 7.394425982727955e-05,
+            "excess_covariance": 0.006897295198042214
+          }
+        }
+      ]
+    },
+    {
+      "factor": "dimensions_4: instruction_phrasing_text",
+      "status": "ANALYZED",
+      "number_of_levels": 13,
+      "eligible_within_level_count": 13,
+      "positive_within_level_count": 13,
+      "eligible_leave_level_out_count": 13,
+      "positive_leave_level_out_count": 13,
+      "minimum_leave_level_out_excess": 0.0062996346114997165,
+      "levels": [
+        {
+          "level": "level_01",
+          "configurations": 294,
+          "within_level": {
+            "observed_covariance": 0.0021863887731963533,
+            "analytic_expected_covariance": 1.0131107386435285e-05,
+            "excess_covariance": 0.002176257665809918
+          },
+          "leave_level_out": {
+            "observed_covariance": 0.007811092664579058,
+            "analytic_expected_covariance": 6.936734885791466e-05,
+            "excess_covariance": 0.007741725315721143
+          }
+        },
+        {
+          "level": "level_02",
+          "configurations": 294,
+          "within_level": {
+            "observed_covariance": 0.001160207552408719,
+            "analytic_expected_covariance": 4.9196370982101214e-05,
+            "excess_covariance": 0.0011110111814266177
+          },
+          "leave_level_out": {
+            "observed_covariance": 0.007899476973329014,
+            "analytic_expected_covariance": 6.496783927973079e-05,
+            "excess_covariance": 0.007834509134049282
+          }
+        },
+        {
+          "level": "level_03",
+          "configurations": 294,
+          "within_level": {
+            "observed_covariance": 0.01068351612753945,
+            "analytic_expected_covariance": 7.948399047698415e-05,
+            "excess_covariance": 0.010604032137062467
+          },
+          "leave_level_out": {
+            "observed_covariance": 0.007115678845234238,
+            "analytic_expected_covariance": 6.23538105685304e-05,
+            "excess_covariance": 0.007053325034665708
+          }
+        },
+        {
+          "level": "level_04",
+          "configurations": 294,
+          "within_level": {
+            "observed_covariance": 0.0012305867925401451,
+            "analytic_expected_covariance": 5.0807649199692644e-05,
+            "excess_covariance": 0.0011797791433404525
+          },
+          "leave_level_out": {
+            "observed_covariance": 0.007878017871925791,
+            "analytic_expected_covariance": 6.5085369811289e-05,
+            "excess_covariance": 0.007812932502114503
+          }
+        },
+        {
+          "level": "level_05",
+          "configurations": 294,
+          "within_level": {
+            "observed_covariance": 0.013906189550650191,
+            "analytic_expected_covariance": 6.617926531632558e-05,
+            "excess_covariance": 0.013840010285333866
+          },
+          "leave_level_out": {
+            "observed_covariance": 0.0068937188674600604,
+            "analytic_expected_covariance": 6.360553519959096e-05,
+            "excess_covariance": 0.00683011333226047
+          }
+        },
+        {
+          "level": "level_06",
+          "configurations": 294,
+          "within_level": {
+            "observed_covariance": 0.01742358739414133,
+            "analytic_expected_covariance": 0.00010081044928429376,
+            "excess_covariance": 0.017322776944857038
+          },
+          "leave_level_out": {
+            "observed_covariance": 0.006361201262912572,
+            "analytic_expected_covariance": 6.156665141285553e-05,
+            "excess_covariance": 0.0062996346114997165
+          }
+        },
+        {
+          "level": "level_07",
+          "configurations": 294,
+          "within_level": {
+            "observed_covariance": 0.005639425702253691,
+            "analytic_expected_covariance": 3.306035707166785e-05,
+            "excess_covariance": 0.005606365345182023
+          },
+          "leave_level_out": {
+            "observed_covariance": 0.0076319367958823745,
+            "analytic_expected_covariance": 6.602971726940103e-05,
+            "excess_covariance": 0.007565907078612973
+          }
+        },
+        {
+          "level": "level_08",
+          "configurations": 294,
+          "within_level": {
+            "observed_covariance": 0.00631458882872877,
+            "analytic_expected_covariance": 7.700468244166222e-05,
+            "excess_covariance": 0.0062375841462871074
+          },
+          "leave_level_out": {
+            "observed_covariance": 0.007465041411500352,
+            "analytic_expected_covariance": 6.337549852772035e-05,
+            "excess_covariance": 0.007401665912972632
+          }
+        },
+        {
+          "level": "level_09",
+          "configurations": 294,
+          "within_level": {
+            "observed_covariance": 0.0036018210005090466,
+            "analytic_expected_covariance": 3.0484209956385107e-05,
+            "excess_covariance": 0.0035713367905526616
+          },
+          "leave_level_out": {
+            "observed_covariance": 0.007774841340542263,
+            "analytic_expected_covariance": 6.741515863906799e-05,
+            "excess_covariance": 0.007707426181903195
+          }
+        },
+        {
+          "level": "level_10",
+          "configurations": 294,
+          "within_level": {
+            "observed_covariance": 0.005315457679670509,
+            "analytic_expected_covariance": 6.158081316684788e-05,
+            "excess_covariance": 0.0052538768665036616
+          },
+          "leave_level_out": {
+            "observed_covariance": 0.007658843826646305,
+            "analytic_expected_covariance": 6.491793819471728e-05,
+            "excess_covariance": 0.007593925888451587
+          }
+        },
+        {
+          "level": "level_11",
+          "configurations": 294,
+          "within_level": {
+            "observed_covariance": 0.003980819334536536,
+            "analytic_expected_covariance": 5.675208906210194e-05,
+            "excess_covariance": 0.003924067245474434
+          },
+          "leave_level_out": {
+            "observed_covariance": 0.007808026394609242,
+            "analytic_expected_covariance": 6.488578840693204e-05,
+            "excess_covariance": 0.00774314060620231
+          }
+        },
+        {
+          "level": "level_12",
+          "configurations": 294,
+          "within_level": {
+            "observed_covariance": 0.006586498681105094,
+            "analytic_expected_covariance": 0.00010286183421148964,
+            "excess_covariance": 0.006483636846893604
+          },
+          "leave_level_out": {
+            "observed_covariance": 0.007594398424524761,
+            "analytic_expected_covariance": 6.091563456110534e-05,
+            "excess_covariance": 0.007533482789963656
+          }
+        },
+        {
+          "level": "level_13",
+          "configurations": 294,
+          "within_level": {
+            "observed_covariance": 0.008072764820213798,
+            "analytic_expected_covariance": 5.68678745028167e-05,
+            "excess_covariance": 0.008015896945710982
+          },
+          "leave_level_out": {
+            "observed_covariance": 0.00748765287483096,
+            "analytic_expected_covariance": 6.473635959445655e-05,
+            "excess_covariance": 0.0074229165152365035
+          }
+        }
+      ]
+    },
+    {
+      "factor": "dimensions_5: shots",
+      "status": "CONSTANT",
+      "value": "0"
+    }
+  ],
+  "profile_permutation": {
+    "observed_profile_statistic": 0.007564419143578237,
+    "reference_mean": 0.0015747350659706184,
+    "reference_std": 0.00101290950426368,
+    "reference_interval_95": [
+      -0.00036246844781893153,
+      0.0036138620628873488
+    ],
+    "p_upper": 0.001,
+    "replicates": 999,
+    "movable_questions": 98,
+    "strata_sizes": {
+      "0": 20,
+      "1": 20,
+      "2": 3,
+      "4": 11,
+      "5": 19,
+      "6": 1,
+      "8": 5,
+      "9": 4,
+      "10": 1,
+      "13": 4,
+      "14": 7,
+      "15": 5
+    },
+    "p_upper_holm": 0.002,
+    "upper_tail_supported": true
+  },
+  "robustness_checks": {
+    "all_leave_one_question_out_excess_positive": true,
+    "top_10_question_removal_excess_positive": true,
+    "all_eligible_leave_level_out_excess_positive": true,
+    "profile_permutation_supported": true
+  }
+}

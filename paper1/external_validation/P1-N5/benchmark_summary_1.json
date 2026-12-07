@@ -1,0 +1,59 @@
+{
+  "benchmark": "mmlu.high_school_chemistry.parquet",
+  "question_units": 100,
+  "format_units": 3822,
+  "matched_pairs": 382200,
+  "mistral_accuracy": 0.36745421245421245,
+  "olmoe_accuracy": 0.33635007849293563,
+  "joint_correctness_counts": {
+    "00": 176671,
+    "10": 76976,
+    "01": 65088,
+    "11": 63465
+  },
+  "correctness_covariance": {
+    "total": 0.04245855213598542,
+    "question": 0.03310235850529078,
+    "format": 0.0018593632296536535,
+    "residual": 0.007496830401040987,
+    "residual_correlation": 0.046385738513709564
+  },
+  "comparative_variance": {
+    "total": 0.3707332131226278,
+    "question": 0.05236041836611472,
+    "format": 0.008950376911220151,
+    "residual": 0.3094224178452929,
+    "residual_correlation": 1.0
+  },
+  "within_question_covariance": 0.009356193630694641,
+  "residual_comparative_variance_share": 0.834622868663631,
+  "question_bootstrap_95_intervals": {
+    "within_question_covariance": {
+      "valid_samples": 2000,
+      "interval": [
+        0.006016298357083847,
+        0.012949014881482923
+      ]
+    },
+    "residual_covariance": {
+      "valid_samples": 2000,
+      "interval": [
+        0.004466516964804228,
+        0.010540713293770532
+      ]
+    },
+    "residual_comparative_variance_share": {
+      "valid_samples": 2000,
+      "interval": [
+        0.7976784768822904,
+        0.8569288638216722
+      ]
+    }
+  },
+  "directional_hypotheses_supported": {
+    "H1": true,
+    "H2": true,
+    "H3": true
+  },
+  "full_exact_alignment": true
+}

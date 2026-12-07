@@ -1,0 +1,5 @@
+benchmark,matched_pairs,model_A_correct,model_B_correct,discordant_pairs
+abstract_algebra,382200,98716,107248,98864
+formal_logic,382200,109609,110524,89283
+professional_law,382200,149774,137792,129100
+high_school_chemistry,382200,140441,128553,142064

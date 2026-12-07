@@ -1,0 +1,79 @@
+[
+  {
+    "stage": "stage17a",
+    "archive": "SELF-EDIT_Stage17A_Evidence(2).zip",
+    "bytes": 82001277,
+    "sha256": "8ddc1028d5cdd80f0082ca57696da04397e6acb00f9a7e7c89a00479569a4f40",
+    "members": 296
+  },
+  {
+    "stage": "stage18b",
+    "archive": "SELF-EDIT_Stage18B_Evidence(2).zip",
+    "bytes": 82174613,
+    "sha256": "94363a013efafb36ff02099823f2df9aa8206b46720b76d7a2616f08545e126f",
+    "members": 296
+  },
+  {
+    "stage": "stage20a3",
+    "archive": "SELF-EDIT_Stage20A3_Evidence_20261206-161805(2).zip",
+    "bytes": 89022,
+    "sha256": "7808174b606fca576790cc83542ac936c16e5942c7206225f12ae80d095005ee",
+    "members": 27
+  },
+  {
+    "stage": "stage20a4",
+    "archive": "SELF-EDIT_Stage20A4_Evidence_20261206-170029(2).zip",
+    "bytes": 29676,
+    "sha256": "04b5c1610945472b064446fe667b22e2172a0b2ad15dffe0ab6163994cfc6649",
+    "members": 51
+  },
+  {
+    "stage": "P1-N4H",
+    "archive": "P1-N4H_Evidence_20261207-104536(1).zip",
+    "bytes": 6333,
+    "sha256": "d7f4b1d9d8b1814fdd0037d9d1977f82d4b83c3c9503e6b86c413e7f4c0d9e4a",
+    "members": 5
+  },
+  {
+    "stage": "P1-N5",
+    "archive": "P1-N5_Evidence_20261207-105726(3).zip",
+    "bytes": 210065,
+    "sha256": "2a0157435d31f9fc8c0b144a1e026e2a895f83296da439a6eceb9f1eb3f08c01",
+    "members": 9
+  },
+  {
+    "stage": "P1-N6",
+    "archive": "P1-N6_Evidence_20261207-142413.zip",
+    "bytes": 133493,
+    "sha256": "6b37e99b4f3cdf49ee30020ed10dcc54b9067285d7c034417641b314b11c5905",
+    "members": 11
+  },
+  {
+    "stage": "P1-N7",
+    "archive": "P1-N7_Evidence_20261207-143344.zip",
+    "bytes": 435580,
+    "sha256": "06e9461005112f93c01d9aa903a0920125133c68bb1feb52e3ae7ef4a9d2d1b5",
+    "members": 9
+  },
+  {
+    "stage": "P1-S2",
+    "archive": "P1-S2_Blinded_Review_Evidence.zip",
+    "bytes": 27645,
+    "sha256": "c404677e5943ff73eb5251c3bcca9e87c0f09e5bdf182f9bf73b86137a85ad91",
+    "members": 3
+  },
+  {
+    "stage": "P1-S3",
+    "archive": "P1-S3_Controlled_Unblinding_Evidence.zip",
+    "bytes": 22724,
+    "sha256": "e19ecdc9f3d78348603644fa3a5fe3efc94ea42d0aebe75a31039ec87b26c233",
+    "members": 4
+  },
+  {
+    "stage": "P1-S4",
+    "archive": "P1-S4_Methodology_Design.zip",
+    "bytes": 9442,
+    "sha256": "87d3ddf22b771cecc5da8ab5b8bc23ae419bc963d701391da01b3418235b7e80",
+    "members": 4
+  }
+]

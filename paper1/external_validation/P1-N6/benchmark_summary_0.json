@@ -1,0 +1,179 @@
+{
+  "benchmark": "professional_law",
+  "shape": [
+    100,
+    3822
+  ],
+  "observed": {
+    "within_question_covariance": 0.00885108823547931,
+    "residual_covariance": 0.007473811084631854,
+    "residual_comparative_variance_share": 0.7967443571221545
+  },
+  "logistic_fit_a": {
+    "iterations": 7,
+    "maximum_margin_error": 1.4377478096960772e-09,
+    "min_probability": 6.039559525992266e-05,
+    "max_probability": 0.9990355710025047
+  },
+  "logistic_fit_b": {
+    "iterations": 7,
+    "maximum_margin_error": 6.02189120790797e-09,
+    "min_probability": 0.00021962573517959064,
+    "max_probability": 0.9961662513563061
+  },
+  "references": [
+    {
+      "reference": "R0_independent_bernoulli",
+      "replicates": 999,
+      "metrics": [
+        {
+          "metric": "within_question_covariance",
+          "observed": 0.00885108823547931,
+          "reference_mean": -6.111442033796372e-06,
+          "reference_std": 0.00037556631103250387,
+          "reference_interval_95": [
+            -0.0007326236999650501,
+            0.0007439765263268197
+          ],
+          "observed_minus_reference_mean": 0.008857199677513106,
+          "p_upper": 0.001,
+          "p_lower_descriptive": 1.0,
+          "p_upper_holm": 0.018000000000000002,
+          "upper_tail_supported": true
+        },
+        {
+          "metric": "residual_covariance",
+          "observed": 0.007473811084631854,
+          "reference_mean": -6.463169036988845e-06,
+          "reference_std": 0.00037183304882916675,
+          "reference_interval_95": [
+            -0.0007431586992160746,
+            0.0007392020880928063
+          ],
+          "observed_minus_reference_mean": 0.007480274253668843,
+          "p_upper": 0.001,
+          "p_lower_descriptive": 1.0,
+          "p_upper_holm": 0.018000000000000002,
+          "upper_tail_supported": true
+        },
+        {
+          "metric": "residual_comparative_variance_share",
+          "observed": 0.7967443571221545,
+          "reference_mean": 0.9897477441741882,
+          "reference_std": 0.00023570973418466834,
+          "reference_interval_95": [
+            0.9892755654630982,
+            0.990177334573468
+          ],
+          "observed_minus_reference_mean": -0.19300338705203368,
+          "p_upper": 1.0,
+          "p_lower_descriptive": 0.001,
+          "p_upper_holm": 1.0,
+          "upper_tail_supported": false
+        }
+      ]
+    },
+    {
+      "reference": "R1_question_conditioned_permutation",
+      "replicates": 999,
+      "metrics": [
+        {
+          "metric": "within_question_covariance",
+          "observed": 0.00885108823547931,
+          "reference_mean": -1.3225216933485893e-06,
+          "reference_std": 0.00024025849041276221,
+          "reference_interval_95": [
+            -0.0004689012987959304,
+            0.0004549605536373347
+          ],
+          "observed_minus_reference_mean": 0.008852410757172658,
+          "p_upper": 0.001,
+          "p_lower_descriptive": 1.0,
+          "p_upper_holm": 0.018000000000000002,
+          "upper_tail_supported": true
+        },
+        {
+          "metric": "residual_covariance",
+          "observed": 0.007473811084631854,
+          "reference_mean": -2.6622227938379164e-06,
+          "reference_std": 0.00023293272211015383,
+          "reference_interval_95": [
+            -0.00044383151086788695,
+            0.00044142489938853846
+          ],
+          "observed_minus_reference_mean": 0.007476473307425692,
+          "p_upper": 0.001,
+          "p_lower_descriptive": 1.0,
+          "p_upper_holm": 0.018000000000000002,
+          "upper_tail_supported": true
+        },
+        {
+          "metric": "residual_comparative_variance_share",
+          "observed": 0.7967443571221545,
+          "reference_mean": 0.8123196418990709,
+          "reference_std": 0.0003231322634912276,
+          "reference_interval_95": [
+            0.811694170485214,
+            0.8129356548621183
+          ],
+          "observed_minus_reference_mean": -0.015575284776916387,
+          "p_upper": 1.0,
+          "p_lower_descriptive": 0.001,
+          "p_upper_holm": 1.0,
+          "upper_tail_supported": false
+        }
+      ]
+    },
+    {
+      "reference": "R2_question_configuration_logistic",
+      "replicates": 999,
+      "metrics": [
+        {
+          "metric": "within_question_covariance",
+          "observed": 0.00885108823547931,
+          "reference_mean": 0.0015166714811004772,
+          "reference_std": 0.00024224413019566173,
+          "reference_interval_95": [
+            0.0010411076458116425,
+            0.0019792389745013875
+          ],
+          "observed_minus_reference_mean": 0.007334416754378833,
+          "p_upper": 0.001,
+          "p_lower_descriptive": 1.0,
+          "p_upper_holm": 0.018000000000000002,
+          "upper_tail_supported": true
+        },
+        {
+          "metric": "residual_covariance",
+          "observed": 0.007473811084631854,
+          "reference_mean": 0.00014022630994236544,
+          "reference_std": 0.00023131289854698252,
+          "reference_interval_95": [
+            -0.00031023930487540375,
+            0.0005921916882922942
+          ],
+          "observed_minus_reference_mean": 0.0073335847746894885,
+          "p_upper": 0.001,
+          "p_lower_descriptive": 1.0,
+          "p_upper_holm": 0.018000000000000002,
+          "upper_tail_supported": true
+        },
+        {
+          "metric": "residual_comparative_variance_share",
+          "observed": 0.7967443571221545,
+          "reference_mean": 0.7969897521263055,
+          "reference_std": 0.001201806067371292,
+          "reference_interval_95": [
+            0.7946872094844458,
+            0.799340680622426
+          ],
+          "observed_minus_reference_mean": -0.00024539500415099447,
+          "p_upper": 0.576,
+          "p_lower_descriptive": 0.425,
+          "p_upper_holm": 1.0,
+          "upper_tail_supported": false
+        }
+      ]
+    }
+  ]
+}

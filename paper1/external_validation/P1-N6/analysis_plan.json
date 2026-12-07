@@ -1,0 +1,33 @@
+{
+  "stage": "P1-N6",
+  "input_archive_sha256": "2a0157435d31f9fc8c0b144a1e026e2a895f83296da439a6eceb9f1eb3f08c01",
+  "benchmarks": [
+    "professional_law",
+    "high_school_chemistry"
+  ],
+  "reference_models": {
+    "R0_independent_bernoulli": "Independent Bernoulli draws at each model's observed global accuracy.",
+    "R1_question_conditioned_permutation": "Keep model A fixed; independently permute model B within each question. Preserve both models' exact per-question correctness counts.",
+    "R2_question_configuration_logistic": "Independent Bernoulli draws from separately fitted additive question and configuration logistic probability models."
+  },
+  "metrics": [
+    "within_question_covariance",
+    "residual_covariance",
+    "residual_comparative_variance_share"
+  ],
+  "replicates_per_reference": 999,
+  "seed": 6101,
+  "rng": "NumPy default_rng",
+  "primary_tail": "upper",
+  "lower_tail": "descriptive_only",
+  "multiplicity": "Holm across all 18 upper-tail tests",
+  "alpha": 0.05,
+  "logistic_margin_tolerance": 1e-08,
+  "logistic_max_iterations": 300,
+  "reference_type": "R0 and R2 are fitted plug-in simulation references; R1 is a conditional permutation reference.",
+  "report_all_results": true,
+  "model_inference": 0,
+  "training_steps": 0,
+  "weight_modifications": 0,
+  "new_downloads": 0
+}

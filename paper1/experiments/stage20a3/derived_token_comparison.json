@@ -1,0 +1,55 @@
+{
+  "scope": "derived from saved token IDs; no inference",
+  "pairs": 12,
+  "identical_sequences": 0,
+  "pairs_comparison": [
+    {
+      "id": "Q01",
+      "identical": false
+    },
+    {
+      "id": "Q02",
+      "identical": false
+    },
+    {
+      "id": "Q03",
+      "identical": false
+    },
+    {
+      "id": "Q04",
+      "identical": false
+    },
+    {
+      "id": "Q05",
+      "identical": false
+    },
+    {
+      "id": "Q06",
+      "identical": false
+    },
+    {
+      "id": "Q07",
+      "identical": false
+    },
+    {
+      "id": "Q08",
+      "identical": false
+    },
+    {
+      "id": "Q09",
+      "identical": false
+    },
+    {
+      "id": "Q10",
+      "identical": false
+    },
+    {
+      "id": "Q11",
+      "identical": false
+    },
+    {
+      "id": "Q12",
+      "identical": false
+    }
+  ]
+}

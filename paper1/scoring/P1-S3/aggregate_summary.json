@@ -1,0 +1,227 @@
+{
+  "stage": "P1-S3",
+  "status": "COMPLETE_PRELIMINARY_AI_UNBLINDING",
+  "input_hashes": {
+    "private_answer_key.json": "8ebe4cdf7d055a4e700ec018d619a690f80f1e4958ccbcb7c38f2db2e441bf6c",
+    "P1-S2_blinded_judgments.json": "6cd2d221ed84e288aec3d173221570103f0f3c24c8e338611216cb6d9c6f642f",
+    "review_packet.txt": "b88ae2c006aa148d31cee92cbcd7f3073da700cfa7b0c8e38b6e6357a9c942d4",
+    "P1-N4H_Evidence_20261207-104536(1).zip": "d7f4b1d9d8b1814fdd0037d9d1977f82d4b83c3c9503e6b86c413e7f4c0d9e4a"
+  },
+  "response_hashes_verified": 192,
+  "pairs": 96,
+  "responses": 192,
+  "strata": [
+    {
+      "benchmark": "mmlu.abstract_algebra.parquet",
+      "joint_score": "00",
+      "n": 12,
+      "population": 229786
+    },
+    {
+      "benchmark": "mmlu.abstract_algebra.parquet",
+      "joint_score": "01",
+      "n": 12,
+      "population": 53698
+    },
+    {
+      "benchmark": "mmlu.abstract_algebra.parquet",
+      "joint_score": "10",
+      "n": 12,
+      "population": 45166
+    },
+    {
+      "benchmark": "mmlu.abstract_algebra.parquet",
+      "joint_score": "11",
+      "n": 12,
+      "population": 53550
+    },
+    {
+      "benchmark": "mmlu.formal_logic.parquet",
+      "joint_score": "00",
+      "n": 12,
+      "population": 227492
+    },
+    {
+      "benchmark": "mmlu.formal_logic.parquet",
+      "joint_score": "01",
+      "n": 12,
+      "population": 45099
+    },
+    {
+      "benchmark": "mmlu.formal_logic.parquet",
+      "joint_score": "10",
+      "n": 12,
+      "population": 44184
+    },
+    {
+      "benchmark": "mmlu.formal_logic.parquet",
+      "joint_score": "11",
+      "n": 12,
+      "population": 65425
+    }
+  ],
+  "matrix": {
+    "C": {
+      "0": 0,
+      "1": 12
+    },
+    "I": {
+      "0": 16,
+      "1": 3
+    },
+    "U": {
+      "0": 80,
+      "1": 81
+    }
+  },
+  "by_benchmark": {
+    "abstract_algebra": {
+      "C": {
+        "0": 0,
+        "1": 3
+      },
+      "I": {
+        "0": 2,
+        "1": 1
+      },
+      "U": {
+        "0": 46,
+        "1": 44
+      }
+    },
+    "formal_logic": {
+      "C": {
+        "0": 0,
+        "1": 9
+      },
+      "I": {
+        "0": 14,
+        "1": 2
+      },
+      "U": {
+        "0": 34,
+        "1": 37
+      }
+    }
+  },
+  "by_model": {
+    "Llama-3.2-1B-Instruct": {
+      "C": {
+        "0": 0,
+        "1": 2
+      },
+      "I": {
+        "0": 4,
+        "1": 2
+      },
+      "U": {
+        "0": 44,
+        "1": 44
+      }
+    },
+    "Llama-3.2-3B-Instruct": {
+      "C": {
+        "0": 0,
+        "1": 10
+      },
+      "I": {
+        "0": 12,
+        "1": 1
+      },
+      "U": {
+        "0": 36,
+        "1": 37
+      }
+    }
+  },
+  "excluding_reference_flagged_pairs": {
+    "C": {
+      "0": 0,
+      "1": 12
+    },
+    "I": {
+      "0": 14,
+      "1": 2
+    },
+    "U": {
+      "0": 76,
+      "1": 70
+    }
+  },
+  "reference_flagged_pairs": 9,
+  "reference_flagged_unique_question_ids": 6,
+  "unique_question_ids_by_benchmark": {
+    "mmlu.abstract_algebra.parquet": 35,
+    "mmlu.formal_logic.parquet": 38
+  },
+  "limitations": [
+    "Single AI reviewer; not independent human validation.",
+    "U is not an incorrect answer and is not a proven extractor error.",
+    "Stratified sample; raw counts are not population error rates.",
+    "Published binary scores are compared to supplied-reference judgments; closest_answer itself is absent from the key.",
+    "Reference concerns are preliminary and were flagged before unblinding.",
+    "No source Parquet replay or generation/inference."
+  ],
+  "exploratory_weighted_percent_by_benchmark_model": {
+    "mmlu.abstract_algebra.parquet": {
+      "Llama-3.2-1B-Instruct": {
+        "C": {
+          "0": 0.0,
+          "1": 1.1675824175824177
+        },
+        "I": {
+          "0": 5.010160474446189,
+          "1": 1.1675824175824177
+        },
+        "U": {
+          "0": 69.1614774114774,
+          "1": 23.493197278911566
+        }
+      },
+      "Llama-3.2-3B-Instruct": {
+        "C": {
+          "0": 0.0,
+          "1": 2.3383917669631953
+        },
+        "I": {
+          "0": 5.010160474446189,
+          "1": 0.0
+        },
+        "U": {
+          "0": 66.92913832199545,
+          "1": 25.72230943659515
+        }
+      }
+    },
+    "mmlu.formal_logic.parquet": {
+      "Llama-3.2-1B-Instruct": {
+        "C": {
+          "0": 0.0,
+          "1": 0.9633699633699634
+        },
+        "I": {
+          "0": 2.949960753532182,
+          "1": 0.9633699633699634
+        },
+        "U": {
+          "0": 68.37159863945578,
+          "1": 26.75170068027211
+        }
+      },
+      "Llama-3.2-3B-Instruct": {
+        "C": {
+          "0": 0.0,
+          "1": 8.30974184545613
+        },
+        "I": {
+          "0": 22.587388801674518,
+          "1": 0.9833202511773941
+        },
+        "U": {
+          "0": 48.49476713762428,
+          "1": 19.624781964067676
+        }
+      }
+    }
+  }
+}

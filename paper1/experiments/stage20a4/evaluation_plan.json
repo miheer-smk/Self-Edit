@@ -1,0 +1,184 @@
+{
+  "stage": "20A.4",
+  "questions": [
+    {
+      "id": "Q01",
+      "category": "arithmetic",
+      "question": "Calculate 18 multiplied by 7, then subtract 23.",
+      "answer": 103,
+      "suite": "previous_arithmetic"
+    },
+    {
+      "id": "Q02",
+      "category": "arithmetic",
+      "question": "Divide 84 by 7 and add 19.",
+      "answer": 31,
+      "suite": "previous_arithmetic"
+    },
+    {
+      "id": "Q03",
+      "category": "word_problem",
+      "question": "A shop receives 3 boxes containing 24 notebooks each. It sells 17 notebooks. How many remain?",
+      "answer": 55,
+      "suite": "previous_arithmetic"
+    },
+    {
+      "id": "Q04",
+      "category": "word_problem",
+      "question": "Five buses carry 16 passengers each. At a station, 29 passengers get off. How many passengers remain?",
+      "answer": 51,
+      "suite": "previous_arithmetic"
+    },
+    {
+      "id": "Q05",
+      "category": "arithmetic",
+      "question": "Calculate 144 divided by 12, plus 27.",
+      "answer": 39,
+      "suite": "previous_arithmetic"
+    },
+    {
+      "id": "Q06",
+      "category": "word_problem",
+      "question": "A warehouse has 120 units. Four customers each purchase 18 units. How many remain?",
+      "answer": 48,
+      "suite": "previous_arithmetic"
+    },
+    {
+      "id": "Q07",
+      "category": "word_problem",
+      "question": "A student reads 35 pages per day for three days. Of those pages, 26 were revision pages. How many were not revision pages?",
+      "answer": 79,
+      "suite": "previous_arithmetic"
+    },
+    {
+      "id": "Q08",
+      "category": "percentage",
+      "question": "What is 15 percent of 240?",
+      "answer": 36,
+      "suite": "previous_arithmetic"
+    },
+    {
+      "id": "Q09",
+      "category": "algebra",
+      "question": "Solve for the integer x: 7x + 9 = 65.",
+      "answer": 8,
+      "suite": "previous_arithmetic"
+    },
+    {
+      "id": "Q10",
+      "category": "unit_reasoning",
+      "question": "How many minutes are there in 3 hours and 25 minutes?",
+      "answer": 205,
+      "suite": "previous_arithmetic"
+    },
+    {
+      "id": "Q11",
+      "category": "word_problem",
+      "question": "There are 8 tables with 7 chairs each and 5 tables with 4 chairs each. How many chairs are there altogether?",
+      "answer": 76,
+      "suite": "previous_arithmetic"
+    },
+    {
+      "id": "Q12",
+      "category": "word_problem",
+      "question": "A customer buys 4 items costing 17 rupees each and 3 items costing 9 rupees each. What is the total cost in rupees?",
+      "answer": 95,
+      "suite": "previous_arithmetic"
+    },
+    {
+      "id": "R01",
+      "category": "knowledge",
+      "question": "How many days are in a week?",
+      "answer": 7,
+      "suite": "additional_control"
+    },
+    {
+      "id": "R02",
+      "category": "knowledge",
+      "question": "How many months are in a year?",
+      "answer": 12,
+      "suite": "additional_control"
+    },
+    {
+      "id": "R03",
+      "category": "knowledge",
+      "question": "How many sides does a hexagon have?",
+      "answer": 6,
+      "suite": "additional_control"
+    },
+    {
+      "id": "R04",
+      "category": "knowledge",
+      "question": "How many degrees are in a right angle?",
+      "answer": 90,
+      "suite": "additional_control"
+    },
+    {
+      "id": "R05",
+      "category": "logic",
+      "question": "Which is larger: 19 or 23?",
+      "answer": 23,
+      "suite": "additional_control"
+    },
+    {
+      "id": "R06",
+      "category": "logic",
+      "question": "What is the next integer in the sequence 2, 4, 6, 8?",
+      "answer": 10,
+      "suite": "additional_control"
+    },
+    {
+      "id": "R07",
+      "category": "logic",
+      "question": "If today is Monday, how many days until Thursday?",
+      "answer": 3,
+      "suite": "additional_control"
+    },
+    {
+      "id": "R08",
+      "category": "logic",
+      "question": "How many distinct integers are in the list 2, 2, 3, 5, 5?",
+      "answer": 3,
+      "suite": "additional_control"
+    },
+    {
+      "id": "R09",
+      "category": "computation",
+      "question": "What is the remainder when 29 is divided by 5?",
+      "answer": 4,
+      "suite": "additional_control"
+    },
+    {
+      "id": "R10",
+      "category": "computation",
+      "question": "What is two raised to the fifth power?",
+      "answer": 32,
+      "suite": "additional_control"
+    },
+    {
+      "id": "R11",
+      "category": "text_counting",
+      "question": "How many letters are in the English word apple?",
+      "answer": 5,
+      "suite": "additional_control"
+    },
+    {
+      "id": "R12",
+      "category": "text_counting",
+      "question": "How many times does A appear in BANANA?",
+      "answer": 3,
+      "suite": "additional_control"
+    }
+  ],
+  "instruction": "\nAnswer with exactly one line in this format: FINAL: integer",
+  "thinking_enabled": false,
+  "do_sample": false,
+  "max_new_tokens": 128,
+  "dtype": "bfloat16",
+  "scope": "Fixed-checkpoint non-thinking control",
+  "confirmatory": false,
+  "model_order": [
+    "original",
+    "edited"
+  ]
+}

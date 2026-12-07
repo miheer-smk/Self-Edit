@@ -1,0 +1,28 @@
+{
+  "stage": "P1-N4H",
+  "dataset": "nlphuji/DOVE_Lite",
+  "revision": "bc1129e223f3f48f0e4180694cde261e02da685e",
+  "seed": 4108,
+  "pairs_per_benchmark_joint_score_stratum": 12,
+  "strata": [
+    "00",
+    "01",
+    "10",
+    "11"
+  ],
+  "sampling": "Uniform reservoir sampling within strata",
+  "models": [
+    "Llama-3.2-1B-Instruct",
+    "Llama-3.2-3B-Instruct"
+  ],
+  "benchmarks": [
+    "mmlu.abstract_algebra.parquet",
+    "mmlu.formal_logic.parquet"
+  ],
+  "automatic_audit": "Published score consistency",
+  "manual_audit": "Blinded response adjudication",
+  "unclear_response_policy": "Retain as uncertain",
+  "inference_calls": 0,
+  "weight_modifications": 0,
+  "exploratory": true
+}

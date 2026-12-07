@@ -1,0 +1,30 @@
+[
+  {
+    "model_index": 0,
+    "benchmark_index": 0,
+    "remote_path": "Mistral-7B-Instruct-v0.3/en/0_shot/mmlu.professional_law.parquet",
+    "size_bytes": 360627145,
+    "upstream_sha256": "9abb182b1127d07a44137042e10c4475f4f01c008a6d6af46f97dc027c3383ef"
+  },
+  {
+    "model_index": 0,
+    "benchmark_index": 1,
+    "remote_path": "Mistral-7B-Instruct-v0.3/en/0_shot/mmlu.high_school_chemistry.parquet",
+    "size_bytes": 129254137,
+    "upstream_sha256": "0aa55f07984eef0e5190fd225fd61430d74966e933895e2fde604d65fbf9d38d"
+  },
+  {
+    "model_index": 1,
+    "benchmark_index": 0,
+    "remote_path": "OLMoE-1B-7B-0924-Instruct/en/0_shot/mmlu.professional_law.parquet",
+    "size_bytes": 369987146,
+    "upstream_sha256": "df5481c3cf3a1ca832a0c976e01d0af9e6bf375d0f479229c188f26ddc4e813b"
+  },
+  {
+    "model_index": 1,
+    "benchmark_index": 1,
+    "remote_path": "OLMoE-1B-7B-0924-Instruct/en/0_shot/mmlu.high_school_chemistry.parquet",
+    "size_bytes": 136779767,
+    "upstream_sha256": "c167381b0f7b5a34f46cb589edb1d84b376ccb6856b3cd6c225fa89c7c69d7c2"
+  }
+]

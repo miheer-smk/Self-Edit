@@ -1,82 +1,82 @@
-# SELF-EDIT
+# SELF-EDIT | Paper 1
 
-## Neural weight introspection and model-directed editing research
+**Research checkpoint — 7 December 2026** · Development evidence · Independent review pending
 
-SELF-EDIT investigates the scientific distinction between neural
-weight introspection, self-repair, self-improvement and bounded
-recursive self-improvement (RSI).
+> When neural weights change, does measured improvement reflect robust answer-content behavior, or a change in selection and scoring?
 
-The project is currently an experimental research system.
-Closed-loop RSI has not been demonstrated.
+Paper 1 investigates reliable evaluation of model-weight interventions. The larger SELF-EDIT project studies weight-space understanding and eventual self-improvement. **Autonomous self-repair, semantic capability improvement, and recursive self-improvement have not been established.**
 
-## Research checkpoint
+## Start here
 
-Research records consolidated through Stage 19B.
+| Document | Contents |
+|---|---|
+| [Research overview](paper1/docs/RESEARCH_OVERVIEW.md) | Motivation, history and interpretation |
+| [Experimental evidence](paper1/docs/EVIDENCE.md) | Stage-by-stage results and exact source paths |
+| [Candidate methodology](paper1/methodology/proposed_protocol.md) | P1-S4 design, assumptions, falsification and literature gaps |
+| [Scientific claim ledger](paper1/docs/CLAIM_LEDGER.md) | Supported, unsupported and pending claims |
+| [Roadmap](paper1/docs/ROADMAP.md) | Next experiments and venue strategy |
+| [Reproducibility](paper1/docs/REPRODUCIBILITY.md) | How to replay and verify files |
+| [Release scope](paper1/docs/PUBLICATION_SCOPE.md) | Public/private boundaries and missing files |
+| [Source manifest](paper1/provenance/source_archives.json) | Exact original archive hashes |
+| [Per-member release manifest](paper1/provenance/member_release_manifest.json) | Included, inherited, derived and withheld files |
 
-| Stage | Research focus | Outcome |
-|---|---|---|
-| Historical E1-E37 | Exploratory weight editing | Exploratory evidence |
-| R1 and Stage 3 | Measurement and verification | Technical gates completed |
-| Stage 4 | Native CUDA BF16 transactions | Controlled write and restoration |
-| Stage 5 | Weight intervention calibration | 24 cases; measurable logit changes |
-| Stage 6A | Numerical diagnostics | Weak unaided performance |
-| Stage 6B | Matched checkpoint comparison | No unaided improvement with 1.5B |
-| Stage 6C | Reasoning interface | Screening criteria not met |
+## Scientific workflow
 
-## Models
+```mermaid
+flowchart TD
+  A[Original model] --> B[Controlled weight intervention]
+  B --> C[Paired logits and predictions]
+  C --> D[Presentation-dependent margin effects]
+  E[External published correctness grids] --> F[Statistical references and robustness]
+  G[Scoring-rule audit] --> H[Preliminary semantic review]
+  D --> I[Candidate intervention-aware verification]
+  F --> I
+  H --> I
+  I --> J{Prospective held-out validation}
+  J --> K[Accept]
+  J --> L[Reject]
+  J --> M[Abstain]
+```
 
-- Qwen2.5-0.5B-Instruct
-- Qwen2.5-1.5B-Instruct
+## Main findings
 
-Exact checkpoint revisions and experimental environment records
-are retained in reproducibility/.
+| Evidence | Bounded observation |
+|---|---|
+| Stage 17A | 95/96 correct in each of original, ablated, restored states; logits changed, predictions unchanged |
+| Stage 18B | 70/96 in each state; six correctness gains, six losses, 13 prediction-state changes |
+| Stage 20A.3 | 0/12 in each checkpoint; all generations hit budget |
+| Stage 20A.4 | 11/24 in each checkpoint; generated token sequences identical for all 24 |
+| P1-N4H | 1,528,800 published scores reported consistent with matching rule; semantic validity not established |
+| P1-N5–N7 | Mistral/OLMoE published-score residual covariance exceeds specified reference models; large residual variance alone not exceptional |
+| P1-S2–S3 | Single AI reviewer: 12 C, 19 I, 161 U across 192 responses; 3 determinate disagreements, one reference-confounded |
+| P1-S4 | 35/48 variants reverse margin-change direction across layouts; mathematical synthetic checks pass, unrestricted interactions remain nonidentifiable |
 
-## Repository organization
+![Stage 18B accuracy](paper1/figures/stage18b_accuracy.svg)
 
-- selfedit/: canonical implementation
-- tests/: existing verification suites
-- docs/: protocols and historical research documents
-- scripts/: supporting execution utilities
-- results/: machine-readable experimental summaries
-- evidence/: original experimental evidence archives
-- audits/: verification reports and execution records
-- historical/: original source archives and historical snapshots
-- reproducibility/: environment and checkpoint records
+![Stage 18B layout margin changes](paper1/figures/stage18b_margin_changes.svg)
 
-## Scientific status
+![N7 covariance](paper1/figures/n7_covariance.svg)
 
-Controlled weight modification and restoration have been
-demonstrated within the tested scope.
+## Repository layout
 
-Independent functional diagnosis, independent repair,
-above-original capability improvement and recursive
-improvement of editing competence remain unproven.
+The parent history through Stage 19B is preserved. New Paper 1 material lives in `paper1/`:
 
-See RESEARCH_STATUS.md for results and limitations.
+```text
+paper1/
+  docs/                 research narrative, limitations, roadmap
+  experiments/          Stage 20A.3 and 20A.4 original records and code
+  external_validation/  P1-N5–N7 reports, analysis code, numerical results
+  scoring/              P1-N4H and public S2/S3 evidence
+  methodology/          P1-S4 protocol, replay code, saved results
+  figures/              figures generated from archived numeric results
+  provenance/           archive and member-level integrity records
+  scripts/              independent CPU verification
+```
 
-## Reproducibility
+Inherited evidence: [Stage 17A](evidence/stage17a), [Stage 18B](evidence/stage18b), [earlier research status](RESEARCH_STATUS.md), [earlier documentation](docs), [historical results](results.md). The existing public release boundary is retained; see [scope](paper1/docs/PUBLICATION_SCOPE.md).
 
-Historical source releases and evidence archives are preserved.
-Several original experiment runners depend on the original
-Windows E: drive layout and recorded approval artifacts.
+## Status
 
-This consolidation is not a claim of portable installation
-or successful reproduction on a new machine.
+Current work is a development snapshot, not a preregistration or publication clearance. The proposed verification method has not been validated against baselines on unseen interventions. Human review, cross-model validation, final novelty review and prospective confirmation remain outstanding. The current Astra review has not been incorporated. No new inference or training was executed to assemble this branch.
 
-## Publication status
-
-Research consolidation checkpoint. Development results are
-not a sealed confirmatory evaluation or peer-reviewed finding.
-
-Third-party material, unpublished proposals and original
-evidence require appropriate release authorization.
-
-## Later-stage research
-
-See [Stage 7A-19B research consolidation](docs/Stage7A-19B_Publication.md)
-for the later-stage results, publication scope and limitations.
-
-Original archive provenance is documented in
-[the publication catalogue](reproducibility/stage7a-19b-publication.json).
-
-Closed-loop recursive self-improvement remains unestablished.
+Public context: [original main branch](https://github.com/miheer-smk/Self-Edit/tree/main), [weight-space programming inspiration](https://rikiyat.github.io/blog/weight-space-programming/).
