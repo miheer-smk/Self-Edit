@@ -108,7 +108,9 @@ def load_model(checkpoint, architecture, device, reference=False):
         if reference:
             prefix = "model.language_model."
             tensors = {
-                f"model.{key.removeprefix(prefix)}": weights.get_tensor(key)
+                f"model.{key.removeprefix(prefix)}": weights.get_tensor(key).to(
+                    torch.bfloat16
+                )
                 for key in list(weights.keys())
                 if key.startswith(prefix)
             }
