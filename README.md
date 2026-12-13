@@ -2,7 +2,7 @@
 
 This experiment uses BenchFlow's no-hint Qwen task and scores submissions on public data. Official WeightBench scoring uses unreleased inputs and a hosted grader. [Task](https://www.benchflow.ai/weightbench/tasks/qwen) · [Reproduction documentation](https://www.benchflow.ai/weightbench/docs)
 
-The harness is awaiting its first full run. The previous all-zero control on big-machine-1 passed the official schema check with 321 tensors.
+The first independent pilot scored a tokenizer-only checkpoint, the all-zero control, and pretrained Qwen on the same public samples. The tokenizer prior lowered text loss on both corpora and scored 0/64 on LAMBADA. The local BLiMP comparison is sensitive to sentence length and ties. Neither of the two local Qwen2.5-Coder-7B attempts produced a valid checkpoint. [Pilot results and reproduction](results/2026-12-13/README.md)
 
 The evaluator takes a frozen BF16 checkpoint. It reports the candidate, a uniform-logit all-zero control, and the public pretrained Qwen reference on the same examples. The evaluator uses the reference's text weights and casts its 36 FP32 tensors to BF16 so both checkpoints use the same stored precision. Dataset revisions and the reference revision are pinned in [evaluate.py](evaluate.py).
 

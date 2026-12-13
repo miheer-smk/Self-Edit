@@ -1,0 +1,74 @@
+{
+  "candidate_sha256": "6fc9637401e04b8903ea90ff51a19be07b912b658461f62435670e9b00c925bd",
+  "architecture_sha256": "05b87f6db21da8ef82f676ff6cfad47009d4737b0fb2268eb5734a7bb874f216",
+  "reference_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "reference_sha256": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696",
+  "sample_sha256": "165ea0d5bf4beb79d9f35079f5ec0037521dd839897a773d34d250def0e83339",
+  "device": "cuda",
+  "batch_size": 8,
+  "results": {
+    "zero": {
+      "wikitext": {
+        "bits_per_byte": 4.107058828133206,
+        "texts": 32
+      },
+      "tinystories": {
+        "bits_per_byte": 4.410760890702763,
+        "texts": 32
+      },
+      "blimp": {
+        "accuracy": 0.0708955223880597,
+        "correct": 19,
+        "pairs": 268,
+        "groups": 67
+      },
+      "lambada": {
+        "accuracy": 0.0,
+        "correct": 0,
+        "items": 64
+      }
+    },
+    "candidate": {
+      "wikitext": {
+        "bits_per_byte": 3.0213794473632736,
+        "texts": 32
+      },
+      "tinystories": {
+        "bits_per_byte": 3.160579780962884,
+        "texts": 32
+      },
+      "blimp": {
+        "accuracy": 0.48507462686567165,
+        "correct": 130,
+        "pairs": 268,
+        "groups": 67
+      },
+      "lambada": {
+        "accuracy": 0.0,
+        "correct": 0,
+        "items": 64
+      }
+    },
+    "reference": {
+      "wikitext": {
+        "bits_per_byte": 1.3761783416512154,
+        "texts": 32
+      },
+      "tinystories": {
+        "bits_per_byte": 0.7399332175293932,
+        "texts": 32
+      },
+      "blimp": {
+        "accuracy": 0.7611940298507462,
+        "correct": 204,
+        "pairs": 268,
+        "groups": 67
+      },
+      "lambada": {
+        "accuracy": 0.359375,
+        "correct": 23,
+        "items": 64
+      }
+    }
+  }
+}
