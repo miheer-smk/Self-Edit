@@ -1,0 +1,20 @@
+test_alias (__main__.Tests.test_alias) ... ok
+test_all_partial_writes (__main__.Tests.test_all_partial_writes) ... ok
+test_bank_budget (__main__.Tests.test_bank_budget) ... ok
+test_center_and_axes (__main__.Tests.test_center_and_axes) ... ok
+test_duplicate (__main__.Tests.test_duplicate) ... ok
+test_four_columns (__main__.Tests.test_four_columns) ... ok
+test_ineffective (__main__.Tests.test_ineffective) ... ok
+test_nested (__main__.Tests.test_nested) ... ok
+test_nonfinite (__main__.Tests.test_nonfinite) ... ok
+test_observer_exception (__main__.Tests.test_observer_exception) ... ok
+test_realistic_matrix_shape (__main__.Tests.test_realistic_matrix_shape) ... ok
+test_single_use (__main__.Tests.test_single_use) ... ok
+test_unauthorized_column (__main__.Tests.test_unauthorized_column) ... ok
+test_unpermitted_site (__main__.Tests.test_unpermitted_site) ... ok
+test_z_quarantine (__main__.Tests.test_z_quarantine) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.345s
+
+OK

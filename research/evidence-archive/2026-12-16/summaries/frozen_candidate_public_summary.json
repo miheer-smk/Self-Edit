@@ -1,0 +1,31 @@
+{
+  "model": "Qwen2.5-0.5B-Instruct",
+  "snapshot": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "count": 570,
+  "development_summary": {
+    "fit": {
+      "relaxed": 16,
+      "strict": 14
+    },
+    "preservation": {
+      "relaxed": 16,
+      "strict": 16
+    },
+    "transfer": {
+      "relaxed": 15,
+      "strict": 13
+    }
+  },
+  "controls_retaining_all": 0,
+  "scope": "NO_MODEL_EXECUTION_NO_CONFIRMATORY_AUTHORIZATION",
+  "status": "FROZEN_DEVELOPMENT_CANDIDATE",
+  "limitations": [
+    "record consistency audit, not independent GPU replay",
+    "not a minimal or unique causal support",
+    "no unseen evaluation or permanent weight edit"
+  ],
+  "selection_sha256": "fdf218eabf07b3cd134cfde4fec1584323fa5794624b0e6b0e65fedfda5da552",
+  "state_sha256": "9fdb58d00256c2a7dd5e49981af7a8264e195b1fddb8046079b6561b8853c01f",
+  "source_sha256": "b709df223246865d2e6e33529b1643ea560695aa900c9377e901256e55affded",
+  "note": "Derived retrospective summary; full source contains the frozen mask and is retained privately. Not independent neural confirmation."
+}

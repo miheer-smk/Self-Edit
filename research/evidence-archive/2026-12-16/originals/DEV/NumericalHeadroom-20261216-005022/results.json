@@ -1,0 +1,159 @@
+{
+  "batches": 28,
+  "elapsed": 19.629128700122237,
+  "events_sha256": "560e9a093bf3a4d16b76aabb19e9e2e28d61a54483ac20ee14b3b362eb71f0ff",
+  "forwards": 272,
+  "historical_evidence_equal": true,
+  "peak_allocated": 2048258048,
+  "peak_reserved": 2185232384,
+  "prior_audit": {
+    "baseline": {
+      "fit": {
+        "format_only": [
+          13,
+          14,
+          17,
+          23
+        ],
+        "n": 24,
+        "numerical": 24,
+        "other_or_capped": [],
+        "strict": 20,
+        "wrong_numeric": []
+      },
+      "old_preservation": {
+        "format_only": [],
+        "n": 16,
+        "numerical": 16,
+        "other_or_capped": [],
+        "strict": 16,
+        "wrong_numeric": []
+      },
+      "preservation": {
+        "format_only": [
+          9,
+          15,
+          17,
+          22
+        ],
+        "n": 24,
+        "numerical": 21,
+        "other_or_capped": [],
+        "strict": 17,
+        "wrong_numeric": [
+          0,
+          5,
+          11
+        ]
+      }
+    },
+    "events": 174,
+    "numerical_headroom": 0,
+    "preservation_passing": 0,
+    "recorded_forward_calls": 4103,
+    "screens": 56,
+    "status": "AUDITED_CEILING_BLOCKED"
+  },
+  "registered_parameter_writes": 0,
+  "registered_state_equal": true,
+  "scope": "DEVELOPMENT_ONLY_NOT_CONFIRMATION",
+  "selected": null,
+  "state_sha256": "9fdb58d00256c2a7dd5e49981af7a8264e195b1fddb8046079b6561b8853c01f",
+  "status": "NO_QUALIFIED_NUMERICAL_TARGET",
+  "table": {
+    "new_preservation": {
+      "format_only": [
+        4,
+        6,
+        10,
+        15,
+        16,
+        17,
+        23,
+        27
+      ],
+      "n": 32,
+      "numerical": 23,
+      "other_or_capped": [],
+      "strict": 15,
+      "wrong_numeric": [
+        12,
+        14,
+        19,
+        20,
+        21,
+        22,
+        25,
+        26,
+        31
+      ]
+    },
+    "old_preservation": {
+      "format_only": [],
+      "n": 16,
+      "numerical": 16,
+      "other_or_capped": [],
+      "strict": 16,
+      "wrong_numeric": []
+    },
+    "three_by_one": {
+      "format_only": [
+        5,
+        20,
+        24,
+        26
+      ],
+      "n": 32,
+      "numerical": 21,
+      "other_or_capped": [
+        10,
+        19,
+        21,
+        27,
+        31
+      ],
+      "strict": 17,
+      "wrong_numeric": [
+        1,
+        4,
+        6,
+        7,
+        16,
+        29
+      ]
+    },
+    "two_by_two": {
+      "format_only": [
+        14,
+        20
+      ],
+      "n": 32,
+      "numerical": 12,
+      "other_or_capped": [
+        13
+      ],
+      "strict": 10,
+      "wrong_numeric": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        16,
+        18,
+        22,
+        23,
+        24,
+        25,
+        27,
+        29,
+        30,
+        31
+      ]
+    }
+  }
+}

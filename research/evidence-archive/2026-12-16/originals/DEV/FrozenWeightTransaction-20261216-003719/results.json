@@ -1,0 +1,78 @@
+{
+  "batches": 18,
+  "checks": {
+    "edited_logits": true,
+    "edited_rows": true,
+    "history_equal": true,
+    "prior_evidence_equal": true,
+    "registered_restoration": true,
+    "restored_logits": true,
+    "restored_rows": true
+  },
+  "elapsed": 26.349319600034505,
+  "events_sha256": "d487aba7b996372ab60eb8ab40fc569e8ac954aa04b15e9f109f5efb4adf125d",
+  "forwards": 94,
+  "logit_hashes_sha256": "012543492654d210b93180e1bdb19ba4a0dd71ca32287572736fe600ef137c05",
+  "peak_allocated": 2116587520,
+  "peak_reserved": 2275409920,
+  "records_sha256": "fac3e14bbc260c571ad3fe20130d1d4e8bd3ddf110d5ae1248830c972aab3197",
+  "registered_state_equal": true,
+  "selected_entries": 510720,
+  "selection_sha256": "fdf218eabf07b3cd134cfde4fec1584323fa5794624b0e6b0e65fedfda5da552",
+  "state_sha256": "9fdb58d00256c2a7dd5e49981af7a8264e195b1fddb8046079b6561b8853c01f",
+  "status": "EXACT_TEMPORARY_WEIGHT_TRANSACTION",
+  "summary": {
+    "baseline": {
+      "fit": {
+        "relaxed": 15,
+        "strict": 13
+      },
+      "preservation": {
+        "relaxed": 16,
+        "strict": 16
+      },
+      "transfer": {
+        "relaxed": 13,
+        "strict": 9
+      }
+    },
+    "edited": {
+      "fit": {
+        "relaxed": 16,
+        "strict": 14
+      },
+      "preservation": {
+        "relaxed": 16,
+        "strict": 16
+      },
+      "transfer": {
+        "relaxed": 15,
+        "strict": 13
+      }
+    },
+    "restored": {
+      "fit": {
+        "relaxed": 15,
+        "strict": 13
+      },
+      "preservation": {
+        "relaxed": 16,
+        "strict": 16
+      },
+      "transfer": {
+        "relaxed": 13,
+        "strict": 9
+      }
+    }
+  },
+  "target_names": [
+    "model.layers.1.mlp.down_proj.weight",
+    "model.layers.17.mlp.down_proj.weight"
+  ],
+  "transaction": {
+    "edited_state_sha256": "bf060af7d14d03f39cef23fbee6d1d5bfefd0c4e42caedab615657a7001176f5",
+    "expected_edited_state_sha256": "bf060af7d14d03f39cef23fbee6d1d5bfefd0c4e42caedab615657a7001176f5",
+    "restored_exact": true,
+    "restored_state_sha256": "9fdb58d00256c2a7dd5e49981af7a8264e195b1fddb8046079b6561b8853c01f"
+  }
+}

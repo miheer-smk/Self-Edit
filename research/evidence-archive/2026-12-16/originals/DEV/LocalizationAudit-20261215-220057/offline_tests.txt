@@ -1,0 +1,14 @@
+test_distributed (__main__.Test.test_distributed) ... ok
+test_many_layers (__main__.Test.test_many_layers) ... ok
+test_missing (__main__.Test.test_missing) ... ok
+test_nonfinite (__main__.Test.test_nonfinite) ... ok
+test_nonradial (__main__.Test.test_nonradial) ... ok
+test_null (__main__.Test.test_null) ... ok
+test_same_layer (__main__.Test.test_same_layer) ... ok
+test_single (__main__.Test.test_single) ... ok
+test_two_layers (__main__.Test.test_two_layers) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.039s
+
+OK

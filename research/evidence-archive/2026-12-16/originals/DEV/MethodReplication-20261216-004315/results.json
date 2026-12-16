@@ -1,0 +1,27 @@
+{
+  "baseline": {
+    "fit": {
+      "numerical": 24,
+      "strict": 20
+    },
+    "old_preservation": {
+      "numerical": 16,
+      "strict": 16
+    },
+    "preservation": {
+      "numerical": 21,
+      "strict": 17
+    }
+  },
+  "batches": 464,
+  "elapsed": 170.30519480025396,
+  "events_sha256": "1fd65db9d5b78916060cc5c124dfde1e8326879ff206a54dd6ad9aee077fcd95",
+  "forwards": 4103,
+  "historical_evidence_equal": true,
+  "peak_allocated": 2048439808,
+  "peak_reserved": 2164260864,
+  "registered_state_equal": true,
+  "scope": "DEVELOPMENT_ONLY_NOT_CONFIRMATION",
+  "state_sha256": "9fdb58d00256c2a7dd5e49981af7a8264e195b1fddb8046079b6561b8853c01f",
+  "status": "NO_ELIGIBLE_LAYER_INTERVENTION"
+}

@@ -1,0 +1,1 @@
+PASS freeze identities, 570 coordinates, 19 controls, synthetic sampling, finite-population test, positive/null gates, resource arithmetic; NO NEURAL EVIDENCE

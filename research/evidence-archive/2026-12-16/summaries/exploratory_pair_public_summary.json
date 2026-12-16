@@ -1,0 +1,28 @@
+{
+  "status": "EXPLORATORY_GATE_FAIL",
+  "scope": "DEVELOPMENT_ONLY_ALREADY_EXPOSED_PANELS",
+  "checks": {
+    "beats_all_controls": false,
+    "better_than_both_singletons": false,
+    "two_joint_only": false,
+    "zero_regressions": true
+  },
+  "independent_custody": false,
+  "registered_state_equal": true,
+  "forwards": 1746,
+  "batches": 262,
+  "target_strict_counts": [
+    22,
+    22,
+    22,
+    22
+  ],
+  "preservation_strict_counts": [
+    16,
+    16,
+    16,
+    16
+  ],
+  "source_sha256": "013c8347432b719ccf74d8488ea3779fd99cce00170e78e25975defcae33bbf8",
+  "note": "Derived aggregate; original exact pair and item-level traces retained privately."
+}

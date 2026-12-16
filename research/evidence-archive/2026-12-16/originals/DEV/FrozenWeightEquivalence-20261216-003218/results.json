@@ -1,0 +1,114 @@
+{
+  "batches": 30,
+  "checks": {
+    "activation_shadow_logits_equal": true,
+    "activation_shadow_rows_equal": true,
+    "baseline_logits_replay": true,
+    "baseline_rows_replay": true,
+    "local_exact": true,
+    "local_within_tolerance": true,
+    "shadow_logits_replay": true,
+    "shadow_rows_replay": true
+  },
+  "elapsed": 14.929659000132233,
+  "events_sha256": "26ac909962955ddab2dc1f43ab586449065c8fd862601c7c8cb15c6e7b710b3a",
+  "forwards": 150,
+  "historical_evidence_equal": true,
+  "local": {
+    "1": {
+      "calls": 56,
+      "elements": 3933440,
+      "max_abs_difference": 0.0,
+      "nonidentical_elements": 0,
+      "outside_tolerance": 0
+    },
+    "17": {
+      "calls": 56,
+      "elements": 3933440,
+      "max_abs_difference": 0.0,
+      "nonidentical_elements": 0,
+      "outside_tolerance": 0
+    }
+  },
+  "logit_hashes_sha256": "d005ef077a6b63c66ffea031a44912dc4ab3c2b84578df95a921b9529c677351",
+  "peak_allocated": 2084040704,
+  "peak_reserved": 2239758336,
+  "records_sha256": "05a3fe9d36a927bbe74ac8417ef005f5664c1b89ecf29c0055a0779f07b2ebfb",
+  "registered_parameter_writes": 0,
+  "registered_state_equal": true,
+  "selection_sha256": "fdf218eabf07b3cd134cfde4fec1584323fa5794624b0e6b0e65fedfda5da552",
+  "state_sha256": "9fdb58d00256c2a7dd5e49981af7a8264e195b1fddb8046079b6561b8853c01f",
+  "status": "EXACT_OBSERVED_EQUIVALENCE",
+  "summary": {
+    "activation": {
+      "fit": {
+        "relaxed": 16,
+        "strict": 14
+      },
+      "preservation": {
+        "relaxed": 16,
+        "strict": 16
+      },
+      "transfer": {
+        "relaxed": 15,
+        "strict": 13
+      }
+    },
+    "baseline": {
+      "fit": {
+        "relaxed": 15,
+        "strict": 13
+      },
+      "preservation": {
+        "relaxed": 16,
+        "strict": 16
+      },
+      "transfer": {
+        "relaxed": 13,
+        "strict": 9
+      }
+    },
+    "baseline_replay": {
+      "fit": {
+        "relaxed": 15,
+        "strict": 13
+      },
+      "preservation": {
+        "relaxed": 16,
+        "strict": 16
+      },
+      "transfer": {
+        "relaxed": 13,
+        "strict": 9
+      }
+    },
+    "shadow": {
+      "fit": {
+        "relaxed": 16,
+        "strict": 14
+      },
+      "preservation": {
+        "relaxed": 16,
+        "strict": 16
+      },
+      "transfer": {
+        "relaxed": 15,
+        "strict": 13
+      }
+    },
+    "shadow_replay": {
+      "fit": {
+        "relaxed": 16,
+        "strict": 14
+      },
+      "preservation": {
+        "relaxed": 16,
+        "strict": 16
+      },
+      "transfer": {
+        "relaxed": 15,
+        "strict": 13
+      }
+    }
+  }
+}

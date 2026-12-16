@@ -1,0 +1,38 @@
+{
+  "baseline": {
+    "new_preservation": {
+      "numerical": 23,
+      "strict": 15
+    },
+    "old_fit": {
+      "numerical": 15,
+      "strict": 13
+    },
+    "old_preservation": {
+      "numerical": 16,
+      "strict": 16
+    },
+    "old_transfer": {
+      "numerical": 13,
+      "strict": 9
+    },
+    "target": {
+      "numerical": 21,
+      "strict": 17
+    }
+  },
+  "batches": 220,
+  "elapsed": 100.76368989981711,
+  "events_sha256": "d3013e70917644828f9a99667fc465f8045aaea48718d3341879963b3b7ab9f5",
+  "forwards": 2478,
+  "historical_evidence_equal": true,
+  "peak_allocated": 2048277504,
+  "peak_reserved": 2185232384,
+  "registered_parameter_writes": 0,
+  "registered_state_equal": true,
+  "scope": "DEVELOPMENT_ONLY_NOT_CONFIRMATION",
+  "screened": 48,
+  "selected": null,
+  "state_sha256": "9fdb58d00256c2a7dd5e49981af7a8264e195b1fddb8046079b6561b8853c01f",
+  "status": "NO_ELIGIBLE_SIGNED_SINGLE_LAYER_SEED"
+}
