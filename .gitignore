@@ -16,3 +16,6 @@ temp/
 *.ckpt
 *.pem
 *.key
+
+eval/results/
+eval/benchmarks/terminal_bench_lite_tasks/
