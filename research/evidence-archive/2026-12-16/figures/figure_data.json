@@ -1,0 +1,325 @@
+{
+  "scope": "Derived figure data only; no new model inference, training or parameter writes. Counts are descriptive and specific to their stated panels.",
+  "localization": {
+    "source_sha256": "d79aced7a30b304100d79a0b4aa7b59b912bfc7973507b3a748cecda91a5d943",
+    "manifest_sha256": "271c9c6892e5ff5f893125bf678958f0bf8e0e18444a372473b5b22bf52ea2c3",
+    "scope": "Reference-assisted injected fault benchmark; per-column reference metadata, not blind natural-fault diagnosis",
+    "forward_batches": 90,
+    "cases": [
+      {
+        "case": "null",
+        "label": "Null",
+        "expected": 0,
+        "detected": 0,
+        "repaired": 0,
+        "decision": "NO_CHANGE",
+        "support_exact": true,
+        "registered_restored": true,
+        "recorded_behavior_restored": true,
+        "passed": true
+      },
+      {
+        "case": "single",
+        "label": "One neuron",
+        "expected": 1,
+        "detected": 1,
+        "repaired": 1,
+        "decision": "REPAIR",
+        "support_exact": true,
+        "registered_restored": true,
+        "recorded_behavior_restored": true,
+        "passed": true
+      },
+      {
+        "case": "same_layer_multiple",
+        "label": "One layer, 3 neurons",
+        "expected": 3,
+        "detected": 3,
+        "repaired": 3,
+        "decision": "REPAIR",
+        "support_exact": true,
+        "registered_restored": true,
+        "recorded_behavior_restored": true,
+        "passed": true
+      },
+      {
+        "case": "two_layers",
+        "label": "Two layers",
+        "expected": 4,
+        "detected": 4,
+        "repaired": 4,
+        "decision": "REPAIR",
+        "support_exact": true,
+        "registered_restored": true,
+        "recorded_behavior_restored": true,
+        "passed": true
+      },
+      {
+        "case": "four_layers",
+        "label": "Four layers",
+        "expected": 8,
+        "detected": 8,
+        "repaired": 8,
+        "decision": "REPAIR",
+        "support_exact": true,
+        "registered_restored": true,
+        "recorded_behavior_restored": true,
+        "passed": true
+      },
+      {
+        "case": "all_24_layers",
+        "label": "All 24 layers",
+        "expected": 48,
+        "detected": 48,
+        "repaired": 48,
+        "decision": "REPAIR",
+        "support_exact": true,
+        "registered_restored": true,
+        "recorded_behavior_restored": true,
+        "passed": true
+      },
+      {
+        "case": "unsupported_sign_flip",
+        "label": "Unsupported sign flip",
+        "expected": 1,
+        "detected": 1,
+        "repaired": 0,
+        "decision": "ABSTAIN",
+        "support_exact": true,
+        "registered_restored": null,
+        "recorded_behavior_restored": null,
+        "passed": true
+      }
+    ]
+  },
+  "blind_localization": {
+    "exact_blind": 0,
+    "reference_assisted_mean_nearest_exact": 3,
+    "truth_evaluated": 3,
+    "preservation_passes": 0,
+    "correctness_flips_damaged_to_action": 0,
+    "all_A_only": true
+  },
+  "support": {
+    "initial": 9728,
+    "intermediate": 1520,
+    "frozen": 570,
+    "layers": {
+      "1": 304,
+      "17": 266
+    },
+    "baseline": {
+      "fit": {
+        "relaxed": 15,
+        "strict": 13
+      },
+      "preservation": {
+        "relaxed": 16,
+        "strict": 16
+      },
+      "transfer": {
+        "relaxed": 13,
+        "strict": 9
+      }
+    },
+    "selected": {
+      "fit": {
+        "relaxed": 16,
+        "strict": 14
+      },
+      "preservation": {
+        "relaxed": 16,
+        "strict": 16
+      },
+      "transfer": {
+        "relaxed": 15,
+        "strict": 13
+      }
+    },
+    "scope": "DEVELOPMENT_ONLY_EXPOSED_PANELS"
+  },
+  "transaction": {
+    "summary": {
+      "baseline": {
+        "fit": {
+          "relaxed": 15,
+          "strict": 13
+        },
+        "preservation": {
+          "relaxed": 16,
+          "strict": 16
+        },
+        "transfer": {
+          "relaxed": 13,
+          "strict": 9
+        }
+      },
+      "edited": {
+        "fit": {
+          "relaxed": 16,
+          "strict": 14
+        },
+        "preservation": {
+          "relaxed": 16,
+          "strict": 16
+        },
+        "transfer": {
+          "relaxed": 15,
+          "strict": 13
+        }
+      },
+      "restored": {
+        "fit": {
+          "relaxed": 15,
+          "strict": 13
+        },
+        "preservation": {
+          "relaxed": 16,
+          "strict": 16
+        },
+        "transfer": {
+          "relaxed": 13,
+          "strict": 9
+        }
+      }
+    },
+    "checks": {
+      "edited_logits": true,
+      "edited_rows": true,
+      "history_equal": true,
+      "prior_evidence_equal": true,
+      "registered_restoration": true,
+      "restored_logits": true,
+      "restored_rows": true
+    },
+    "restored_exact": true,
+    "selection_entries": 510720,
+    "equivalence_checks": {
+      "activation_shadow_logits_equal": true,
+      "activation_shadow_rows_equal": true,
+      "baseline_logits_replay": true,
+      "baseline_rows_replay": true,
+      "local_exact": true,
+      "local_within_tolerance": true,
+      "shadow_logits_replay": true,
+      "shadow_rows_replay": true
+    },
+    "local_compared_elements": 7866880,
+    "local_nonidentical_elements": 0
+  },
+  "transfer": {
+    "domains": [
+      {
+        "name": "two_digit_multiplication",
+        "label": "2-digit multiplication",
+        "n": 24,
+        "baseline": 10,
+        "edited": 9,
+        "gains": 0,
+        "regressions": 1
+      },
+      {
+        "name": "three_digit_addition",
+        "label": "3-digit addition",
+        "n": 24,
+        "baseline": 13,
+        "edited": 11,
+        "gains": 0,
+        "regressions": 2
+      },
+      {
+        "name": "boolean_reasoning",
+        "label": "Boolean reasoning",
+        "n": 24,
+        "baseline": 13,
+        "edited": 13,
+        "gains": 1,
+        "regressions": 1
+      },
+      {
+        "name": "instruction_compliance",
+        "label": "Instruction compliance",
+        "n": 24,
+        "baseline": 20,
+        "edited": 20,
+        "gains": 0,
+        "regressions": 0
+      },
+      {
+        "name": "list_ordering",
+        "label": "List ordering",
+        "n": 24,
+        "baseline": 9,
+        "edited": 9,
+        "gains": 0,
+        "regressions": 0
+      },
+      {
+        "name": "string_transformation",
+        "label": "String transformation",
+        "n": 24,
+        "baseline": 0,
+        "edited": 0,
+        "gains": 0,
+        "regressions": 0
+      },
+      {
+        "name": "code_tracing",
+        "label": "Code tracing",
+        "n": 24,
+        "baseline": 0,
+        "edited": 0,
+        "gains": 0,
+        "regressions": 0
+      }
+    ],
+    "anchors": {
+      "n": 16,
+      "baseline": 16,
+      "edited": 16
+    },
+    "scope": "PUBLIC_DEVELOPMENT_ONLY_NOT_INDEPENDENT_CONFIRMATION"
+  },
+  "historical_ablation": {
+    "source": "Inherited Paper 1 README and original archives, published on paper1-research-2026-12-07",
+    "stage17a": {
+      "n": 96,
+      "original": 95,
+      "ablated": 95,
+      "restored": 95
+    },
+    "stage18b": {
+      "n": 96,
+      "original": 70,
+      "ablated": 70,
+      "restored": 70,
+      "gains": 6,
+      "regressions": 6,
+      "prediction_changes": 13
+    }
+  },
+  "math": {
+    "source": "Archived mathematical closure results.txt and analytic meeting brief; oracle contract only",
+    "locations": 4096,
+    "adaptive_upper": 14,
+    "fixed_exact": 4096,
+    "residual": "1/257",
+    "signed_labels": 8192,
+    "endpoint_checks": 425984,
+    "two_by_two": {
+      "queries": 3,
+      "residual": "1/11"
+    },
+    "crossed_tables": 6561,
+    "complete_overlap": 4
+  },
+  "diagnostics": {
+    "full_discrimination_pairs": 0,
+    "n_pairs": 70,
+    "both_wordings_pair_wins": 4,
+    "guard_ready_count": 1,
+    "guard_n": 5,
+    "target_pair_strict_successes": 0,
+    "target_b_capped": 32
+  }
+}
