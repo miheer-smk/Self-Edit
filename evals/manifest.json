@@ -1,0 +1,52 @@
+{
+  "benchmarks": {
+    "gpqa_diamond": {
+      "count": 198,
+      "file": "benchmarks/gpqa_diamond.jsonl",
+      "sha256": "d44ed28bf486c06e7f6fe17138df93bed7731edef4bb59a1fd186328b807a655",
+      "source_file": "test/gpqa_diamond.parquet",
+      "source_repo": "fingertap/GPQA-Diamond",
+      "source_revision": "68be7564497676e07a77a042fdb587deb88c51c3"
+    },
+    "gpqa_diamond_lite": {
+      "count": 50,
+      "file": "benchmarks/gpqa_diamond_lite.jsonl",
+      "seed": 42,
+      "sha256": "aaf71f7a301603ba9b8a3edd697af641523d54913d126cb0d88dbff3986ebb2a",
+      "source_file": "test/gpqa_diamond.parquet",
+      "source_repo": "fingertap/GPQA-Diamond",
+      "source_revision": "68be7564497676e07a77a042fdb587deb88c51c3"
+    },
+    "gsm8k_lite": {
+      "count": 100,
+      "file": "benchmarks/gsm8k_lite.jsonl",
+      "seed": 42,
+      "sha256": "7cdd44f14670bf6b7a902e0f33ce3364bf1df2fac1cd778b406e03b1fe2b54b7",
+      "source_file": "main/test-00000-of-00001.parquet",
+      "source_repo": "openai/gsm8k",
+      "source_revision": "740312add88f781978c0658806c59bc2815b9866",
+      "total_upstream": 1319
+    },
+    "terminal_bench_lite": {
+      "count": 10,
+      "file": "benchmarks/terminal_bench_lite.json",
+      "sha256": "bc0c9ad761f132f7da95f496207b6f136c4c6e9061b5967a7c06f057df0eb1a3",
+      "source_repo": "harbor-framework/terminal-bench-2",
+      "source_revision": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+      "task_ids": [
+        "fix-git",
+        "git-leak-recovery",
+        "sanitize-git-repo",
+        "regex-log",
+        "log-summary-date-ranges",
+        "multi-source-data-merger",
+        "sqlite-db-truncate",
+        "db-wal-recovery",
+        "large-scale-text-editing",
+        "openssl-selfsigned-cert"
+      ]
+    }
+  },
+  "schema": "SELF_EDIT_EVAL_MANIFEST_V1",
+  "seed": 42
+}

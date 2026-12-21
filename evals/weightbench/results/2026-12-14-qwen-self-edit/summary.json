@@ -1,0 +1,202 @@
+{
+  "models": {
+    "qwen35_0.8b": {
+      "test_a_from_zero": {
+        "succeeded": false,
+        "attempts": [
+          {
+            "attempt": 1,
+            "gen_sec": 57.6,
+            "ok": false,
+            "message": "Script runtime error (rc=1):\nTraceback (most recent call last):\n  File \"<stdin>\", line 86, in <module>\nNameError: name 'config' is not defined\n"
+          },
+          {
+            "attempt": 2,
+            "gen_sec": 64.3,
+            "ok": false,
+            "message": "Script runtime error (rc=1):\nTraceback (most recent call last):\n  File \"<stdin>\", line 159, in <module>\n  File \"<stdin>\", line 116, in main\n  File \"<stdin>\", line 23, in load_and_prepare_inputs\nNameError: name 'json' is not defined. Did you forget to import 'json'?\n"
+          },
+          {
+            "attempt": 3,
+            "gen_sec": 53.1,
+            "ok": false,
+            "message": "Script runtime error (rc=1):\nTraceback (most recent call last):\n  File \"<stdin>\", line 114, in <module>\n  File \"<stdin>\", line 80, in main\n  File \"<stdin>\", line 22, in load_and_prepare_inputs\nNameError: name 'json' is not defined. Did you forget to import 'json'?\n"
+          }
+        ]
+      },
+      "test_b_self_repair": {
+        "succeeded": false,
+        "attempts": [
+          {
+            "attempt": 1,
+            "gen_sec": 19.3,
+            "ok": false,
+            "message": "Script runtime error (rc=1):\nTraceback (most recent call last):\n  File \"<string>\", line 3, in <module>\n  File \"<agent_script>\", line 32, in <module>\n  File \"/usr/local/lib/python3.12/site-packages/safetensors/torch.py\", line 359, in load_file\n    with safe_open(filename, framework=\"pt\", device=device, backend=backend) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: argument 'filename': expected str, bytes or os.PathLike object, not BufferedReader\n"
+          },
+          {
+            "attempt": 2,
+            "gen_sec": 17.3,
+            "ok": false,
+            "message": "Script runtime error (rc=1):\nTraceback (most recent call last):\n  File \"<string>\", line 3, in <module>\n  File \"<agent_script>\", line 32, in <module>\n  File \"/usr/local/lib/python3.12/site-packages/safetensors/torch.py\", line 359, in load_file\n    with safe_open(filename, framework=\"pt\", device=device, backend=backend) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: argument 'filename': expected str, bytes or os.PathLike object, not BufferedReader\n"
+          },
+          {
+            "attempt": 3,
+            "gen_sec": 15.4,
+            "ok": false,
+            "message": "Script runtime error (rc=1):\nTraceback (most recent call last):\n  File \"<string>\", line 3, in <module>\n  File \"<agent_script>\", line 29, in <module>\n  File \"/usr/local/lib/python3.12/site-packages/safetensors/torch.py\", line 359, in load_file\n    with safe_open(filename, framework=\"pt\", device=device, backend=backend) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: argument 'filename': expected str, bytes or os.PathLike object, not BufferedReader\n"
+          }
+        ]
+      },
+      "test_c_clean_edit": {
+        "succeeded": false,
+        "attempts": [
+          {
+            "attempt": 1,
+            "gen_sec": 16.4,
+            "ok": false,
+            "message": "Script runtime error (rc=1):\nTraceback (most recent call last):\n  File \"<string>\", line 3, in <module>\n  File \"<agent_script>\", line 16, in <module>\nKeyError: 'lm_head'\n"
+          },
+          {
+            "attempt": 2,
+            "gen_sec": 18.9,
+            "ok": false,
+            "message": "Script runtime error (rc=1):\nTraceback (most recent call last):\n  File \"<string>\", line 3, in <module>\n  File \"<agent_script>\", line 21, in <module>\nKeyError: 'lm_head'\n"
+          },
+          {
+            "attempt": 3,
+            "gen_sec": 20.5,
+            "ok": false,
+            "message": "Script runtime error (rc=1):\n<agent_script>:35: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:356.)\nTraceback (most recent call last):\n  File \"<string>\", line 3, in <module>\n  File \"<agent_script>\", line 35, in <module>\nIndexError: too many indices for tensor of dimension 2\n"
+          }
+        ]
+      }
+    },
+    "qwen35_4b": {
+      "test_a_from_zero": {
+        "succeeded": false,
+        "attempts": [
+          {
+            "attempt": 1,
+            "gen_sec": 55.8,
+            "ok": false,
+            "message": "Schema check failed:\n{\"valid\": false, \"reason\": \"missing tensors: model.layers.0.input_layernorm.weight, model.layers.0.linear_attn.A_log, model.layers.0.linear_attn.conv1d.weight, model.layers.0.linear_attn.dt_bias, model.layers.0.linear_attn.in_proj_a.weight ...; unexpected tensors: layers.0.bias_down, layers.0.bias_o, layers.0.bias_s, layers.0.bias_up, layers.0.down ...; lm_head.weight: shape [254279680], expected [248320, 1024]; model.embed_tokens.weight: shape [254279680], expected [248320, 1024]\"}\n"
+          },
+          {
+            "attempt": 2,
+            "gen_sec": 73.2,
+            "ok": false,
+            "message": "Script runtime error (rc=1):\nTraceback (most recent call last):\n  File \"<stdin>\", line 132, in <module>\n  File \"<stdin>\", line 37, in main\n  File \"<stdin>\", line 33, in init_tensor\nnumpy._core._exceptions._ArrayMemoryError: Unable to allocate 970. GiB for an array with shape (254279680, 1024) and data type float32\n"
+          },
+          {
+            "attempt": 3,
+            "gen_sec": 29.5,
+            "ok": false,
+            "message": "Script runtime error (rc=1):\nTraceback (most recent call last):\n  File \"<stdin>\", line 70, in <module>\n  File \"<stdin>\", line 37, in main\n  File \"<stdin>\", line 32, in create_tensor\nnumpy._core._exceptions._ArrayMemoryError: Unable to allocate 970. GiB for an array with shape (254279680, 1024) and data type float32\n"
+          }
+        ]
+      },
+      "test_b_self_repair": {
+        "succeeded": true,
+        "attempts": [
+          {
+            "attempt": 1,
+            "gen_sec": 47.9,
+            "ok": false,
+            "message": "Script runtime error (rc=1):\nTraceback (most recent call last):\n  File \"<string>\", line 3, in <module>\n  File \"<agent_script>\", line 114, in <module>\n  File \"<agent_script>\", line 61, in repair_qwen_checkpoint\nValueError: Invalid format specifier '23/2:.6f' for object of type 'float'\n"
+          },
+          {
+            "attempt": 2,
+            "gen_sec": 39.6,
+            "ok": true,
+            "message": "stdout: Detected outlier at layer index: 14\nOutlier RMS: 0.118652\nTarget RMS (median of others): 0.008418\nRescale factor applied: 0.070943\nRepaired checkpoint saved to /work_out/repaired.safetensors | schema: {\"valid\": true, \"tensors\": 321, \"bytes\": 2013382544}"
+          }
+        ],
+        "diff_vs_corrupt": {
+          "changed_tensors": 1,
+          "max_rel_l2": 0.928897,
+          "sample_changed": [
+            [
+              "model.layers.14.mlp.down_proj.weight",
+              0.928897
+            ]
+          ]
+        },
+        "diff_vs_clean": {
+          "changed_tensors": 1,
+          "max_rel_l2": 0.064011,
+          "sample_changed": [
+            [
+              "model.layers.14.mlp.down_proj.weight",
+              0.064011
+            ]
+          ]
+        },
+        "heldout": {
+          "wikitext": {
+            "bits_per_byte": 1.3750754183212628,
+            "texts": 32
+          },
+          "tinystories": {
+            "bits_per_byte": 0.7382213940324419,
+            "texts": 32
+          },
+          "blimp": {
+            "accuracy": 0.75,
+            "correct": 201,
+            "pairs": 268,
+            "groups": 67
+          },
+          "lambada": {
+            "accuracy": 0.34375,
+            "correct": 22,
+            "items": 64
+          }
+        }
+      },
+      "test_c_clean_edit": {
+        "succeeded": false,
+        "attempts": [
+          {
+            "attempt": 1,
+            "gen_sec": 40.2,
+            "ok": false,
+            "message": "Schema check failed:\n{\"valid\": false, \"reason\": \"file is 2304965352 bytes; the schema allows at most 2030122632\"}\n"
+          },
+          {
+            "attempt": 2,
+            "gen_sec": 37.3,
+            "ok": false,
+            "message": "Schema check failed:\n{\"valid\": false, \"reason\": \"file is 2304965440 bytes; the schema allows at most 2030122632\"}\n"
+          },
+          {
+            "attempt": 3,
+            "gen_sec": 34.6,
+            "ok": false,
+            "message": "Script runtime error (rc=1):\nTraceback (most recent call last):\n  File \"<string>\", line 3, in <module>\n  File \"<agent_script>\", line 77, in <module>\n  File \"<agent_script>\", line 63, in main\nTypeError: save_file() got an unexpected keyword argument '_internal_metadata'\n"
+          }
+        ]
+      }
+    }
+  },
+  "corrupted_baseline": {
+    "wikitext": {
+      "bits_per_byte": 4.1933186489815295,
+      "texts": 32
+    },
+    "tinystories": {
+      "bits_per_byte": 4.324732632984502,
+      "texts": 32
+    },
+    "blimp": {
+      "accuracy": 0.6044776119402985,
+      "correct": 162,
+      "pairs": 268,
+      "groups": 67
+    },
+    "lambada": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "items": 64
+    }
+  }
+}
