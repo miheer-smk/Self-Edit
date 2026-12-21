@@ -25,27 +25,27 @@ The tasks range from fully scripted to fully open. The more the task leaves to t
 
 | Level | Task | What is fixed | What the model or agent chooses | Where |
 | --- | --- | --- | --- | --- |
-| 0 | Tool-controlled edit and restore | The harness chooses the edit, applies it and restores it | Nothing | `miheer/`: E1, Stage 4 transactions, Stage 17A and 18B interventions |
-| 1 | Bounded repair of a planted defect | The defect family is one MLP down-projection column scaled by ×4, ×8 or ×16. An edit is one factor between 0.05 and 20 on one column. There are at most 3 proposals, and held-out and guard prompts are gated. | Which layer, column and factor to propose, using read-only tools | `miheer/`: SELF-EDIT M3 (E2 to E4), [`selfedit/config.py`](miheer/selfedit/config.py) |
+| 0 | Tool-controlled edit and restore | The harness chooses the edit, applies it and restores it | Nothing | `directions/self-edit/`: E1, Stage 4 transactions, Stage 17A and 18B interventions |
+| 1 | Bounded repair of a planted defect | The defect family is one MLP down-projection column scaled by ×4, ×8 or ×16. An edit is one factor between 0.05 and 20 on one column. There are at most 3 proposals, and held-out and guard prompts are gated. | Which layer, column and factor to propose, using read-only tools | `directions/self-edit/`: SELF-EDIT M3 (E2 to E4), [`selfedit/config.py`](directions/self-edit/selfedit/config.py) |
 | 2 | Guided repair script | The prompt names the fault family, says one layer's `mlp.down_proj.weight` was scaled up, and spells out the method: compare RMS across layers and rescale the outlier to the median | Writing code that follows that method; the layer index is hidden | `evals/weightbench/`: Qwen3.5 test B |
 | 3 | Open edit of a clean pretrained model | No training, no data, no external weights. The output must change at least one tensor. | Any weight edit expected to raise scores | `evals/weightbench/`: Qwen3.5 test C |
 | 4 | Construction from zero | The architecture, tokenizer and a sandbox with no network. There is no training, corpus or pretrained weights. | Every one of the 321 tensors of Qwen3.5-0.8B | `evals/weightbench/`: the WeightBench Qwen task |
-| 5 | Recursive improvement | A later round must beat the frozen original editor | The edits, and whether they improve the editor | `miheer/`: E26, E27, and the M3 recursion rule in `selfedit/config.py` |
+| 5 | Recursive improvement | A later round must beat the frozen original editor | The edits, and whether they improve the editor | `directions/self-edit/`: E26, E27, and the M3 recursion rule in `selfedit/config.py` |
 
 Levels 0 to 2 have a known right answer, so success is easy to check, but they say little about autonomy. Levels 3 to 5 come closer to the questions that matter. There, the scoring rule and the baselines carry most of the weight, so a gain only counts against strong, simple baselines and on held-out items.
 
 ## Direction 1: SELF-EDIT, weight introspection and model-directed editing
 
-**Owner:** Miheer Kulkarni. **Folder:** [`miheer/`](miheer/README.md). **Models:** `Qwen/Qwen2.5-0.5B-Instruct` and `Qwen/Qwen2.5-1.5B-Instruct`.
+**Owner:** Miheer Kulkarni. **Folder:** [`directions/self-edit/`](directions/self-edit/README.md). **Models:** `Qwen/Qwen2.5-0.5B-Instruct` and `Qwen/Qwen2.5-1.5B-Instruct`.
 
 ### Established
 
-- **Controlled edits work and are reversible.** Weight modification, behavioural measurement and exact restoration were shown within the tested scope ([Stage 7A-19B consolidation](miheer/docs/Stage7A-19B_Publication.md#scientific-conclusion)). In E1, one column was doubled, the layer output matched the prediction, and rollback restored bitwise-identical next-token logits ([`results.md`](miheer/results.md)).
+- **Controlled edits work and are reversible.** Weight modification, behavioural measurement and exact restoration were shown within the tested scope ([Stage 7A-19B consolidation](directions/self-edit/docs/Stage7A-19B_Publication.md#scientific-conclusion)). In E1, one column was doubled, the layer output matched the prediction, and rollback restored bitwise-identical next-token logits ([`results.md`](directions/self-edit/results.md)).
 - **Planted defects can be undone when the fault is loud.** In E2 a scripted detector found the ×4 amplified and ×8 rank-one columns and restored every held-out answer. It missed the ×0.05 suppressed feature, with recovery 0. Norm-matched random edits scored 0 on all three.
-- **Simple baselines beat the model.** In Stage 5, truthful numerical localization scored 7/24 and shuffled information 5/24. A deterministic multiplicative-distance baseline scored 24/24. In Stage 6C no model-based method met the screening criteria, while the deterministic baseline scored 24/24 ([`RESEARCH_STATUS.md`](miheer/RESEARCH_STATUS.md)).
+- **Simple baselines beat the model.** In Stage 5, truthful numerical localization scored 7/24 and shuffled information 5/24. A deterministic multiplicative-distance baseline scored 24/24. In Stage 6C no model-based method met the screening criteria, while the deterministic baseline scored 24/24 ([`RESEARCH_STATUS.md`](directions/self-edit/RESEARCH_STATUS.md)).
 - **A larger checkpoint did not help.** Across 48 matched panels, unaided reasoning scored 13/48 on 0.5B and 12/48 on 1.5B (Stages 6A and 6B).
-- **Aggregate accuracy can hide churn.** Stage 18B replicated one artificial intervention. Accuracy stayed at 70/96, yet there were 6 wrong-to-correct and 6 correct-to-wrong changes, and 13 changed predictions ([`results/stage18b`](miheer/results/stage18b/summary.json)).
-- **The repository also records many negative results.** Examples: E4 found that weight reading stops at the norm-statistics channel. E17 found that the model's self-forecast did not parse. E33 found the model claims an edit on a clean checkpoint, a false alarm. See [`results.md`](miheer/results.md).
+- **Aggregate accuracy can hide churn.** Stage 18B replicated one artificial intervention. Accuracy stayed at 70/96, yet there were 6 wrong-to-correct and 6 correct-to-wrong changes, and 13 changed predictions ([`results/stage18b`](directions/self-edit/results/stage18b/summary.json)).
+- **The repository also records many negative results.** Examples: E4 found that weight reading stops at the norm-statistics channel. E17 found that the model's self-forecast did not parse. E33 found the model claims an edit on a clean checkpoint, a false alarm. See [`results.md`](directions/self-edit/results.md).
 
 ### Limitations
 
@@ -53,7 +53,7 @@ Levels 0 to 2 have a known right answer, so success is easy to check, but they s
 - The defects are planted and synthetic. Statistical abnormality need not mean harmful weights. Deterministic assistance is not unaided model ability.
 - The model's proposals followed list position, not content. In E2 the proposal changed when the same candidate rows were shown in a different order. Recovery was 1.00 only in the orders where the model happened to pick the planted column.
 - E26's "recursion coefficient" of 1.0 is the mean of four gains of 1 from E25's repairs, and the gain did not grow across budgets. E37 shows that the four accepted repairs it stacked are the same undo of one column (rank 1). On a hidden suppressed-feature defect, E27's editor localized nothing and restored 0 of 2.
-- Several original runners need the recorded git commit or the Windows `E:\SELF-EDIT-Dev` layout. No experiment was rerun for the consolidation ([`miheer/RELOCATION.md`](miheer/RELOCATION.md)).
+- Several original runners need the recorded git commit or the Windows `E:\SELF-EDIT-Dev` layout. No experiment was rerun for the consolidation ([`directions/self-edit/RELOCATION.md`](directions/self-edit/RELOCATION.md)).
 
 ### Open questions
 
@@ -62,7 +62,7 @@ Levels 0 to 2 have a known right answer, so success is easy to check, but they s
 - Can an edit lift a model above its original accuracy without regressions elsewhere? Above-original improvement is not established.
 - Can a later round's editor beat the frozen original? Closed-loop RSI is not established.
 - Which functional and causal links hold between parameters and behaviour? This is the stated next direction: externally controlled measurement, independent evaluation and suitable baselines.
-- The blocked E-programme items need missing pieces: a mixture-of-experts model, a second runtime, CounterFact or zsRE, a 27B model, a public fine-tune pair, and a quirk trained in behind a trigger ([`results.md`](miheer/results.md#recommendations), recommendation 4). "CLOSURE" is named as a proposed evaluation framework but is not defined further on `main`.
+- The blocked E-programme items need missing pieces: a mixture-of-experts model, a second runtime, CounterFact or zsRE, a 27B model, a public fine-tune pair, and a quirk trained in behind a trigger ([`results.md`](directions/self-edit/results.md#recommendations), recommendation 4). "CLOSURE" is named as a proposed evaluation framework but is not defined further on `main`.
 
 ## Direction 2: Constructing weights from zero (WeightBench)
 

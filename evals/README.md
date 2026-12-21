@@ -1,6 +1,6 @@
 # evals: benchmarks for weight edits
 
-This folder holds Tom's evaluation work. It asks two questions: can a model or coding agent build or repair transformer weights directly, and what does an edit do to a model's measured capabilities? See [PROVENANCE.md](PROVENANCE.md) for where each file came from.
+**Owner:** Tom. These benchmarks are shared: any research direction can use them. They ask two questions: can a model or coding agent build or repair transformer weights directly, and what does an edit do to a model's measured capabilities? See [PROVENANCE.md](PROVENANCE.md) for where each file came from.
 
 | Folder | What it does | Model it uses |
 | --- | --- | --- |

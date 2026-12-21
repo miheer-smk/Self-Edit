@@ -1,6 +1,6 @@
 # Provenance of `evals/`
 
-Everything in this folder was copied byte-for-byte from two existing branches of this repository. No results were regenerated, rerun or edited during the import. The only later changes are the two working-directory notes listed under "Edits after import".
+Everything in this folder was copied byte-for-byte from two existing branches of this repository. No results were regenerated, rerun or edited during the import. The only later changes are listed under "Edits after import".
 
 ## Sources
 
@@ -43,9 +43,10 @@ for f in $(cd evals/eval && git ls-files); do
 done
 ```
 
-Only the two files edited after import should be listed.
+Only the three files listed under "Edits after import" should be listed.
 
 ## Edits after import
 
 - `eval/README.md`: added one sentence saying that commands run from `evals/`.
 - `weightbench/results/2026-12-13/README.md`: changed "From the repository root" to name `evals/weightbench/`, because the harness root moved.
+- `weightbench/results/2026-12-14-qwen-self-edit/README.md`: new. It describes the files in that folder, which had no README; the result files are unchanged.
