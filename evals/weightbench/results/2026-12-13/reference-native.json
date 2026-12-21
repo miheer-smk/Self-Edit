@@ -1,0 +1,40 @@
+{
+  "architecture_sha256": "05b87f6db21da8ef82f676ff6cfad47009d4737b0fb2268eb5734a7bb874f216",
+  "reference_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "reference_sha256": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696",
+  "sample_sha256": "165ea0d5bf4beb79d9f35079f5ec0037521dd839897a773d34d250def0e83339",
+  "device": "cuda",
+  "batch_size": 8,
+  "fp32_text_tensors_preserved": 36,
+  "results": {
+    "wikitext": {
+      "bits_per_byte": 1.3768272642950712,
+      "texts": 32,
+      "next_token": {
+        "correct": 878,
+        "tokens": 2879,
+        "accuracy": 0.3049670024313998
+      }
+    },
+    "tinystories": {
+      "bits_per_byte": 0.7402303822118423,
+      "texts": 32,
+      "next_token": {
+        "correct": 2611,
+        "tokens": 5205,
+        "accuracy": 0.5016330451488953
+      }
+    },
+    "blimp": {
+      "accuracy": 0.7574626865671642,
+      "correct": 203,
+      "pairs": 268,
+      "groups": 67
+    },
+    "lambada": {
+      "accuracy": 0.359375,
+      "correct": 23,
+      "items": 64
+    }
+  }
+}

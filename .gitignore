@@ -1,18 +1,30 @@
+# Python environments and caches
 .venv/
 venv/
-runs/
 __pycache__/
 *.pyc
+.ruff_cache/
 .python-version
 *.egg-info/
+
+# Secrets
 .env
 .env.*
-cache/
-temp/
+*.pem
+*.key
+
+# Model weights and checkpoints are never committed
 *.safetensors
 *.gguf
 *.pt
 *.pth
 *.ckpt
-*.pem
-*.key
+
+# Run outputs and scratch space
+runs/
+cache/
+temp/
+
+# Eval suite outputs and fetched Terminal-Bench task contexts
+evals/eval/results/
+evals/eval/benchmarks/terminal_bench_lite_tasks/
