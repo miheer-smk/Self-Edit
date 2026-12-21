@@ -4,6 +4,8 @@ Self-Edit studies one question: can a language model, or an agent working on one
 
 The repository holds two related lines of work, each in its own folder.
 
+[RESEARCH_DIRECTIONS.md](RESEARCH_DIRECTIONS.md) is the shared overview. It covers each direction, how open-ended each task is, and, kept separate, what is established, what limits it and what remains open.
+
 ## Research directions
 
 **SELF-EDIT: weight introspection and model-directed editing** ([`miheer/`](miheer/README.md), Miheer Kulkarni)
@@ -33,6 +35,7 @@ evals/                   Tom's evaluation work
   eval/                  frozen GPQA / GSM8K / Terminal-Bench suite (Python package `eval`)
   weightbench/           WeightBench evaluator, harness, compiler and results
   PROVENANCE.md          source branches and commits for every imported file
+RESEARCH_DIRECTIONS.md   shared overview: directions, task open-endedness, results, limits, open questions
 ```
 
 ## Getting started
