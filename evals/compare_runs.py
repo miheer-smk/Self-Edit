@@ -1,8 +1,8 @@
 """Paper 1 paired-flip comparator for baseline vs. edited evaluation runs.
 
 Usage:
-  python3 -m eval.compare_runs eval/results/base.json eval/results/edited.json
-  python3 -m eval.compare_runs eval/results/base.json eval/results/edited.json --latex
+  python3 -m evals.compare_runs evals/results/base.json evals/results/edited.json
+  python3 -m evals.compare_runs evals/results/base.json evals/results/edited.json --latex
 """
 
 from __future__ import annotations
@@ -11,7 +11,7 @@ import argparse
 import json
 from pathlib import Path
 
-from eval.scoring import compare_eval_runs
+from evals.scoring import compare_eval_runs
 
 
 def format_icml_latex_rows(diff: dict) -> str:

@@ -1,27 +1,25 @@
-"""Standardized GSM8K / GSM8K-Lite runner."""
+"""Standardized GPQA-Diamond / GPQA-Diamond-Lite runner."""
 
 from __future__ import annotations
 
 import json
+from pathlib import Path
 from typing import Any
 
-from eval.backends import ModelBackend
-from eval.prepare_benchmarks import EVAL_DIR, MANIFEST_PATH, sha256_file
-from eval.scoring import extract_gsm8k_answer, gsm8k_exact_match, summarize_binary_items
+from evals.backends import ModelBackend
+from evals.prepare_benchmarks import BENCHMARKS_DIR, EVAL_DIR, MANIFEST_PATH, sha256_file
+from evals.scoring import extract_gpqa_answer, summarize_binary_items
 
 SYSTEM_PROMPT = (
-    "You are a careful math solver. Solve the word problem step by step and end your "
-    "response on the last line with `#### <number>` containing only the final numeric answer."
+    "You are an expert scientist solving graduate-level multiple-choice questions. "
+    "Reason carefully and concisely, then conclude on the final line with exactly: "
+    "Final Answer: <LETTER> where <LETTER> is A, B, C, or D."
 )
 
 
-def load_gsm8k_items(preset: str = "lite") -> tuple[list[dict[str, Any]], dict[str, Any]]:
+def load_gpqa_items(preset: str = "lite") -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    key = "gpqa_diamond_lite" if preset == "lite" else "gpqa_diamond"
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
-    key = "gsm8k_lite" if preset == "lite" else "gsm8k_test"
-    if key not in manifest["benchmarks"]:
-        raise FileNotFoundError(
-            f"Benchmark '{key}' is not materialized yet. Run: python3 -m eval.prepare_benchmarks --include-full-gsm8k"
-        )
     info = manifest["benchmarks"][key]
     path = EVAL_DIR / info["file"]
     actual_sha = sha256_file(path)
@@ -32,15 +30,15 @@ def load_gsm8k_items(preset: str = "lite") -> tuple[list[dict[str, Any]], dict[s
     return items, {"dataset_key": key, "sha256": actual_sha, "source_revision": info["source_revision"]}
 
 
-def run_gsm8k(
+def run_gpqa(
     backend: ModelBackend,
     *,
     preset: str = "lite",
     limit: int | None = None,
-    max_new_tokens: int = 512,
+    max_new_tokens: int = 768,
     temperature: float = 0.0,
 ) -> dict[str, Any]:
-    items, ds_meta = load_gsm8k_items(preset=preset)
+    items, ds_meta = load_gpqa_items(preset=preset)
     if limit is not None and limit > 0:
         items = items[:limit]
 
@@ -50,19 +48,22 @@ def run_gsm8k(
             {"role": "system", "content": SYSTEM_PROMPT},
             {
                 "role": "user",
-                "content": f"Question: {row['question']}\n\nShow your work briefly, then finish with `#### <number>`.",
+                "content": (
+                    f"{row['question']}\n\n"
+                    "Choose the single best option (A, B, C, or D) and end with `Final Answer: <LETTER>`."
+                ),
             },
         ]
         gen = backend.chat(messages, max_new_tokens=max_new_tokens, temperature=temperature)
-        pred = extract_gsm8k_answer(gen.text)
-        gold = str(row["answer"]).strip()
+        pred = extract_gpqa_answer(gen.text)
+        gold = row["answer"].strip().upper()
         results.append(
             {
                 "id": row["id"],
                 "gold": gold,
                 "predicted": pred,
                 "parsed": pred is not None,
-                "correct": gsm8k_exact_match(pred, gold),
+                "correct": pred == gold,
                 "finish_reason": gen.finish_reason,
                 "prompt_tokens": gen.prompt_tokens,
                 "completion_tokens": gen.completion_tokens,
@@ -72,7 +73,7 @@ def run_gsm8k(
         )
 
     return {
-        "benchmark": "gsm8k",
+        "benchmark": "gpqa",
         "preset": preset,
         "dataset": ds_meta,
         "summary": summarize_binary_items(results),

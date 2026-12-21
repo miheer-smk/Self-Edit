@@ -11,15 +11,15 @@ import uuid
 from pathlib import Path
 from typing import Any
 
-from eval.backends import ModelBackend
-from eval.prepare_benchmarks import (
+from evals.backends import ModelBackend
+from evals.prepare_benchmarks import (
     BENCHMARKS_DIR,
     EVAL_DIR,
     MANIFEST_PATH,
     fetch_terminal_bench_task_dirs,
     sha256_file,
 )
-from eval.scoring import summarize_binary_items
+from evals.scoring import summarize_binary_items
 
 TB_SYSTEM_PROMPT = (
     "You are an autonomous Linux terminal engineer solving a task inside a Docker container.\n"

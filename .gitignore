@@ -26,5 +26,5 @@ cache/
 temp/
 
 # Eval suite outputs and fetched Terminal-Bench task contexts
-evals/eval/results/
-evals/eval/benchmarks/terminal_bench_lite_tasks/
+evals/results/
+evals/benchmarks/terminal_bench_lite_tasks/

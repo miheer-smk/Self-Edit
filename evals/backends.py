@@ -1,4 +1,4 @@
-"""Standardized model backends for the eval/ suite.
+"""Standardized model backends for the evals/ suite.
 
 Supports:
   - `hf`: Local HuggingFace Transformers causal LM, with optional `--weights-override`
@@ -19,7 +19,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from eval.prepare_benchmarks import sha256_file
+from evals.prepare_benchmarks import sha256_file
 
 
 @dataclass

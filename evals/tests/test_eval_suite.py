@@ -9,19 +9,19 @@ import unittest
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
-from eval.backends import MockBackend, OpenAIBackend
-from eval.compare_runs import format_icml_latex_rows
-from eval.prepare_benchmarks import verify_manifest
-from eval.run_eval import main as run_eval_main
-from eval.runners.gpqa import load_gpqa_items, run_gpqa
-from eval.runners.gsm8k import load_gsm8k_items, run_gsm8k
-from eval.runners.terminal_bench import (
+from evals.backends import MockBackend, OpenAIBackend
+from evals.compare_runs import format_icml_latex_rows
+from evals.prepare_benchmarks import verify_manifest
+from evals.run_eval import main as run_eval_main
+from evals.runners.gpqa import load_gpqa_items, run_gpqa
+from evals.runners.gsm8k import load_gsm8k_items, run_gsm8k
+from evals.runners.terminal_bench import (
     build_harbor_command,
     extract_bash_command,
     load_terminal_bench_tasks,
     run_terminal_bench,
 )
-from eval.scoring import (
+from evals.scoring import (
     compare_eval_runs,
     extract_gpqa_answer,
     extract_gsm8k_answer,

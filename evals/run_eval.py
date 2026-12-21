@@ -2,15 +2,15 @@
 
 Examples:
   # Local HF model (with optional weight-edited .safetensors overlay)
-  python3 -m eval.run_eval --backend hf --model Qwen/Qwen3.5-4B \
-      --benchmarks gpqa,gsm8k --preset lite --out eval/results/qwen4b_base.json
+  python3 -m evals.run_eval --backend hf --model Qwen/Qwen3.5-4B \
+      --benchmarks gpqa,gsm8k --preset lite --out evals/results/qwen4b_base.json
 
   # OpenAI-compatible local server (vLLM / llama.cpp / Ollama)
-  python3 -m eval.run_eval --backend openai --base-url http://127.0.0.1:8080/v1 \
+  python3 -m evals.run_eval --backend openai --base-url http://127.0.0.1:8080/v1 \
       --model qwen3.5-4b --benchmarks gpqa,gsm8k,terminal-bench --preset lite
 
   # Offline smoke test with mock backend
-  python3 -m eval.run_eval --backend mock --benchmarks gpqa,gsm8k,terminal-bench \
+  python3 -m evals.run_eval --backend mock --benchmarks gpqa,gsm8k,terminal-bench \
       --tb-runner dry-run --limit 5
 """
 
@@ -23,11 +23,11 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from eval.backends import build_backend
-from eval.prepare_benchmarks import MANIFEST_PATH, verify_manifest
-from eval.runners.gpqa import run_gpqa
-from eval.runners.gsm8k import run_gsm8k
-from eval.runners.terminal_bench import run_terminal_bench
+from evals.backends import build_backend
+from evals.prepare_benchmarks import MANIFEST_PATH, verify_manifest
+from evals.runners.gpqa import run_gpqa
+from evals.runners.gsm8k import run_gsm8k
+from evals.runners.terminal_bench import run_terminal_bench
 
 VALID_BENCHMARKS = ("gpqa", "gsm8k", "terminal-bench")
 

@@ -1,4 +1,4 @@
-"""Download, freeze, and verify pinned light benchmarks for the eval/ suite.
+"""Download, freeze, and verify pinned light benchmarks for the evals/ suite.
 
 Sources (all public, ungated, pinned by exact revision SHA):
   - GPQA Diamond (198) & GPQA-Diamond-Lite (50, seed=42):
@@ -319,7 +319,7 @@ def main() -> None:
     parser.add_argument(
         "--fetch-tb-tasks",
         action="store_true",
-        help="Also download pinned Terminal-Bench 2.0 Docker/test directories into eval/benchmarks/terminal_bench_lite_tasks/.",
+        help="Also download pinned Terminal-Bench 2.0 Docker/test directories into evals/benchmarks/terminal_bench_lite_tasks/.",
     )
     args = parser.parse_args()
 
