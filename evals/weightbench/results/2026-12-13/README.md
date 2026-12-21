@@ -43,7 +43,7 @@ BenchFlow lists the released Qwen3.5-0.8B checkpoint as the reference for its Qw
 
 ## Reproduce the scored checkpoint
 
-Set `TASK_DIR` to the absolute path of the public no-hint Qwen task folder from [BenchFlow commit `ba4f049`](https://github.com/benchflow-ai/benchmarks/tree/ba4f0496ce6614315b491ffb44818a1fd9c7083b/datasets/weightbench/tasks/wbn-qwen-without-hint-v3). From the repository root, with the evaluation environment installed as described in the [harness README](../../README.md), run:
+Set `TASK_DIR` to the absolute path of the public no-hint Qwen task folder from [BenchFlow commit `ba4f049`](https://github.com/benchflow-ai/benchmarks/tree/ba4f0496ce6614315b491ffb44818a1fd9c7083b/datasets/weightbench/tasks/wbn-qwen-without-hint-v3). From `evals/weightbench/` (the harness root, formerly the root of the `weightbench` branch), with the evaluation environment installed as described in the [harness README](../../README.md), run:
 
 ```sh
 output=$(mktemp -d)

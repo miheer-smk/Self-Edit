@@ -15,6 +15,8 @@ All datasets are pinned by exact upstream commit SHA and verified against [manif
 
 ## Quick Start
 
+Run every command below from the repository's `evals/` directory. The suite is imported as the `eval` package, and the `eval/...` paths are relative to `evals/`.
+
 ### 1. Verify frozen benchmark integrity
 ```bash
 python3 -m eval.prepare_benchmarks --verify
