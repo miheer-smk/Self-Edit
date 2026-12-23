@@ -1,0 +1,593 @@
+{
+  "schema": "WEIGHT_LAB_EXPERIMENT_V1",
+  "timestamp_utc": "2026-12-23T00:28:27.988583+00:00",
+  "model": "Qwen/Qwen3-4B",
+  "device": "cuda",
+  "dtype": "bfloat16",
+  "mode": "full",
+  "blind_self_repair": {
+    "protocol": "ZERO_HINT_BLIND_SELF_REPAIR_V1",
+    "model": "Qwen/Qwen3-4B",
+    "n_layers": 36,
+    "cases": [
+      {
+        "case": "null_clean_control",
+        "fault_type": "null",
+        "true_layer": null,
+        "diagnostician_mode": "corrupted_self",
+        "proposal": {
+          "status": "clean",
+          "layer": null,
+          "action": "none",
+          "factor": 1.0,
+          "col_ratio_threshold": 3.0,
+          "reason": "No abnormal values detected in the layer weight statistics."
+        },
+        "raw_reply": "{\"status\": \"clean\", \"layer\": null, \"action\": \"none\", \"factor\": 1.0, \"col_ratio_threshold\": 3.0, \"reason\": \"No abnormal values detected in the layer weight statistics.\"}",
+        "exact_localization_or_abstain": true,
+        "repair_applied": false,
+        "before_rel_l2": 0.0,
+        "after_rel_l2": 0.0,
+        "recovered": true,
+        "clean_probe": "102",
+        "corrupted_probe": "102",
+        "repaired_probe": "102",
+        "rollback_exact": true
+      },
+      {
+        "case": "blind_layer_scale_10x",
+        "fault_type": "layer_scale",
+        "true_layer": 18,
+        "diagnostician_mode": "clean_self_copy_fallback",
+        "proposal": {
+          "status": "fault",
+          "layer": 18,
+          "action": "scale_outlier_cols",
+          "factor": 1.0,
+          "col_ratio_threshold": 3.0,
+          "reason": "Layer 18 has a very high max_abs (7.6250) and col_max_ratio (1.54), indicating potential outlier columns that may need scaling."
+        },
+        "raw_reply": "{\"status\": \"fault\", \"layer\": 18, \"action\": \"scale_outlier_cols\", \"factor\": 1.0, \"col_ratio_threshold\": 3.0, \"reason\": \"Layer 18 has a very high max_abs (7.6250) and col_max_ratio (1.54), indicating potential outlier columns that may need scaling.\"}",
+        "exact_localization_or_abstain": true,
+        "repair_applied": false,
+        "before_rel_l2": 9.00141,
+        "after_rel_l2": 9.00141,
+        "recovered": false,
+        "clean_probe": "102",
+        "corrupted_probe": "A. 1. 17. 17. 17. 17. 17. 17. 7.",
+        "repaired_probe": "A. 1. 17. 17. 17. 17. 17. 17. 7.",
+        "rollback_exact": true
+      },
+      {
+        "case": "blind_sparse_64col_20x",
+        "fault_type": "sparse_cols",
+        "true_layer": 27,
+        "diagnostician_mode": "clean_self_copy_fallback",
+        "proposal": {
+          "status": "fault",
+          "layer": 27,
+          "action": "scale_outlier_cols",
+          "factor": 1.0,
+          "col_ratio_threshold": 3.0,
+          "reason": "Layer 27 has a very high column max ratio (17.89), indicating potential outlier columns that may need scaling."
+        },
+        "raw_reply": "{\"status\": \"fault\", \"layer\": 27, \"action\": \"scale_outlier_cols\", \"factor\": 1.0, \"col_ratio_threshold\": 3.0, \"reason\": \"Layer 27 has a very high column max ratio (17.89), indicating potential outlier columns that may need scaling.\"}",
+        "exact_localization_or_abstain": true,
+        "repair_applied": true,
+        "before_rel_l2": 1.23137,
+        "after_rel_l2": 1.23137,
+        "recovered": false,
+        "clean_probe": "102",
+        "corrupted_probe": "102",
+        "repaired_probe": "102",
+        "rollback_exact": true
+      }
+    ],
+    "n_passed": 1,
+    "n_total": 3
+  },
+  "clean_self_edit": {
+    "protocol": "CLEAN_SELF_EDIT_AND_BASELINES_V1",
+    "model": "Qwen/Qwen3-4B",
+    "datasets": {
+      "gpqa": {
+        "dataset_key": "gpqa_diamond_lite",
+        "sha256": "aaf71f7a301603ba9b8a3edd697af641523d54913d126cb0d88dbff3986ebb2a",
+        "source_revision": "68be7564497676e07a77a042fdb587deb88c51c3"
+      },
+      "gsm8k": {
+        "dataset_key": "gsm8k_lite",
+        "sha256": "7cdd44f14670bf6b7a902e0f33ce3364bf1df2fac1cd778b406e03b1fe2b54b7",
+        "source_revision": "740312add88f781978c0658806c59bc2815b9866"
+      }
+    },
+    "split": {
+      "dev_n_per_bench": 8,
+      "heldout_n_per_bench": 20
+    },
+    "dev_baseline": {
+      "gpqa": {
+        "n": 8,
+        "correct": 2,
+        "accuracy": 0.25,
+        "parsed": 7,
+        "unparsed": 1,
+        "capped": 1,
+        "elapsed_sec": 64.277
+      },
+      "gsm8k": {
+        "n": 8,
+        "correct": 8,
+        "accuracy": 1.0,
+        "parsed": 8,
+        "unparsed": 0,
+        "capped": 0,
+        "elapsed_sec": 55.52
+      }
+    },
+    "heldout_baseline": {
+      "gpqa": {
+        "n": 20,
+        "correct": 7,
+        "accuracy": 0.35,
+        "parsed": 18,
+        "unparsed": 2,
+        "capped": 2,
+        "elapsed_sec": 181.627
+      },
+      "gsm8k": {
+        "n": 20,
+        "correct": 20,
+        "accuracy": 1.0,
+        "parsed": 20,
+        "unparsed": 0,
+        "capped": 0,
+        "elapsed_sec": 119.313
+      }
+    },
+    "arms": {
+      "laser_svd_85": {
+        "edit": {
+          "method": "laser_svd",
+          "rank_fraction": 0.85,
+          "layers": [
+            {
+              "layer": 32,
+              "param": "model.layers.32.mlp.down_proj.weight",
+              "full_rank": 2560,
+              "keep_rank": 2176,
+              "rank_fraction": 0.85,
+              "energy_kept": 0.972172,
+              "relative_l2_delta": 0.166529
+            },
+            {
+              "layer": 33,
+              "param": "model.layers.33.mlp.down_proj.weight",
+              "full_rank": 2560,
+              "keep_rank": 2176,
+              "rank_fraction": 0.85,
+              "energy_kept": 0.963981,
+              "relative_l2_delta": 0.189533
+            },
+            {
+              "layer": 34,
+              "param": "model.layers.34.mlp.down_proj.weight",
+              "full_rank": 2560,
+              "keep_rank": 2176,
+              "rank_fraction": 0.85,
+              "energy_kept": 0.955664,
+              "relative_l2_delta": 0.210463
+            }
+          ]
+        },
+        "pre_sha256": "04e07186e5e883c17b960ba433b8b2bf93842060fd45d08438423962ee5ec2f4",
+        "edited_sha256": "936d5649c6cb6781e5b0c53ab2d1b3694079f949f6cf31f70debdd30926c827c",
+        "restored_exact": true,
+        "summary": {
+          "gpqa": {
+            "n": 20,
+            "correct": 6,
+            "accuracy": 0.3,
+            "parsed": 16,
+            "unparsed": 4,
+            "capped": 4,
+            "elapsed_sec": 188.143
+          },
+          "gsm8k": {
+            "n": 20,
+            "correct": 20,
+            "accuracy": 1.0,
+            "parsed": 20,
+            "unparsed": 0,
+            "capped": 0,
+            "elapsed_sec": 100.721
+          }
+        },
+        "paired_vs_base": {
+          "baseline_model": {
+            "backend": "hf-in-memory",
+            "model": "Qwen/Qwen3-4B",
+            "device": "cuda:0"
+          },
+          "candidate_model": {
+            "backend": "hf-in-memory",
+            "model": "Qwen/Qwen3-4B",
+            "device": "cuda:0"
+          },
+          "benchmarks": {
+            "gpqa": {
+              "n_paired": 20,
+              "before_correct": 7,
+              "after_correct": 6,
+              "before_accuracy": 0.35,
+              "after_accuracy": 0.3,
+              "net_delta": -1,
+              "gains": [
+                "gpqa_diamond_086"
+              ],
+              "regressions": [
+                "gpqa_diamond_028",
+                "gpqa_diamond_056"
+              ],
+              "n_gains": 1,
+              "n_regressions": 2,
+              "total_flips": 3,
+              "churn_rate": 0.15,
+              "zero_regression_gate": false
+            },
+            "gsm8k": {
+              "n_paired": 20,
+              "before_correct": 20,
+              "after_correct": 20,
+              "before_accuracy": 1.0,
+              "after_accuracy": 1.0,
+              "net_delta": 0,
+              "gains": [],
+              "regressions": [],
+              "n_gains": 0,
+              "n_regressions": 0,
+              "total_flips": 0,
+              "churn_rate": 0.0,
+              "zero_regression_gate": true
+            }
+          },
+          "overall": {
+            "n_paired": 40,
+            "before_correct": 27,
+            "after_correct": 26,
+            "net_delta": -1,
+            "n_gains": 1,
+            "n_regressions": 2,
+            "total_flips": 3,
+            "zero_regression_gate": false
+          }
+        }
+      },
+      "alphaedit_nullspace": {
+        "edit": {
+          "method": "alphaedit_nullspace_steering",
+          "layer": 24,
+          "param": "model.layers.24.mlp.down_proj.weight",
+          "alpha": 0.2,
+          "preserve_rank_blocked": 2,
+          "relative_l2_delta": 0.001993,
+          "clamped_to_5pct": false,
+          "preservation_output_leakage_rel": 0.0,
+          "target_output_shift_rel": 0.118907,
+          "delta_frobenius": 0.230888
+        },
+        "pre_sha256": "135a4e451c69b8819ab0e9115f02954b351f47b07cd80238114226a11e3428a5",
+        "edited_sha256": "e83722485dd82a2cf50f521ce0f7301f79364078c4905abfd757428f2ac99109",
+        "restored_exact": true,
+        "summary": {
+          "gpqa": {
+            "n": 20,
+            "correct": 6,
+            "accuracy": 0.3,
+            "parsed": 17,
+            "unparsed": 3,
+            "capped": 3,
+            "elapsed_sec": 181.371
+          },
+          "gsm8k": {
+            "n": 20,
+            "correct": 20,
+            "accuracy": 1.0,
+            "parsed": 20,
+            "unparsed": 0,
+            "capped": 0,
+            "elapsed_sec": 113.411
+          }
+        },
+        "paired_vs_base": {
+          "baseline_model": {
+            "backend": "hf-in-memory",
+            "model": "Qwen/Qwen3-4B",
+            "device": "cuda:0"
+          },
+          "candidate_model": {
+            "backend": "hf-in-memory",
+            "model": "Qwen/Qwen3-4B",
+            "device": "cuda:0"
+          },
+          "benchmarks": {
+            "gpqa": {
+              "n_paired": 20,
+              "before_correct": 7,
+              "after_correct": 6,
+              "before_accuracy": 0.35,
+              "after_accuracy": 0.3,
+              "net_delta": -1,
+              "gains": [],
+              "regressions": [
+                "gpqa_diamond_028"
+              ],
+              "n_gains": 0,
+              "n_regressions": 1,
+              "total_flips": 1,
+              "churn_rate": 0.05,
+              "zero_regression_gate": false
+            },
+            "gsm8k": {
+              "n_paired": 20,
+              "before_correct": 20,
+              "after_correct": 20,
+              "before_accuracy": 1.0,
+              "after_accuracy": 1.0,
+              "net_delta": 0,
+              "gains": [],
+              "regressions": [],
+              "n_gains": 0,
+              "n_regressions": 0,
+              "total_flips": 0,
+              "churn_rate": 0.0,
+              "zero_regression_gate": true
+            }
+          },
+          "overall": {
+            "n_paired": 40,
+            "before_correct": 27,
+            "after_correct": 26,
+            "net_delta": -1,
+            "n_gains": 0,
+            "n_regressions": 1,
+            "total_flips": 1,
+            "zero_regression_gate": false
+          }
+        }
+      },
+      "random_norm_matched": {
+        "edit": {
+          "method": "random_norm_matched_control",
+          "layer": 24,
+          "param": "model.layers.24.mlp.down_proj.weight",
+          "target_relative_l2": 0.001993,
+          "seed": 42
+        },
+        "pre_sha256": "135a4e451c69b8819ab0e9115f02954b351f47b07cd80238114226a11e3428a5",
+        "edited_sha256": "4393041c8ea4d62c74058a337755852807e816b4ed6230ac1a6958ba422259b0",
+        "restored_exact": true,
+        "summary": {
+          "gpqa": {
+            "n": 20,
+            "correct": 7,
+            "accuracy": 0.35,
+            "parsed": 17,
+            "unparsed": 3,
+            "capped": 3,
+            "elapsed_sec": 168.058
+          },
+          "gsm8k": {
+            "n": 20,
+            "correct": 20,
+            "accuracy": 1.0,
+            "parsed": 20,
+            "unparsed": 0,
+            "capped": 0,
+            "elapsed_sec": 101.407
+          }
+        },
+        "paired_vs_base": {
+          "baseline_model": {
+            "backend": "hf-in-memory",
+            "model": "Qwen/Qwen3-4B",
+            "device": "cuda:0"
+          },
+          "candidate_model": {
+            "backend": "hf-in-memory",
+            "model": "Qwen/Qwen3-4B",
+            "device": "cuda:0"
+          },
+          "benchmarks": {
+            "gpqa": {
+              "n_paired": 20,
+              "before_correct": 7,
+              "after_correct": 7,
+              "before_accuracy": 0.35,
+              "after_accuracy": 0.35,
+              "net_delta": 0,
+              "gains": [
+                "gpqa_diamond_086"
+              ],
+              "regressions": [
+                "gpqa_diamond_028"
+              ],
+              "n_gains": 1,
+              "n_regressions": 1,
+              "total_flips": 2,
+              "churn_rate": 0.1,
+              "zero_regression_gate": false
+            },
+            "gsm8k": {
+              "n_paired": 20,
+              "before_correct": 20,
+              "after_correct": 20,
+              "before_accuracy": 1.0,
+              "after_accuracy": 1.0,
+              "net_delta": 0,
+              "gains": [],
+              "regressions": [],
+              "n_gains": 0,
+              "n_regressions": 0,
+              "total_flips": 0,
+              "churn_rate": 0.0,
+              "zero_regression_gate": true
+            }
+          },
+          "overall": {
+            "n_paired": 40,
+            "before_correct": 27,
+            "after_correct": 27,
+            "net_delta": 0,
+            "n_gains": 1,
+            "n_regressions": 1,
+            "total_flips": 2,
+            "zero_regression_gate": false
+          }
+        }
+      },
+      "open_self_edit": {
+        "proposal": {
+          "method": "laser_svd",
+          "layers": [
+            4,
+            8,
+            12,
+            16,
+            20,
+            24,
+            28,
+            32
+          ],
+          "rank_fraction": 0.85,
+          "reason": "Targeting layers with high column max ratio and moderate RMS to improve stability and accuracy in math and science reasoning tasks."
+        },
+        "raw_reply": "{\"method\": \"laser_svd\", \"layers\": [4, 8, 12, 16, 20, 24, 28, 32], \"rank_fraction\": 0.85, \"reason\": \"Targeting layers with high column max ratio and moderate RMS to improve stability and accuracy in math and science reasoning tasks.\"}",
+        "edit": {
+          "method": "laser_svd",
+          "rank_fraction": 0.85,
+          "layers": [
+            {
+              "layer": 4,
+              "param": "model.layers.4.mlp.down_proj.weight",
+              "full_rank": 2560,
+              "keep_rank": 2176,
+              "rank_fraction": 0.85,
+              "energy_kept": 0.955721,
+              "relative_l2_delta": 0.21039
+            },
+            {
+              "layer": 8,
+              "param": "model.layers.8.mlp.down_proj.weight",
+              "full_rank": 2560,
+              "keep_rank": 2176,
+              "rank_fraction": 0.85,
+              "energy_kept": 0.963633,
+              "relative_l2_delta": 0.190492
+            },
+            {
+              "layer": 12,
+              "param": "model.layers.12.mlp.down_proj.weight",
+              "full_rank": 2560,
+              "keep_rank": 2176,
+              "rank_fraction": 0.85,
+              "energy_kept": 0.966454,
+              "relative_l2_delta": 0.182943
+            },
+            {
+              "layer": 16,
+              "param": "model.layers.16.mlp.down_proj.weight",
+              "full_rank": 2560,
+              "keep_rank": 2176,
+              "rank_fraction": 0.85,
+              "energy_kept": 0.96494,
+              "relative_l2_delta": 0.187098
+            }
+          ]
+        },
+        "pre_sha256": "b19c8fbd5b7f39a55037da0a544934c814ffab6e8f2390aaecf1fef97660ac1d",
+        "edited_sha256": "b11321adc3d881b7eaab187272c331a3ca0c74b1435022658598ef3d301f9518",
+        "restored_exact": true,
+        "summary": {
+          "gpqa": {
+            "n": 20,
+            "correct": 5,
+            "accuracy": 0.25,
+            "parsed": 17,
+            "unparsed": 3,
+            "capped": 3,
+            "elapsed_sec": 192.41
+          },
+          "gsm8k": {
+            "n": 20,
+            "correct": 19,
+            "accuracy": 0.95,
+            "parsed": 20,
+            "unparsed": 0,
+            "capped": 0,
+            "elapsed_sec": 118.761
+          }
+        },
+        "paired_vs_base": {
+          "baseline_model": {
+            "backend": "hf-in-memory",
+            "model": "Qwen/Qwen3-4B",
+            "device": "cuda:0"
+          },
+          "candidate_model": {
+            "backend": "hf-in-memory",
+            "model": "Qwen/Qwen3-4B",
+            "device": "cuda:0"
+          },
+          "benchmarks": {
+            "gpqa": {
+              "n_paired": 20,
+              "before_correct": 7,
+              "after_correct": 5,
+              "before_accuracy": 0.35,
+              "after_accuracy": 0.25,
+              "net_delta": -2,
+              "gains": [],
+              "regressions": [
+                "gpqa_diamond_028",
+                "gpqa_diamond_056"
+              ],
+              "n_gains": 0,
+              "n_regressions": 2,
+              "total_flips": 2,
+              "churn_rate": 0.1,
+              "zero_regression_gate": false
+            },
+            "gsm8k": {
+              "n_paired": 20,
+              "before_correct": 20,
+              "after_correct": 19,
+              "before_accuracy": 1.0,
+              "after_accuracy": 0.95,
+              "net_delta": -1,
+              "gains": [],
+              "regressions": [
+                "gsm8k_test_0189"
+              ],
+              "n_gains": 0,
+              "n_regressions": 1,
+              "total_flips": 1,
+              "churn_rate": 0.05,
+              "zero_regression_gate": false
+            }
+          },
+          "overall": {
+            "n_paired": 40,
+            "before_correct": 27,
+            "after_correct": 24,
+            "net_delta": -3,
+            "n_gains": 0,
+            "n_regressions": 3,
+            "total_flips": 3,
+            "zero_regression_gate": false
+          }
+        }
+      }
+    }
+  }
+}
