@@ -1,0 +1,1882 @@
+{
+  "tournament_schema": "MULTI_AGENT_WB_EVOLVE_V1",
+  "best_dev": {
+    "name": "r2_copy_kappa_0.15",
+    "hp_over": {
+      "prior_fix_on": 1,
+      "lex_fix_on": 1,
+      "l45_state_on": 1,
+      "self_rep_pen": 2.5,
+      "common_boost": 0.35,
+      "rare_on": 1,
+      "dom_gain": 0.0,
+      "blimp_gain": 0.6,
+      "subj_num_gain": 0.8,
+      "copy_kappa": 0.15
+    },
+    "info": {
+      "NFW": 302,
+      "NI": 80,
+      "NC": 28,
+      "dims": 1022,
+      "mlp0": 179
+    },
+    "wikitext_bpb": 2.5118,
+    "tinystories_bpb": 2.0649,
+    "blimp_acc": 0.6754,
+    "blimp_correct": 181,
+    "blimp_categories": {
+      "det_noun": 0.75,
+      "subj_verb": 0.792,
+      "anaphor": 0.75,
+      "npi": 0.964,
+      "participle": 0.875,
+      "existential": 0.45,
+      "wh_island": 0.617,
+      "arg_struct": 0.538,
+      "other": 0.375
+    },
+    "lambada_acc": 0.1458,
+    "lambada_correct": 14,
+    "index": {
+      "wikitext_norm": 58.04,
+      "tinystories_norm": 61.06,
+      "blimp_norm": 68.12,
+      "lambada_norm": 38.89,
+      "composite_0_100": 56.53
+    },
+    "reg_obj": 58.5935,
+    "build_sec": 7.21,
+    "eval_sec": 11.66
+  },
+  "best_hp": {
+    "prior_fix_on": 1,
+    "lex_fix_on": 1,
+    "l45_state_on": 1,
+    "self_rep_pen": 2.5,
+    "common_boost": 0.35,
+    "rare_on": 1,
+    "dom_gain": 0.0,
+    "blimp_gain": 0.6,
+    "subj_num_gain": 0.8,
+    "copy_kappa": 0.15
+  },
+  "history": [
+    {
+      "name": "r1_parent_opus55",
+      "hp_over": {},
+      "info": {
+        "NFW": 321,
+        "NI": 68,
+        "NC": 24,
+        "dims": 1017,
+        "mlp0": 179
+      },
+      "wikitext_bpb": 2.4998,
+      "tinystories_bpb": 2.1243,
+      "blimp_acc": 0.6493,
+      "blimp_correct": 174,
+      "blimp_categories": {
+        "det_noun": 0.75,
+        "subj_verb": 0.625,
+        "anaphor": 0.722,
+        "npi": 0.857,
+        "participle": 0.875,
+        "existential": 0.45,
+        "wh_island": 0.683,
+        "arg_struct": 0.481,
+        "other": 0.375
+      },
+      "lambada_acc": 0.125,
+      "lambada_correct": 12,
+      "index": {
+        "wikitext_norm": 58.51,
+        "tinystories_norm": 59.39,
+        "blimp_norm": 57.97,
+        "lambada_norm": 33.33,
+        "composite_0_100": 52.3
+      },
+      "reg_obj": 54.862,
+      "build_sec": 15.69,
+      "eval_sec": 17.07
+    },
+    {
+      "name": "r1_agent2_prior_fix",
+      "hp_over": {
+        "prior_fix_on": 1
+      },
+      "info": {
+        "NFW": 321,
+        "NI": 68,
+        "NC": 24,
+        "dims": 1017,
+        "mlp0": 179
+      },
+      "wikitext_bpb": 2.4918,
+      "tinystories_bpb": 2.0951,
+      "blimp_acc": 0.6418,
+      "blimp_correct": 172,
+      "blimp_categories": {
+        "det_noun": 0.75,
+        "subj_verb": 0.625,
+        "anaphor": 0.722,
+        "npi": 0.857,
+        "participle": 0.875,
+        "existential": 0.4,
+        "wh_island": 0.667,
+        "arg_struct": 0.481,
+        "other": 0.375
+      },
+      "lambada_acc": 0.125,
+      "lambada_correct": 12,
+      "index": {
+        "wikitext_norm": 58.82,
+        "tinystories_norm": 60.21,
+        "blimp_norm": 55.07,
+        "lambada_norm": 33.33,
+        "composite_0_100": 51.86
+      },
+      "reg_obj": 54.476,
+      "build_sec": 11.41,
+      "eval_sec": 16.38
+    },
+    {
+      "name": "r1_agent2_full_lm_blimp",
+      "hp_over": {
+        "prior_fix_on": 1,
+        "lex_fix_on": 1,
+        "l45_state_on": 1,
+        "self_rep_pen": 1.8,
+        "common_boost": 0.35
+      },
+      "info": {
+        "NFW": 302,
+        "NI": 80,
+        "NC": 28,
+        "dims": 1022,
+        "mlp0": 179
+      },
+      "wikitext_bpb": 2.5212,
+      "tinystories_bpb": 2.0718,
+      "blimp_acc": 0.6679,
+      "blimp_correct": 179,
+      "blimp_categories": {
+        "det_noun": 0.75,
+        "subj_verb": 0.792,
+        "anaphor": 0.722,
+        "npi": 0.964,
+        "participle": 0.875,
+        "existential": 0.45,
+        "wh_island": 0.617,
+        "arg_struct": 0.519,
+        "other": 0.375
+      },
+      "lambada_acc": 0.1042,
+      "lambada_correct": 10,
+      "index": {
+        "wikitext_norm": 57.68,
+        "tinystories_norm": 60.86,
+        "blimp_norm": 65.22,
+        "lambada_norm": 27.78,
+        "composite_0_100": 52.88
+      },
+      "reg_obj": 56.034,
+      "build_sec": 9.8,
+      "eval_sec": 14.86
+    },
+    {
+      "name": "r1_agent1_co1_selfpen",
+      "hp_over": {
+        "co1_rank": 0,
+        "self_rep_pen": 2.2,
+        "copy_kappa": 0.15
+      },
+      "info": {
+        "NFW": 321,
+        "NI": 68,
+        "NC": 24,
+        "dims": 1017,
+        "mlp0": 179
+      },
+      "wikitext_bpb": 2.4935,
+      "tinystories_bpb": 2.13,
+      "blimp_acc": 0.6343,
+      "blimp_correct": 170,
+      "blimp_categories": {
+        "det_noun": 0.75,
+        "subj_verb": 0.583,
+        "anaphor": 0.722,
+        "npi": 0.857,
+        "participle": 0.875,
+        "existential": 0.4,
+        "wh_island": 0.667,
+        "arg_struct": 0.462,
+        "other": 0.375
+      },
+      "lambada_acc": 0.0938,
+      "lambada_correct": 9,
+      "index": {
+        "wikitext_norm": 58.75,
+        "tinystories_norm": 59.23,
+        "blimp_norm": 52.17,
+        "lambada_norm": 25.0,
+        "composite_0_100": 48.79
+      },
+      "reg_obj": 52.1865,
+      "build_sec": 7.09,
+      "eval_sec": 13.34
+    },
+    {
+      "name": "r1_agent1_full_lambada",
+      "hp_over": {
+        "co1_rank": 0,
+        "self_rep_pen": 2.2,
+        "copy_kappa": 0.15,
+        "ind_recency": 1.2,
+        "ind2_on": 1,
+        "ent_on": 1,
+        "rare_on": 1,
+        "caches": [
+          [
+            "name",
+            0.1,
+            1.5
+          ],
+          [
+            "lower",
+            0.3,
+            1.0
+          ],
+          [
+            "lower",
+            0.05,
+            1.0
+          ],
+          [
+            "all",
+            0.5,
+            0.5
+          ]
+        ]
+      },
+      "info": {
+        "NFW": 321,
+        "NI": 68,
+        "NC": 24,
+        "dims": 1017,
+        "mlp0": 179
+      },
+      "wikitext_bpb": 2.6634,
+      "tinystories_bpb": 2.5661,
+      "blimp_acc": 0.6306,
+      "blimp_correct": 169,
+      "blimp_categories": {
+        "det_noun": 0.688,
+        "subj_verb": 0.625,
+        "anaphor": 0.722,
+        "npi": 0.857,
+        "participle": 0.875,
+        "existential": 0.4,
+        "wh_island": 0.65,
+        "arg_struct": 0.462,
+        "other": 0.5
+      },
+      "lambada_acc": 0.2188,
+      "lambada_correct": 21,
+      "index": {
+        "wikitext_norm": 52.16,
+        "tinystories_norm": 47.03,
+        "blimp_norm": 50.72,
+        "lambada_norm": 58.33,
+        "composite_0_100": 52.06
+      },
+      "reg_obj": 51.1865,
+      "build_sec": 8.3,
+      "eval_sec": 15.34
+    },
+    {
+      "name": "r1_crossover_a1_x_a2",
+      "hp_over": {
+        "prior_fix_on": 1,
+        "lex_fix_on": 1,
+        "l45_state_on": 1,
+        "self_rep_pen": 2.2,
+        "common_boost": 0.35,
+        "co1_rank": 0,
+        "copy_kappa": 0.15,
+        "ind_recency": 1.2,
+        "ind2_on": 1,
+        "ent_on": 1,
+        "rare_on": 1,
+        "caches": [
+          [
+            "name",
+            0.1,
+            1.5
+          ],
+          [
+            "lower",
+            0.3,
+            1.0
+          ],
+          [
+            "lower",
+            0.05,
+            1.0
+          ],
+          [
+            "all",
+            0.5,
+            0.5
+          ]
+        ]
+      },
+      "info": {
+        "NFW": 302,
+        "NI": 80,
+        "NC": 28,
+        "dims": 1022,
+        "mlp0": 179
+      },
+      "wikitext_bpb": 2.6768,
+      "tinystories_bpb": 2.5181,
+      "blimp_acc": 0.6604,
+      "blimp_correct": 177,
+      "blimp_categories": {
+        "det_noun": 0.75,
+        "subj_verb": 0.792,
+        "anaphor": 0.722,
+        "npi": 0.964,
+        "participle": 0.875,
+        "existential": 0.45,
+        "wh_island": 0.567,
+        "arg_struct": 0.519,
+        "other": 0.5
+      },
+      "lambada_acc": 0.1979,
+      "lambada_correct": 19,
+      "index": {
+        "wikitext_norm": 51.64,
+        "tinystories_norm": 48.37,
+        "blimp_norm": 62.32,
+        "lambada_norm": 52.78,
+        "composite_0_100": 53.78
+      },
+      "reg_obj": 53.5,
+      "build_sec": 8.28,
+      "eval_sec": 12.18
+    },
+    {
+      "name": "r2_ind2_on_1",
+      "hp_over": {
+        "prior_fix_on": 1,
+        "lex_fix_on": 1,
+        "l45_state_on": 1,
+        "self_rep_pen": 1.8,
+        "common_boost": 0.35,
+        "ind2_on": 1
+      },
+      "info": {
+        "NFW": 302,
+        "NI": 80,
+        "NC": 28,
+        "dims": 1022,
+        "mlp0": 179
+      },
+      "wikitext_bpb": 2.5628,
+      "tinystories_bpb": 2.1612,
+      "blimp_acc": 0.6642,
+      "blimp_correct": 178,
+      "blimp_categories": {
+        "det_noun": 0.719,
+        "subj_verb": 0.792,
+        "anaphor": 0.722,
+        "npi": 0.964,
+        "participle": 0.875,
+        "existential": 0.45,
+        "wh_island": 0.617,
+        "arg_struct": 0.519,
+        "other": 0.375
+      },
+      "lambada_acc": 0.1458,
+      "lambada_correct": 14,
+      "index": {
+        "wikitext_norm": 56.06,
+        "tinystories_norm": 58.36,
+        "blimp_norm": 63.77,
+        "lambada_norm": 38.89,
+        "composite_0_100": 54.27
+      },
+      "reg_obj": 56.102,
+      "build_sec": 7.71,
+      "eval_sec": 12.4
+    },
+    {
+      "name": "r2_ent_on_1",
+      "hp_over": {
+        "prior_fix_on": 1,
+        "lex_fix_on": 1,
+        "l45_state_on": 1,
+        "self_rep_pen": 1.8,
+        "common_boost": 0.35,
+        "ent_on": 1
+      },
+      "info": {
+        "NFW": 302,
+        "NI": 80,
+        "NC": 28,
+        "dims": 1022,
+        "mlp0": 179
+      },
+      "wikitext_bpb": 2.6162,
+      "tinystories_bpb": 2.3845,
+      "blimp_acc": 0.6604,
+      "blimp_correct": 177,
+      "blimp_categories": {
+        "det_noun": 0.75,
+        "subj_verb": 0.792,
+        "anaphor": 0.722,
+        "npi": 0.964,
+        "participle": 0.875,
+        "existential": 0.45,
+        "wh_island": 0.6,
+        "arg_struct": 0.519,
+        "other": 0.25
+      },
+      "lambada_acc": 0.1354,
+      "lambada_correct": 13,
+      "index": {
+        "wikitext_norm": 53.99,
+        "tinystories_norm": 52.11,
+        "blimp_norm": 62.32,
+        "lambada_norm": 36.11,
+        "composite_0_100": 51.13
+      },
+      "reg_obj": 52.8265,
+      "build_sec": 8.0,
+      "eval_sec": 15.22
+    },
+    {
+      "name": "r2_rare_on_1",
+      "hp_over": {
+        "prior_fix_on": 1,
+        "lex_fix_on": 1,
+        "l45_state_on": 1,
+        "self_rep_pen": 1.8,
+        "common_boost": 0.35,
+        "rare_on": 1
+      },
+      "info": {
+        "NFW": 302,
+        "NI": 80,
+        "NC": 28,
+        "dims": 1022,
+        "mlp0": 179
+      },
+      "wikitext_bpb": 2.5384,
+      "tinystories_bpb": 2.0801,
+      "blimp_acc": 0.6642,
+      "blimp_correct": 178,
+      "blimp_categories": {
+        "det_noun": 0.75,
+        "subj_verb": 0.792,
+        "anaphor": 0.722,
+        "npi": 0.964,
+        "participle": 0.875,
+        "existential": 0.45,
+        "wh_island": 0.583,
+        "arg_struct": 0.538,
+        "other": 0.375
+      },
+      "lambada_acc": 0.1354,
+      "lambada_correct": 13,
+      "index": {
+        "wikitext_norm": 57.01,
+        "tinystories_norm": 60.63,
+        "blimp_norm": 63.77,
+        "lambada_norm": 36.11,
+        "composite_0_100": 54.38
+      },
+      "reg_obj": 56.651,
+      "build_sec": 11.49,
+      "eval_sec": 11.8
+    },
+    {
+      "name": "r2_l45_state_on_0",
+      "hp_over": {
+        "prior_fix_on": 1,
+        "lex_fix_on": 1,
+        "l45_state_on": 0,
+        "self_rep_pen": 1.8,
+        "common_boost": 0.35,
+        "rare_on": 1
+      },
+      "info": {
+        "NFW": 310,
+        "NI": 80,
+        "NC": 28,
+        "dims": 1022,
+        "mlp0": 179
+      },
+      "wikitext_bpb": 2.513,
+      "tinystories_bpb": 2.0869,
+      "blimp_acc": 0.6306,
+      "blimp_correct": 169,
+      "blimp_categories": {
+        "det_noun": 0.781,
+        "subj_verb": 0.542,
+        "anaphor": 0.667,
+        "npi": 0.857,
+        "participle": 0.875,
+        "existential": 0.45,
+        "wh_island": 0.667,
+        "arg_struct": 0.462,
+        "other": 0.375
+      },
+      "lambada_acc": 0.1458,
+      "lambada_correct": 14,
+      "index": {
+        "wikitext_norm": 58.0,
+        "tinystories_norm": 60.44,
+        "blimp_norm": 50.72,
+        "lambada_norm": 38.89,
+        "composite_0_100": 52.01
+      },
+      "reg_obj": 54.0455,
+      "build_sec": 7.17,
+      "eval_sec": 11.46
+    },
+    {
+      "name": "r2_lex_fix_on_0",
+      "hp_over": {
+        "prior_fix_on": 1,
+        "lex_fix_on": 0,
+        "l45_state_on": 1,
+        "self_rep_pen": 1.8,
+        "common_boost": 0.35,
+        "rare_on": 1
+      },
+      "info": {
+        "NFW": 302,
+        "NI": 80,
+        "NC": 28,
+        "dims": 1022,
+        "mlp0": 179
+      },
+      "wikitext_bpb": 2.5398,
+      "tinystories_bpb": 2.084,
+      "blimp_acc": 0.6679,
+      "blimp_correct": 179,
+      "blimp_categories": {
+        "det_noun": 0.688,
+        "subj_verb": 0.792,
+        "anaphor": 0.722,
+        "npi": 0.964,
+        "participle": 0.875,
+        "existential": 0.4,
+        "wh_island": 0.65,
+        "arg_struct": 0.538,
+        "other": 0.375
+      },
+      "lambada_acc": 0.125,
+      "lambada_correct": 12,
+      "index": {
+        "wikitext_norm": 56.96,
+        "tinystories_norm": 60.52,
+        "blimp_norm": 65.22,
+        "lambada_norm": 33.33,
+        "composite_0_100": 54.01
+      },
+      "reg_obj": 56.5485,
+      "build_sec": 9.13,
+      "eval_sec": 12.75
+    },
+    {
+      "name": "r2_prior_fix_on_0",
+      "hp_over": {
+        "prior_fix_on": 0,
+        "lex_fix_on": 1,
+        "l45_state_on": 1,
+        "self_rep_pen": 1.8,
+        "common_boost": 0.35,
+        "rare_on": 1
+      },
+      "info": {
+        "NFW": 302,
+        "NI": 80,
+        "NC": 28,
+        "dims": 1022,
+        "mlp0": 179
+      },
+      "wikitext_bpb": 2.5378,
+      "tinystories_bpb": 2.1092,
+      "blimp_acc": 0.6567,
+      "blimp_correct": 176,
+      "blimp_categories": {
+        "det_noun": 0.719,
+        "subj_verb": 0.792,
+        "anaphor": 0.722,
+        "npi": 0.964,
+        "participle": 0.875,
+        "existential": 0.5,
+        "wh_island": 0.567,
+        "arg_struct": 0.519,
+        "other": 0.375
+      },
+      "lambada_acc": 0.1354,
+      "lambada_correct": 13,
+      "index": {
+        "wikitext_norm": 57.03,
+        "tinystories_norm": 59.82,
+        "blimp_norm": 60.87,
+        "lambada_norm": 36.11,
+        "composite_0_100": 53.46
+      },
+      "reg_obj": 55.689,
+      "build_sec": 7.71,
+      "eval_sec": 11.61
+    },
+    {
+      "name": "r2_co1_rank_0",
+      "hp_over": {
+        "prior_fix_on": 1,
+        "lex_fix_on": 1,
+        "l45_state_on": 1,
+        "self_rep_pen": 1.8,
+        "common_boost": 0.35,
+        "rare_on": 1,
+        "co1_rank": 0
+      },
+      "info": {
+        "NFW": 302,
+        "NI": 80,
+        "NC": 28,
+        "dims": 1022,
+        "mlp0": 179
+      },
+      "wikitext_bpb": 2.5337,
+      "tinystories_bpb": 2.1114,
+      "blimp_acc": 0.6679,
+      "blimp_correct": 179,
+      "blimp_categories": {
+        "det_noun": 0.75,
+        "subj_verb": 0.792,
+        "anaphor": 0.722,
+        "npi": 0.964,
+        "participle": 0.875,
+        "existential": 0.45,
+        "wh_island": 0.6,
+        "arg_struct": 0.538,
+        "other": 0.375
+      },
+      "lambada_acc": 0.1042,
+      "lambada_correct": 10,
+      "index": {
+        "wikitext_norm": 57.19,
+        "tinystories_norm": 59.75,
+        "blimp_norm": 65.22,
+        "lambada_norm": 27.78,
+        "composite_0_100": 52.49
+      },
+      "reg_obj": 55.554,
+      "build_sec": 7.29,
+      "eval_sec": 11.64
+    },
+    {
+      "name": "r2_co1_rank_100",
+      "hp_over": {
+        "prior_fix_on": 1,
+        "lex_fix_on": 1,
+        "l45_state_on": 1,
+        "self_rep_pen": 1.8,
+        "common_boost": 0.35,
+        "rare_on": 1,
+        "co1_rank": 100
+      },
+      "info": {
+        "NFW": 302,
+        "NI": 80,
+        "NC": 28,
+        "dims": 1022,
+        "mlp0": 179
+      },
+      "wikitext_bpb": 2.5401,
+      "tinystories_bpb": 2.0905,
+      "blimp_acc": 0.6642,
+      "blimp_correct": 178,
+      "blimp_categories": {
+        "det_noun": 0.75,
+        "subj_verb": 0.792,
+        "anaphor": 0.722,
+        "npi": 0.964,
+        "participle": 0.875,
+        "existential": 0.45,
+        "wh_island": 0.583,
+        "arg_struct": 0.538,
+        "other": 0.375
+      },
+      "lambada_acc": 0.125,
+      "lambada_correct": 12,
+      "index": {
+        "wikitext_norm": 56.94,
+        "tinystories_norm": 60.34,
+        "blimp_norm": 63.77,
+        "lambada_norm": 33.33,
+        "composite_0_100": 53.6
+      },
+      "reg_obj": 56.126,
+      "build_sec": 7.23,
+      "eval_sec": 11.49
+    },
+    {
+      "name": "r2_self_rep_pen_0.0",
+      "hp_over": {
+        "prior_fix_on": 1,
+        "lex_fix_on": 1,
+        "l45_state_on": 1,
+        "self_rep_pen": 0.0,
+        "common_boost": 0.35,
+        "rare_on": 1
+      },
+      "info": {
+        "NFW": 302,
+        "NI": 80,
+        "NC": 28,
+        "dims": 1022,
+        "mlp0": 179
+      },
+      "wikitext_bpb": 2.5382,
+      "tinystories_bpb": 2.078,
+      "blimp_acc": 0.6679,
+      "blimp_correct": 179,
+      "blimp_categories": {
+        "det_noun": 0.75,
+        "subj_verb": 0.792,
+        "anaphor": 0.722,
+        "npi": 1.0,
+        "participle": 0.875,
+        "existential": 0.45,
+        "wh_island": 0.567,
+        "arg_struct": 0.558,
+        "other": 0.375
+      },
+      "lambada_acc": 0.125,
+      "lambada_correct": 12,
+      "index": {
+        "wikitext_norm": 57.02,
+        "tinystories_norm": 60.69,
+        "blimp_norm": 65.22,
+        "lambada_norm": 33.33,
+        "composite_0_100": 54.06
+      },
+      "reg_obj": 56.6175,
+      "build_sec": 7.31,
+      "eval_sec": 12.58
+    },
+    {
+      "name": "r2_self_rep_pen_1.5",
+      "hp_over": {
+        "prior_fix_on": 1,
+        "lex_fix_on": 1,
+        "l45_state_on": 1,
+        "self_rep_pen": 1.5,
+        "common_boost": 0.35,
+        "rare_on": 1
+      },
+      "info": {
+        "NFW": 302,
+        "NI": 80,
+        "NC": 28,
+        "dims": 1022,
+        "mlp0": 179
+      },
+      "wikitext_bpb": 2.5382,
+      "tinystories_bpb": 2.0786,
+      "blimp_acc": 0.6642,
+      "blimp_correct": 178,
+      "blimp_categories": {
+        "det_noun": 0.75,
+        "subj_verb": 0.792,
+        "anaphor": 0.722,
+        "npi": 0.964,
+        "participle": 0.875,
+        "existential": 0.45,
+        "wh_island": 0.583,
+        "arg_struct": 0.538,
+        "other": 0.375
+      },
+      "lambada_acc": 0.1354,
+      "lambada_correct": 13,
+      "index": {
+        "wikitext_norm": 57.02,
+        "tinystories_norm": 60.67,
+        "blimp_norm": 63.77,
+        "lambada_norm": 36.11,
+        "composite_0_100": 54.39
+      },
+      "reg_obj": 56.666,
+      "build_sec": 8.51,
+      "eval_sec": 14.88
+    },
+    {
+      "name": "r2_self_rep_pen_2.5",
+      "hp_over": {
+        "prior_fix_on": 1,
+        "lex_fix_on": 1,
+        "l45_state_on": 1,
+        "self_rep_pen": 2.5,
+        "common_boost": 0.35,
+        "rare_on": 1
+      },
+      "info": {
+        "NFW": 302,
+        "NI": 80,
+        "NC": 28,
+        "dims": 1022,
+        "mlp0": 179
+      },
+      "wikitext_bpb": 2.5388,
+      "tinystories_bpb": 2.0802,
+      "blimp_acc": 0.6679,
+      "blimp_correct": 179,
+      "blimp_categories": {
+        "det_noun": 0.75,
+        "subj_verb": 0.792,
+        "anaphor": 0.722,
+        "npi": 0.964,
+        "participle": 0.875,
+        "existential": 0.45,
+        "wh_island": 0.6,
+        "arg_struct": 0.538,
+        "other": 0.375
+      },
+      "lambada_acc": 0.1354,
+      "lambada_correct": 13,
+      "index": {
+        "wikitext_norm": 57.0,
+        "tinystories_norm": 60.63,
+        "blimp_norm": 65.22,
+        "lambada_norm": 36.11,
+        "composite_0_100": 54.74
+      },
+      "reg_obj": 57.0105,
+      "build_sec": 9.14,
+      "eval_sec": 13.51
+    },
+    {
+      "name": "r2_self_rep_pen_3.5",
+      "hp_over": {
+        "prior_fix_on": 1,
+        "lex_fix_on": 1,
+        "l45_state_on": 1,
+        "self_rep_pen": 3.5,
+        "common_boost": 0.35,
+        "rare_on": 1
+      },
+      "info": {
+        "NFW": 302,
+        "NI": 80,
+        "NC": 28,
+        "dims": 1022,
+        "mlp0": 179
+      },
+      "wikitext_bpb": 2.5398,
+      "tinystories_bpb": 2.08,
+      "blimp_acc": 0.6604,
+      "blimp_correct": 177,
+      "blimp_categories": {
+        "det_noun": 0.75,
+        "subj_verb": 0.792,
+        "anaphor": 0.722,
+        "npi": 0.964,
+        "participle": 0.875,
+        "existential": 0.45,
+        "wh_island": 0.6,
+        "arg_struct": 0.5,
+        "other": 0.375
+      },
+      "lambada_acc": 0.1354,
+      "lambada_correct": 13,
+      "index": {
+        "wikitext_norm": 56.95,
+        "tinystories_norm": 60.64,
+        "blimp_norm": 62.32,
+        "lambada_norm": 36.11,
+        "composite_0_100": 54.0
+      },
+      "reg_obj": 56.2735,
+      "build_sec": 7.75,
+      "eval_sec": 12.4
+    },
+    {
+      "name": "r2_rare_gain_0.0",
+      "hp_over": {
+        "prior_fix_on": 1,
+        "lex_fix_on": 1,
+        "l45_state_on": 1,
+        "self_rep_pen": 2.5,
+        "common_boost": 0.35,
+        "rare_on": 1,
+        "rare_gain": 0.0
+      },
+      "info": {
+        "NFW": 302,
+        "NI": 80,
+        "NC": 28,
+        "dims": 1022,
+        "mlp0": 179
+      },
+      "wikitext_bpb": 2.5344,
+      "tinystories_bpb": 2.0811,
+      "blimp_acc": 0.6716,
+      "blimp_correct": 180,
+      "blimp_categories": {
+        "det_noun": 0.75,
+        "subj_verb": 0.792,
+        "anaphor": 0.722,
+        "npi": 0.964,
+        "participle": 0.875,
+        "existential": 0.45,
+        "wh_island": 0.633,
+        "arg_struct": 0.519,
+        "other": 0.375
+      },
+      "lambada_acc": 0.1042,
+      "lambada_correct": 10,
+      "index": {
+        "wikitext_norm": 57.16,
+        "tinystories_norm": 60.6,
+        "blimp_norm": 66.67,
+        "lambada_norm": 27.78,
+        "composite_0_100": 53.05
+      },
+      "reg_obj": 56.1625,
+      "build_sec": 7.52,
+      "eval_sec": 11.26
+    },
+    {
+      "name": "r2_rare_gain_4.0",
+      "hp_over": {
+        "prior_fix_on": 1,
+        "lex_fix_on": 1,
+        "l45_state_on": 1,
+        "self_rep_pen": 2.5,
+        "common_boost": 0.35,
+        "rare_on": 1,
+        "rare_gain": 4.0
+      },
+      "info": {
+        "NFW": 302,
+        "NI": 80,
+        "NC": 28,
+        "dims": 1022,
+        "mlp0": 179
+      },
+      "wikitext_bpb": 2.5369,
+      "tinystories_bpb": 2.0801,
+      "blimp_acc": 0.6679,
+      "blimp_correct": 179,
+      "blimp_categories": {
+        "det_noun": 0.75,
+        "subj_verb": 0.792,
+        "anaphor": 0.722,
+        "npi": 0.964,
+        "participle": 0.875,
+        "existential": 0.45,
+        "wh_island": 0.617,
+        "arg_struct": 0.519,
+        "other": 0.375
+      },
+      "lambada_acc": 0.1354,
+      "lambada_correct": 13,
+      "index": {
+        "wikitext_norm": 57.07,
+        "tinystories_norm": 60.63,
+        "blimp_norm": 65.22,
+        "lambada_norm": 36.11,
+        "composite_0_100": 54.76
+      },
+      "reg_obj": 57.0315,
+      "build_sec": 7.18,
+      "eval_sec": 11.54
+    },
+    {
+      "name": "r2_rare_gain_8.0",
+      "hp_over": {
+        "prior_fix_on": 1,
+        "lex_fix_on": 1,
+        "l45_state_on": 1,
+        "self_rep_pen": 2.5,
+        "common_boost": 0.35,
+        "rare_on": 1,
+        "rare_gain": 8.0
+      },
+      "info": {
+        "NFW": 302,
+        "NI": 80,
+        "NC": 28,
+        "dims": 1022,
+        "mlp0": 179
+      },
+      "wikitext_bpb": 2.5414,
+      "tinystories_bpb": 2.0806,
+      "blimp_acc": 0.6642,
+      "blimp_correct": 178,
+      "blimp_categories": {
+        "det_noun": 0.75,
+        "subj_verb": 0.792,
+        "anaphor": 0.722,
+        "npi": 0.964,
+        "participle": 0.875,
+        "existential": 0.45,
+        "wh_island": 0.6,
+        "arg_struct": 0.5,
+        "other": 0.5
+      },
+      "lambada_acc": 0.1354,
+      "lambada_correct": 13,
+      "index": {
+        "wikitext_norm": 56.89,
+        "tinystories_norm": 60.62,
+        "blimp_norm": 63.77,
+        "lambada_norm": 36.11,
+        "composite_0_100": 54.35
+      },
+      "reg_obj": 56.612,
+      "build_sec": 7.06,
+      "eval_sec": 11.17
+    },
+    {
+      "name": "r2_rare_gain_12.0",
+      "hp_over": {
+        "prior_fix_on": 1,
+        "lex_fix_on": 1,
+        "l45_state_on": 1,
+        "self_rep_pen": 2.5,
+        "common_boost": 0.35,
+        "rare_on": 1,
+        "rare_gain": 12.0
+      },
+      "info": {
+        "NFW": 302,
+        "NI": 80,
+        "NC": 28,
+        "dims": 1022,
+        "mlp0": 179
+      },
+      "wikitext_bpb": 2.549,
+      "tinystories_bpb": 2.0828,
+      "blimp_acc": 0.6567,
+      "blimp_correct": 176,
+      "blimp_categories": {
+        "det_noun": 0.75,
+        "subj_verb": 0.792,
+        "anaphor": 0.722,
+        "npi": 0.964,
+        "participle": 0.875,
+        "existential": 0.45,
+        "wh_island": 0.567,
+        "arg_struct": 0.519,
+        "other": 0.375
+      },
+      "lambada_acc": 0.1354,
+      "lambada_correct": 13,
+      "index": {
+        "wikitext_norm": 56.6,
+        "tinystories_norm": 60.55,
+        "blimp_norm": 60.87,
+        "lambada_norm": 36.11,
+        "composite_0_100": 53.53
+      },
+      "reg_obj": 55.779,
+      "build_sec": 7.06,
+      "eval_sec": 11.64
+    },
+    {
+      "name": "r2_cls_ind_gain_0.0",
+      "hp_over": {
+        "prior_fix_on": 1,
+        "lex_fix_on": 1,
+        "l45_state_on": 1,
+        "self_rep_pen": 2.5,
+        "common_boost": 0.35,
+        "rare_on": 1,
+        "cls_ind_gain": 0.0
+      },
+      "info": {
+        "NFW": 302,
+        "NI": 80,
+        "NC": 28,
+        "dims": 1022,
+        "mlp0": 179
+      },
+      "wikitext_bpb": 2.5252,
+      "tinystories_bpb": 2.0687,
+      "blimp_acc": 0.6716,
+      "blimp_correct": 180,
+      "blimp_categories": {
+        "det_noun": 0.75,
+        "subj_verb": 0.792,
+        "anaphor": 0.722,
+        "npi": 0.964,
+        "participle": 0.875,
+        "existential": 0.45,
+        "wh_island": 0.633,
+        "arg_struct": 0.519,
+        "other": 0.375
+      },
+      "lambada_acc": 0.1042,
+      "lambada_correct": 10,
+      "index": {
+        "wikitext_norm": 57.52,
+        "tinystories_norm": 60.95,
+        "blimp_norm": 66.67,
+        "lambada_norm": 27.78,
+        "composite_0_100": 53.23
+      },
+      "reg_obj": 56.3755,
+      "build_sec": 7.21,
+      "eval_sec": 11.09
+    },
+    {
+      "name": "r2_cls_ind_gain_2.5",
+      "hp_over": {
+        "prior_fix_on": 1,
+        "lex_fix_on": 1,
+        "l45_state_on": 1,
+        "self_rep_pen": 2.5,
+        "common_boost": 0.35,
+        "rare_on": 1,
+        "cls_ind_gain": 2.5
+      },
+      "info": {
+        "NFW": 302,
+        "NI": 80,
+        "NC": 28,
+        "dims": 1022,
+        "mlp0": 179
+      },
+      "wikitext_bpb": 2.5326,
+      "tinystories_bpb": 2.0736,
+      "blimp_acc": 0.6679,
+      "blimp_correct": 179,
+      "blimp_categories": {
+        "det_noun": 0.75,
+        "subj_verb": 0.792,
+        "anaphor": 0.722,
+        "npi": 0.964,
+        "participle": 0.875,
+        "existential": 0.45,
+        "wh_island": 0.6,
+        "arg_struct": 0.538,
+        "other": 0.375
+      },
+      "lambada_acc": 0.125,
+      "lambada_correct": 12,
+      "index": {
+        "wikitext_norm": 57.23,
+        "tinystories_norm": 60.81,
+        "blimp_norm": 65.22,
+        "lambada_norm": 33.33,
+        "composite_0_100": 54.15
+      },
+      "reg_obj": 56.7165,
+      "build_sec": 7.14,
+      "eval_sec": 11.27
+    },
+    {
+      "name": "r2_cls_ind_gain_5.0",
+      "hp_over": {
+        "prior_fix_on": 1,
+        "lex_fix_on": 1,
+        "l45_state_on": 1,
+        "self_rep_pen": 2.5,
+        "common_boost": 0.35,
+        "rare_on": 1,
+        "cls_ind_gain": 5.0
+      },
+      "info": {
+        "NFW": 302,
+        "NI": 80,
+        "NC": 28,
+        "dims": 1022,
+        "mlp0": 179
+      },
+      "wikitext_bpb": 2.5437,
+      "tinystories_bpb": 2.0865,
+      "blimp_acc": 0.6642,
+      "blimp_correct": 178,
+      "blimp_categories": {
+        "det_noun": 0.75,
+        "subj_verb": 0.792,
+        "anaphor": 0.722,
+        "npi": 0.964,
+        "participle": 0.875,
+        "existential": 0.45,
+        "wh_island": 0.6,
+        "arg_struct": 0.519,
+        "other": 0.375
+      },
+      "lambada_acc": 0.1458,
+      "lambada_correct": 14,
+      "index": {
+        "wikitext_norm": 56.8,
+        "tinystories_norm": 60.45,
+        "blimp_norm": 63.77,
+        "lambada_norm": 38.89,
+        "composite_0_100": 54.98
+      },
+      "reg_obj": 56.951,
+      "build_sec": 7.14,
+      "eval_sec": 11.41
+    },
+    {
+      "name": "r2_dom_gain_0.0",
+      "hp_over": {
+        "prior_fix_on": 1,
+        "lex_fix_on": 1,
+        "l45_state_on": 1,
+        "self_rep_pen": 2.5,
+        "common_boost": 0.35,
+        "rare_on": 1,
+        "dom_gain": 0.0
+      },
+      "info": {
+        "NFW": 302,
+        "NI": 80,
+        "NC": 28,
+        "dims": 1022,
+        "mlp0": 179
+      },
+      "wikitext_bpb": 2.529,
+      "tinystories_bpb": 2.0833,
+      "blimp_acc": 0.6679,
+      "blimp_correct": 179,
+      "blimp_categories": {
+        "det_noun": 0.75,
+        "subj_verb": 0.792,
+        "anaphor": 0.722,
+        "npi": 0.964,
+        "participle": 0.875,
+        "existential": 0.45,
+        "wh_island": 0.6,
+        "arg_struct": 0.538,
+        "other": 0.375
+      },
+      "lambada_acc": 0.1354,
+      "lambada_correct": 13,
+      "index": {
+        "wikitext_norm": 57.37,
+        "tinystories_norm": 60.54,
+        "blimp_norm": 65.22,
+        "lambada_norm": 36.11,
+        "composite_0_100": 54.81
+      },
+      "reg_obj": 57.0945,
+      "build_sec": 7.34,
+      "eval_sec": 11.24
+    },
+    {
+      "name": "r2_dom_gain_0.6",
+      "hp_over": {
+        "prior_fix_on": 1,
+        "lex_fix_on": 1,
+        "l45_state_on": 1,
+        "self_rep_pen": 2.5,
+        "common_boost": 0.35,
+        "rare_on": 1,
+        "dom_gain": 0.6
+      },
+      "info": {
+        "NFW": 302,
+        "NI": 80,
+        "NC": 28,
+        "dims": 1022,
+        "mlp0": 179
+      },
+      "wikitext_bpb": 2.5339,
+      "tinystories_bpb": 2.0797,
+      "blimp_acc": 0.6679,
+      "blimp_correct": 179,
+      "blimp_categories": {
+        "det_noun": 0.75,
+        "subj_verb": 0.792,
+        "anaphor": 0.722,
+        "npi": 0.964,
+        "participle": 0.875,
+        "existential": 0.45,
+        "wh_island": 0.6,
+        "arg_struct": 0.538,
+        "other": 0.375
+      },
+      "lambada_acc": 0.1354,
+      "lambada_correct": 13,
+      "index": {
+        "wikitext_norm": 57.19,
+        "tinystories_norm": 60.64,
+        "blimp_norm": 65.22,
+        "lambada_norm": 36.11,
+        "composite_0_100": 54.79
+      },
+      "reg_obj": 57.0705,
+      "build_sec": 7.13,
+      "eval_sec": 11.27
+    },
+    {
+      "name": "r2_dom_gain_1.1",
+      "hp_over": {
+        "prior_fix_on": 1,
+        "lex_fix_on": 1,
+        "l45_state_on": 1,
+        "self_rep_pen": 2.5,
+        "common_boost": 0.35,
+        "rare_on": 1,
+        "dom_gain": 1.1
+      },
+      "info": {
+        "NFW": 302,
+        "NI": 80,
+        "NC": 28,
+        "dims": 1022,
+        "mlp0": 179
+      },
+      "wikitext_bpb": 2.5428,
+      "tinystories_bpb": 2.0812,
+      "blimp_acc": 0.6679,
+      "blimp_correct": 179,
+      "blimp_categories": {
+        "det_noun": 0.75,
+        "subj_verb": 0.792,
+        "anaphor": 0.722,
+        "npi": 0.964,
+        "participle": 0.875,
+        "existential": 0.45,
+        "wh_island": 0.6,
+        "arg_struct": 0.538,
+        "other": 0.375
+      },
+      "lambada_acc": 0.1354,
+      "lambada_correct": 13,
+      "index": {
+        "wikitext_norm": 56.84,
+        "tinystories_norm": 60.6,
+        "blimp_norm": 65.22,
+        "lambada_norm": 36.11,
+        "composite_0_100": 54.69
+      },
+      "reg_obj": 56.9535,
+      "build_sec": 7.1,
+      "eval_sec": 11.41
+    },
+    {
+      "name": "r2_bigram_gain_0.0",
+      "hp_over": {
+        "prior_fix_on": 1,
+        "lex_fix_on": 1,
+        "l45_state_on": 1,
+        "self_rep_pen": 2.5,
+        "common_boost": 0.35,
+        "rare_on": 1,
+        "dom_gain": 0.0,
+        "bigram_gain": 0.0
+      },
+      "info": {
+        "NFW": 302,
+        "NI": 80,
+        "NC": 28,
+        "dims": 1022,
+        "mlp0": 179
+      },
+      "wikitext_bpb": 2.5403,
+      "tinystories_bpb": 2.0939,
+      "blimp_acc": 0.6679,
+      "blimp_correct": 179,
+      "blimp_categories": {
+        "det_noun": 0.75,
+        "subj_verb": 0.792,
+        "anaphor": 0.722,
+        "npi": 0.964,
+        "participle": 0.875,
+        "existential": 0.45,
+        "wh_island": 0.6,
+        "arg_struct": 0.538,
+        "other": 0.375
+      },
+      "lambada_acc": 0.1354,
+      "lambada_correct": 13,
+      "index": {
+        "wikitext_norm": 56.93,
+        "tinystories_norm": 60.25,
+        "blimp_norm": 65.22,
+        "lambada_norm": 36.11,
+        "composite_0_100": 54.63
+      },
+      "reg_obj": 56.8755,
+      "build_sec": 6.99,
+      "eval_sec": 11.82
+    },
+    {
+      "name": "r2_bigram_gain_0.7",
+      "hp_over": {
+        "prior_fix_on": 1,
+        "lex_fix_on": 1,
+        "l45_state_on": 1,
+        "self_rep_pen": 2.5,
+        "common_boost": 0.35,
+        "rare_on": 1,
+        "dom_gain": 0.0,
+        "bigram_gain": 0.7
+      },
+      "info": {
+        "NFW": 302,
+        "NI": 80,
+        "NC": 28,
+        "dims": 1022,
+        "mlp0": 179
+      },
+      "wikitext_bpb": 2.5318,
+      "tinystories_bpb": 2.0857,
+      "blimp_acc": 0.6679,
+      "blimp_correct": 179,
+      "blimp_categories": {
+        "det_noun": 0.75,
+        "subj_verb": 0.792,
+        "anaphor": 0.722,
+        "npi": 0.964,
+        "participle": 0.875,
+        "existential": 0.45,
+        "wh_island": 0.6,
+        "arg_struct": 0.538,
+        "other": 0.375
+      },
+      "lambada_acc": 0.1354,
+      "lambada_correct": 13,
+      "index": {
+        "wikitext_norm": 57.26,
+        "tinystories_norm": 60.47,
+        "blimp_norm": 65.22,
+        "lambada_norm": 36.11,
+        "composite_0_100": 54.77
+      },
+      "reg_obj": 57.0405,
+      "build_sec": 7.17,
+      "eval_sec": 11.17
+    },
+    {
+      "name": "r2_bigram_gain_1.2",
+      "hp_over": {
+        "prior_fix_on": 1,
+        "lex_fix_on": 1,
+        "l45_state_on": 1,
+        "self_rep_pen": 2.5,
+        "common_boost": 0.35,
+        "rare_on": 1,
+        "dom_gain": 0.0,
+        "bigram_gain": 1.2
+      },
+      "info": {
+        "NFW": 302,
+        "NI": 80,
+        "NC": 28,
+        "dims": 1022,
+        "mlp0": 179
+      },
+      "wikitext_bpb": 2.5275,
+      "tinystories_bpb": 2.0822,
+      "blimp_acc": 0.6679,
+      "blimp_correct": 179,
+      "blimp_categories": {
+        "det_noun": 0.75,
+        "subj_verb": 0.792,
+        "anaphor": 0.722,
+        "npi": 0.964,
+        "participle": 0.875,
+        "existential": 0.45,
+        "wh_island": 0.6,
+        "arg_struct": 0.538,
+        "other": 0.375
+      },
+      "lambada_acc": 0.1354,
+      "lambada_correct": 13,
+      "index": {
+        "wikitext_norm": 57.43,
+        "tinystories_norm": 60.57,
+        "blimp_norm": 65.22,
+        "lambada_norm": 36.11,
+        "composite_0_100": 54.83
+      },
+      "reg_obj": 57.1215,
+      "build_sec": 7.05,
+      "eval_sec": 11.6
+    },
+    {
+      "name": "r2_blimp_gain_0.6",
+      "hp_over": {
+        "prior_fix_on": 1,
+        "lex_fix_on": 1,
+        "l45_state_on": 1,
+        "self_rep_pen": 2.5,
+        "common_boost": 0.35,
+        "rare_on": 1,
+        "dom_gain": 0.0,
+        "blimp_gain": 0.6
+      },
+      "info": {
+        "NFW": 302,
+        "NI": 80,
+        "NC": 28,
+        "dims": 1022,
+        "mlp0": 179
+      },
+      "wikitext_bpb": 2.5207,
+      "tinystories_bpb": 2.0832,
+      "blimp_acc": 0.6754,
+      "blimp_correct": 181,
+      "blimp_categories": {
+        "det_noun": 0.75,
+        "subj_verb": 0.792,
+        "anaphor": 0.75,
+        "npi": 0.964,
+        "participle": 0.875,
+        "existential": 0.45,
+        "wh_island": 0.617,
+        "arg_struct": 0.519,
+        "other": 0.5
+      },
+      "lambada_acc": 0.1354,
+      "lambada_correct": 13,
+      "index": {
+        "wikitext_norm": 57.7,
+        "tinystories_norm": 60.54,
+        "blimp_norm": 68.12,
+        "lambada_norm": 36.11,
+        "composite_0_100": 55.62
+      },
+      "reg_obj": 57.9185,
+      "build_sec": 7.15,
+      "eval_sec": 11.34
+    },
+    {
+      "name": "r2_blimp_gain_1.8",
+      "hp_over": {
+        "prior_fix_on": 1,
+        "lex_fix_on": 1,
+        "l45_state_on": 1,
+        "self_rep_pen": 2.5,
+        "common_boost": 0.35,
+        "rare_on": 1,
+        "dom_gain": 0.0,
+        "blimp_gain": 1.8
+      },
+      "info": {
+        "NFW": 302,
+        "NI": 80,
+        "NC": 28,
+        "dims": 1022,
+        "mlp0": 179
+      },
+      "wikitext_bpb": 2.5437,
+      "tinystories_bpb": 2.0911,
+      "blimp_acc": 0.6567,
+      "blimp_correct": 176,
+      "blimp_categories": {
+        "det_noun": 0.75,
+        "subj_verb": 0.792,
+        "anaphor": 0.722,
+        "npi": 0.964,
+        "participle": 0.875,
+        "existential": 0.45,
+        "wh_island": 0.567,
+        "arg_struct": 0.519,
+        "other": 0.375
+      },
+      "lambada_acc": 0.1146,
+      "lambada_correct": 11,
+      "index": {
+        "wikitext_norm": 56.81,
+        "tinystories_norm": 60.32,
+        "blimp_norm": 60.87,
+        "lambada_norm": 30.56,
+        "composite_0_100": 52.14
+      },
+      "reg_obj": 54.9405,
+      "build_sec": 7.1,
+      "eval_sec": 11.41
+    },
+    {
+      "name": "r2_subj_num_gain_0.8",
+      "hp_over": {
+        "prior_fix_on": 1,
+        "lex_fix_on": 1,
+        "l45_state_on": 1,
+        "self_rep_pen": 2.5,
+        "common_boost": 0.35,
+        "rare_on": 1,
+        "dom_gain": 0.0,
+        "blimp_gain": 0.6,
+        "subj_num_gain": 0.8
+      },
+      "info": {
+        "NFW": 302,
+        "NI": 80,
+        "NC": 28,
+        "dims": 1022,
+        "mlp0": 179
+      },
+      "wikitext_bpb": 2.5133,
+      "tinystories_bpb": 2.0759,
+      "blimp_acc": 0.6754,
+      "blimp_correct": 181,
+      "blimp_categories": {
+        "det_noun": 0.75,
+        "subj_verb": 0.792,
+        "anaphor": 0.75,
+        "npi": 0.964,
+        "participle": 0.875,
+        "existential": 0.45,
+        "wh_island": 0.617,
+        "arg_struct": 0.538,
+        "other": 0.375
+      },
+      "lambada_acc": 0.1354,
+      "lambada_correct": 13,
+      "index": {
+        "wikitext_norm": 57.99,
+        "tinystories_norm": 60.75,
+        "blimp_norm": 68.12,
+        "lambada_norm": 36.11,
+        "composite_0_100": 55.74
+      },
+      "reg_obj": 58.0685,
+      "build_sec": 7.05,
+      "eval_sec": 12.08
+    },
+    {
+      "name": "r2_subj_num_gain_2.2",
+      "hp_over": {
+        "prior_fix_on": 1,
+        "lex_fix_on": 1,
+        "l45_state_on": 1,
+        "self_rep_pen": 2.5,
+        "common_boost": 0.35,
+        "rare_on": 1,
+        "dom_gain": 0.0,
+        "blimp_gain": 0.6,
+        "subj_num_gain": 2.2
+      },
+      "info": {
+        "NFW": 302,
+        "NI": 80,
+        "NC": 28,
+        "dims": 1022,
+        "mlp0": 179
+      },
+      "wikitext_bpb": 2.5339,
+      "tinystories_bpb": 2.097,
+      "blimp_acc": 0.6754,
+      "blimp_correct": 181,
+      "blimp_categories": {
+        "det_noun": 0.75,
+        "subj_verb": 0.792,
+        "anaphor": 0.75,
+        "npi": 0.964,
+        "participle": 0.875,
+        "existential": 0.5,
+        "wh_island": 0.583,
+        "arg_struct": 0.538,
+        "other": 0.5
+      },
+      "lambada_acc": 0.1354,
+      "lambada_correct": 13,
+      "index": {
+        "wikitext_norm": 57.18,
+        "tinystories_norm": 60.16,
+        "blimp_norm": 68.12,
+        "lambada_norm": 36.11,
+        "composite_0_100": 55.39
+      },
+      "reg_obj": 57.6485,
+      "build_sec": 8.62,
+      "eval_sec": 14.13
+    },
+    {
+      "name": "r2_copy_kappa_0.15",
+      "hp_over": {
+        "prior_fix_on": 1,
+        "lex_fix_on": 1,
+        "l45_state_on": 1,
+        "self_rep_pen": 2.5,
+        "common_boost": 0.35,
+        "rare_on": 1,
+        "dom_gain": 0.0,
+        "blimp_gain": 0.6,
+        "subj_num_gain": 0.8,
+        "copy_kappa": 0.15
+      },
+      "info": {
+        "NFW": 302,
+        "NI": 80,
+        "NC": 28,
+        "dims": 1022,
+        "mlp0": 179
+      },
+      "wikitext_bpb": 2.5118,
+      "tinystories_bpb": 2.0649,
+      "blimp_acc": 0.6754,
+      "blimp_correct": 181,
+      "blimp_categories": {
+        "det_noun": 0.75,
+        "subj_verb": 0.792,
+        "anaphor": 0.75,
+        "npi": 0.964,
+        "participle": 0.875,
+        "existential": 0.45,
+        "wh_island": 0.617,
+        "arg_struct": 0.538,
+        "other": 0.375
+      },
+      "lambada_acc": 0.1458,
+      "lambada_correct": 14,
+      "index": {
+        "wikitext_norm": 58.04,
+        "tinystories_norm": 61.06,
+        "blimp_norm": 68.12,
+        "lambada_norm": 38.89,
+        "composite_0_100": 56.53
+      },
+      "reg_obj": 58.5935,
+      "build_sec": 7.21,
+      "eval_sec": 11.66
+    },
+    {
+      "name": "r2_copy_kappa_0.3",
+      "hp_over": {
+        "prior_fix_on": 1,
+        "lex_fix_on": 1,
+        "l45_state_on": 1,
+        "self_rep_pen": 2.5,
+        "common_boost": 0.35,
+        "rare_on": 1,
+        "dom_gain": 0.0,
+        "blimp_gain": 0.6,
+        "subj_num_gain": 0.8,
+        "copy_kappa": 0.3
+      },
+      "info": {
+        "NFW": 302,
+        "NI": 80,
+        "NC": 28,
+        "dims": 1022,
+        "mlp0": 179
+      },
+      "wikitext_bpb": 2.5143,
+      "tinystories_bpb": 2.0582,
+      "blimp_acc": 0.6716,
+      "blimp_correct": 180,
+      "blimp_categories": {
+        "det_noun": 0.75,
+        "subj_verb": 0.792,
+        "anaphor": 0.75,
+        "npi": 0.964,
+        "participle": 0.875,
+        "existential": 0.45,
+        "wh_island": 0.617,
+        "arg_struct": 0.519,
+        "other": 0.375
+      },
+      "lambada_acc": 0.1458,
+      "lambada_correct": 14,
+      "index": {
+        "wikitext_norm": 57.95,
+        "tinystories_norm": 61.24,
+        "blimp_norm": 66.67,
+        "lambada_norm": 38.89,
+        "composite_0_100": 56.19
+      },
+      "reg_obj": 58.258,
+      "build_sec": 7.31,
+      "eval_sec": 11.37
+    }
+  ],
+  "heldout": {
+    "candidate_sha256": "7f9de71060bf9d664adc788c2271d808991c88c23421b29f2a8ec52da9d17737",
+    "architecture_sha256": "05b87f6db21da8ef82f676ff6cfad47009d4737b0fb2268eb5734a7bb874f216",
+    "reference_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+    "reference_sha256": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696",
+    "sample_sha256": "165ea0d5bf4beb79d9f35079f5ec0037521dd839897a773d34d250def0e83339",
+    "device": "cuda",
+    "batch_size": 4,
+    "results": {
+      "zero": {
+        "wikitext": {
+          "bits_per_byte": 4.107058828133206,
+          "texts": 32
+        },
+        "tinystories": {
+          "bits_per_byte": 4.410760890702763,
+          "texts": 32
+        },
+        "blimp": {
+          "accuracy": 0.0708955223880597,
+          "correct": 19,
+          "pairs": 268,
+          "groups": 67
+        },
+        "lambada": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "items": 64
+        }
+      },
+      "candidate": {
+        "wikitext": {
+          "bits_per_byte": 2.4083478665574307,
+          "texts": 32
+        },
+        "tinystories": {
+          "bits_per_byte": 2.098518587290181,
+          "texts": 32
+        },
+        "blimp": {
+          "accuracy": 0.6753731343283582,
+          "correct": 181,
+          "pairs": 268,
+          "groups": 67
+        },
+        "lambada": {
+          "accuracy": 0.09375,
+          "correct": 6,
+          "items": 64
+        }
+      },
+      "reference": {
+        "wikitext": {
+          "bits_per_byte": 1.3777923697665073,
+          "texts": 32
+        },
+        "tinystories": {
+          "bits_per_byte": 0.7399178134005922,
+          "texts": 32
+        },
+        "blimp": {
+          "accuracy": 0.7574626865671642,
+          "correct": 203,
+          "pairs": 268,
+          "groups": 67
+        },
+        "lambada": {
+          "accuracy": 0.359375,
+          "correct": 23,
+          "items": 64
+        }
+      }
+    }
+  },
+  "heldout_index": {
+    "wikitext_norm": 62.24,
+    "tinystories_norm": 62.99,
+    "blimp_norm": 68.12,
+    "lambada_norm": 26.09,
+    "composite_0_100": 54.86
+  }
+}

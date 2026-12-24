@@ -1,0 +1,12 @@
+{
+  "prior_fix_on": 1,
+  "lex_fix_on": 1,
+  "l45_state_on": 1,
+  "self_rep_pen": 2.5,
+  "common_boost": 0.35,
+  "rare_on": 1,
+  "dom_gain": 0.0,
+  "blimp_gain": 0.6,
+  "subj_num_gain": 0.8,
+  "copy_kappa": 0.15
+}
