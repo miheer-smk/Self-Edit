@@ -1,131 +1,101 @@
-# Proposed Architecture: Multi-Agent Evolutionary Weight Engineering (SEWE)
+# Proposed Architecture: Specialist-Decomposed Evolutionary Weight Engineering (SEWE)
 
-*Status: Proposal + Phase-1 Intermediate Results (Dec 23, 2026) · Target repo: `miheer-smk/Self-Edit`*
+*Status: Architecture Proposal + Phase-1 Prototype & Intermediate Results (Dec 24, 2026) · Target repo: `miheer-smk/Self-Edit`*
 
-This document proposes a unified **Specialist-Decomposed Evolutionary Weight Engineering (SEWE)** architecture that bridges our two core tracks:
+This document proposes a unified **Specialist-Decomposed Evolutionary Weight Engineering (SEWE)** architecture spanning our two research tracks:
 - **Track A (`evals/weightbench/` — From-Zero `WRITE`):** Compiling full model weights from scratch with zero training data and zero gradients.
 - **Track B (`weight_lab/` & `self-edit/` — Surgical `FIX` & Clean-Model Improvement):** Diagnosing, repairing, and improving pretrained 4B–27B+ models without gradient descent and without hidden regressions.
 
----
-
-## 1. Motivation from Intermediate Results (Why Single-Shot Agents Fail)
-
-Our overnight experiments ([`results/overnight-2026-12-22/SUMMARY.md`](../results/overnight-2026-12-22/SUMMARY.md)) exposed two concrete failure modes of single-agent, one-shot weight editing:
-
-1. **Multi-Objective Interference in From-Zero Weight Construction:**
-   - Single-agent frontier runs on `Qwen3.5-0.8B` hit orthogonal ceilings: Claude Opus 5.5 (`44.50`) led language modeling and grammar (`58.6%` BLiMP) but stalled on copying (`5/64` LAMBADA), while Gemini 4 Neon (`42.11`) doubled LAMBADA (`10/64`) at the cost of fluency.
-   - Even a **1-generation prototype** of specialist decomposition + regularized dev tournament ([`multi_agent_v4.py`](../evals/weightbench/multi_agent_v4.py), [`evolve_tournament.py`](../evals/weightbench/evolve_tournament.py)) jumped blind held-out composite from **`44.50` → `54.86` (`+10.36`)**, beating Opus 5.5 on all four sub-benchmarks simultaneously (`BLiMP 157 → 181/268`, closing 52% of the remaining gap to pretrained `Qwen3.5-0.8B`).
-2. **Unverified One-Shot Edits Break Clean Pretrained Models:**
-   - On `Qwen3-4B` and `Qwen3-8B`, both models achieved **100% (`4/4`) blind layer localization** without clean reference weights, and `Qwen3-8B` achieved **full blind end-to-end recovery** on a hidden `10×` Layer 18 fault (`8.995 → 0.00152` L2 error).
-   - However, without an iterative verify-and-rollback loop: (a) `Qwen3-8B` false-positived on healthy Layer 35 in the NULL control, (b) both 4B and 8B failed to compute the inverse scale (`0.05`) for sparse column spikes, (c) `Qwen3-4B` recklessly SVD-compressed 8 layers at once (`-2` GPQA, `-1` GSM8K), and (d) norm-matched random noise produced flat `7/20 → 7/20` GPQA accuracy while hiding `+1 gain / −1 regression` (`10%` churn) on both models.
-
-**Core Architectural Thesis:** Reliable gradient-free weight engineering requires replacing *one-shot prompting* with a **closed-loop evolutionary multi-agent system** combining (1) disjoint subspace/primitive ownership across specialist agents, (2) reversible transactional sandboxing with null-space preservation, (3) quality-diversity archive search (`AlphaEvolve`/`ShinkaEvolve`-style), and (4) strict Paper 1 paired `+gain / −regression` verification gates.
+> **Important Status Distinction (Built vs. Proposed):** Phase 1 in this PR implements the **foundational building blocks** (modular compiler `multi_agent_v4.py`, 6-config + greedy coordinate-ascent driver `evolve_tournament.py`, atomic `WeightTransaction` sandbox, editing primitives, and paired-flip auditing). The full multi-generation evolutionary system below (Quality-Diversity archive, novelty filter, automated coordinator/proposer/critic agents, and dev-gated iterative Track B loop) is **proposed for Phase 2** and has **not yet been built or benchmarked at equal compute budget**.
 
 ---
 
-## 2. System Architecture
+## 1. Motivation & Honest Phase-1 Intermediate Results
+
+Our Phase-1 experiments ([`results/overnight-2026-12-22/SUMMARY.md`](../results/overnight-2026-12-22/SUMMARY.md)) established both a promising signal and clear methodological boundaries:
+
+1. **Track A (`Qwen3.5-0.8B` Local WeightBench):**
+   - Starting from our prior Claude Opus 5.5 compiler (`44.50` local held-out composite), two specialist agents plus 37 greedy dev-split evaluations raised our **local project composite** from **`44.50` → `54.86` (`+10.36`)** in one held-out run—driven overwhelmingly by **BLiMP** (`157/268 → 181/268`, `+8.70` of the `+10.36` points, largely from Layer 4–5 GatedDeltaNet syntactic state circuits).
+   - **What is NOT yet proven:** Round-1 crossover actually *lost* to Agent 2 alone (`reg=53.50` vs. `56.03`), and no single agent was given the same warm start and 37-eval budget. Therefore, **whether multi-agent decomposition itself caused the gain remains untested** until Phase 2's equal-budget ablation.
+2. **Track B (`Qwen3-4B` & `Qwen3-8B` Pretrained Editing):**
+   - **Clean-model editing showed no net benefit:** Across 4 edit arms on `n=20` GPQA-Lite + `n=20` GSM8K-Lite, net item changes were `−1, −1, 0, −3` on 4B and `0, 0, 0, −1` on 8B (`4B` self-edit proposed 8 layers, truncated to 4 by harness). All 14 weight transactions rolled back bit-for-bit (`WeightTransaction`).
+   - **Blind self-repair is not yet established:** Our Phase-1 repair run had two confounds caught in review: (a) the prompt leaked `"0.1"` and `"1.0"` as example factors, and (b) 3 of 4 localizations (including 8B's Layer 18 recovery) used `clean_self_copy_fallback` (a restored clean copy of the model), not the corrupted model itself. Both bugs are now fixed in `weight_lab/open_self_edit.py` (protocol `V2`) for Phase 2 reruns.
+   - **Prior art alignment:** *Language Models Can Rewrite Their Own Weights* (`arXiv:2611.21885`) already tests closed-loop practice-problem verification and multi-session self-rewriting (succeeding at 27B, failing at 2B/4B/9B). Our proposed contribution builds *on top* of `2611.21885` by adding **disjoint specialist decomposition**, **preservation-subspace constraints**, and **strict Paper 1 paired-flip + equal-norm random controls** to test whether structured multi-agent scaffolding lowers the emergence threshold below 27B.
+
+---
+
+## 2. Proposed System Architecture (Built vs. Proposed Status)
 
 ```text
-                       ┌───────────────────────────────────────────────┐
-                       │   Coordinator & Subspace / Budget Allocator   │
-                       │  • Disjoint layer/dim slots (Track A: WRITE)  │
-                       │  • Norm caps & NULL-control gate (Track B)    │
-                       └───────────────────────┬───────────────────────┘
-                                               │ Failure traces + Elite parents
-              ┌────────────────────────────────┼────────────────────────────────┐
-              ▼                                ▼                                ▼
-┌───────────────────────────┐    ┌───────────────────────────┐    ┌───────────────────────────┐
-│   Specialist Proposer A   │    │   Specialist Proposer B   │    │ Critic / Ablation Agent   │
-│ • Track A: Copying/LAMB   │    │ • Track A: LM & BLiMP     │    │ • Prunes non-paying dims  │
-│ • Track B: AlphaEdit Null │    │ • Track B: LASER / Sparse │    │ • Checks NULL abstention  │
-└─────────────┬─────────────┘    └─────────────┬─────────────┘    └─────────────┬─────────────┘
-              └────────────────────────────────┼────────────────────────────────┘
-                                               ▼
-                       ┌───────────────────────────────────────────────┐
-                       │   Crossover Synthesizer & Novelty Filter      │
-                       │  • Merges non-colliding diffs/circuits        │
-                       │  • Rejects duplicate or out-of-budget edits   │
-                       └───────────────────────┬───────────────────────┘
-                                               ▼
-                       ┌───────────────────────────────────────────────┐
-                       │   Atomic WeightTransaction Sandbox (GPU)      │
-                       │  • Exact SHA-256 snapshot & instant rollback  │
-                       │  • AlphaEdit null-space projection P=I-K0K0+  │
-                       │  • Fast dev scoring + Paired-Flip Diff Audit  │
-                       └───────────────────────┬───────────────────────┘
-                                               │ Accept only if:
-                                               │ (1) Dev objective ↑
-                                               │ (2) Beats norm-matched random
-                                               │ (3) Zero / bounded regressions
-                                               ▼
-                       ┌───────────────────────────────────────────────┐
-                       │    Quality-Diversity Archive (MAP-Elites)     │
-                       │  • Stores Pareto elites across capability     │
-                       │    niches & edit-norm buckets                 │
-                       │  • Feeds next generation's parent sampling    │
-                       └───────────────────────┬───────────────────────┘
-                                               │ End of sprint (ONCE ONLY)
-                                               ▼
-                       ┌───────────────────────────────────────────────┐
-                       │     Blind Held-Out Verification Gate          │
-                       │  • Track A: evaluate.py (unseen WT/TS/BL/LM)  │
-                       │  • Track B: held-out evals/ + locality suite  │
-                       └───────────────────────────────────────────────┘
+                       ┌───────────────────────────────────────────────────────┐
+                       │  [PROPOSED] Coordinator & Subspace/Budget Allocator   │
+                       │  • Disjoint layer/dim contracts (Track A: WRITE)      │
+                       │  • Norm caps & NULL-control policy (Track B)          │
+                       └───────────────────────────┬───────────────────────────┘
+                                                   │ Failure traces + Elite parents
+                  ┌────────────────────────────────┼────────────────────────────────┐
+                  ▼                                ▼                                ▼
+┌─────────────────────────────────┐  ┌─────────────────────────────────┐  ┌─────────────────────────────────┐
+│ [PROPOSED] Specialist A         │  │ [PROPOSED] Specialist B         │  │ [PROPOSED] Critic / Ablator     │
+│ • Track A: Copying / LAMBADA    │  │ • Track A: LM & BLiMP State     │  │ • Ablates non-paying circuits   │
+│ • Track B: Null-Space Steering  │  │ • Track B: Tuned LASER / Sparse │  │ • Enforces NULL clean abstention│
+└─────────────────┬───────────────┘  └─────────────────┬───────────────┘  └─────────────────┬───────────────┘
+                  └────────────────────────────────────┼────────────────────────────────────┘
+                                                       ▼
+                       ┌───────────────────────────────────────────────────────┐
+                       │  [PROPOSED] Diff Crossover & Novelty Rejection Filter │
+                       │  • Merges non-colliding diffs; skips duplicate edits  │
+                       │  • (Phase 1 built: 6 hardcoded configs + greedy scan) │
+                       └───────────────────────────┬───────────────────────────┘
+                                                   ▼
+                       ┌───────────────────────────────────────────────────────┐
+                       │  [BUILT] Atomic WeightTransaction Sandbox             │
+                       │  • Exact SHA-256 snapshot & instant rollback          │
+                       │  • Null-space projection + post-BF16 leakage check    │
+                       │  • [PROPOSED] Dev-gate + multi-seed random controls   │
+                       └───────────────────────────┬───────────────────────────┘
+                                                   │ Accept only if:
+                                                   │ (1) Dev objective ↑
+                                                   │ (2) Zero / bounded paired regressions
+                                                   │ (3) Beats equal-norm random control
+                                                   ▼
+                       ┌───────────────────────────────────────────────────────┐
+                       │  [PROPOSED] Quality-Diversity Archive (MAP-Elites)    │
+                       │  • Retains Pareto elites across capability/norm       │
+                       │    niches (adopted only if it beats greedy search!)   │
+                       └───────────────────────────┬───────────────────────────┘
+                                                   │ End of sprint (ONCE ONLY)
+                                                   ▼
+                       ┌───────────────────────────────────────────────────────┐
+                       │  [BUILT - EXPANDING] Fresh Held-Out Verification Gate │
+                       │  • Track A: fresh independent articles & larger splits│
+                       │  • Track B: n>=200 evals/ + unseen locality suite     │
+                       └───────────────────────────────────────────────────────┘
 ```
 
-### Component Breakdown
+### Component Breakdown & Honest Phase-1 → Phase-2 Delta
 
-#### 1. Coordinator & Subspace / Budget Allocator
-Prevents the #1 failure mode of naive multi-agent code generation: agents overwriting each other's weights or residual-stream channels.
-- **Track A (`WRITE`):** Maintains an explicit registry of free residual-stream dimensions, layer slots, and attention/DeltaNet heads. Each specialist receives a contract specifying *which layers/channels it may write* and *which shared read-only features it may consume*.
-- **Track B (`FIX` / Clean Edit):** Enforces hard Frobenius-norm budgets ($\|\Delta W\|_F / \|W\|_F \le \epsilon$), layer allow-lists, and a mandatory **NULL-control calibration check** (any repair policy that triggers on uncorrupted checkpoints is automatically penalized/rejected).
-
-#### 2. Specialist Proposer Pool (Heterogeneous Roles)
-Rather than one monolithic prompt, agents operate with narrow, high-signal context (the exact dev errors + exact layer diagnostics relevant to their specialty):
-- **Diagnostic & Calibration Agent (Track B):** Computes per-layer statistics (`rms`, `max_abs`, `col_max_ratio`, singular spectrum), compares against layer-normalized empirical priors (solving the clean-Layer-35 false alarm on `Qwen3-8B`), and calculates exact analytical inverse factors via Python tool execution rather than mental arithmetic.
-- **Track A Circuit Specialists:**
-  - *LM & Tokenizer Prior Specialist* (token priors, bigrams/trigrams, repetition suppression).
-  - *Syntax & State Specialist* (GatedDeltaNet / attention state tracking for agreement, polarity, argument structure).
-  - *Long-Context Copying & Entity Specialist* (induction heads, rare-word caches, entity slots).
-- **Track B Editing Specialists:**
-  - *Spectral Denoising Specialist* (`LASER` layer-selective SVD rank reduction).
-  - *Null-Space Contrastive Steering Specialist* (`AlphaEdit` rank-$k$ updates projected onto $P = I - K_0 K_0^+$).
-  - *Surgical Column / Neuron Specialist* (sparse neuron scaling/pruning with activation attribution).
-- **Critic / Ablation Agent:** Takes every newly proposed elite and systematically tests ablating each module/layer or shrinking gain magnitudes. In our v4 WeightBench sprint, this step was decisive—stripping interfering modules (`dom_gain`, `ind2_on`, `ent_on`) turned noisy dev gains into `+10.36` blind held-out generalization.
-
-#### 3. Crossover Synthesizer & Novelty Filter (ShinkaEvolve-Inspired)
-- **Diff-Level Crossover:** Combines independent circuit patches from two Pareto-frontier parents (e.g., highest-BLiMP parent × highest-LAMBADA parent) when their allocated layer/channel contracts are disjoint, then runs fast coordinate gain tuning.
-- **Novelty Rejection:** Before spending GPU seconds evaluating a candidate, hashes the structural edit signature (layers touched, primitive type, parameter bucket) and rejects redundant duplicates.
-
-#### 4. Atomic `WeightTransaction` Sandbox + Preservation Null-Space
-Built directly on [`weight_lab/transactions.py`](../weight_lab/transactions.py) and [`weight_lab/edits.py`](../weight_lab/edits.py):
-- Every candidate mutation runs inside a `WeightTransaction` with SHA-256 verification and instant in-RAM rollback (no 2 GB disk writes per candidate, enabling `~11–15s/eval` on RTX 3090 for WeightBench and fast in-memory sweeps for 4B/8B).
-- For clean pretrained models, contrastive/surgical updates pass through an **AlphaEdit preservation projector** built from frozen preservation prompts (`GSM8K` + general fluency/knowledge prompts), keeping `preservation_output_leakage_rel ≈ 0`.
-
-#### 5. Quality-Diversity Archive (MAP-Elites) & Two-Stage Verification Gate
-- **Archive:** Retains diverse elites rather than a single greedy hill-climb point (preventing premature collapse into local optima where one benchmark dominates).
-  - Track A niches: `(WT/TS fluency bucket, BLiMP bucket, LAMBADA bucket)`.
-  - Track B niches: `(edit primitive, relative L2 norm bucket, zero-regression status)`.
-- **Gate 1 — Dev Verification (Every Candidate):**
-  1. Regularized multi-objective dev score improves over parent.
-  2. **Paper 1 Paired-Flip Audit:** Reports exact `+gains / −regressions` and `churn_rate` per benchmark; rejects edits failing the regression budget.
-  3. **Norm-Matched Random Control:** At milestone checkpoints, compares the candidate against random Gaussian noise of identical $\|\Delta W\|_F$ at the same layer to prove signal over noise.
-- **Gate 2 — Blind Held-Out Eval (Once Per Sprint):** Frozen, unseen test sets (`evaluate.py` for WeightBench; held-out `evals/` + locality benchmarks for Track B) are never shown to any agent during search.
+1. **Coordinator & Subspace / Budget Allocator (`[PROPOSED]`):**
+   - *Phase 1:* Subspace slots in `multi_agent_v4.py` were allocated manually by hand between two ad-hoc research subagents.
+   - *Phase 2:* Formalize an explicit JSON schema of owned layer/channel slots (Track A) or layer/norm budgets (Track B) validated automatically before execution.
+2. **Specialist Proposer Pool + Critic (`[PROPOSED]`):**
+   - *Phase 1:* Two one-off specialist agents + greedy hyperparameter sweep (note: greedy coordinate ascent tested `dom_gain=0` for `+0.07` dev composite; `ind2_on` and `ent_on` were never in the winning elite).
+   - *Phase 2:* Automated multi-generation proposers that read per-item dev error traces, plus a Critic agent that tests ablating modules and verifies NULL-control abstention.
+3. **Reversible `WeightTransaction` Sandbox & Null-Space Primitives (`[BUILT]`):**
+   - Implemented in [`weight_lab/transactions.py`](../weight_lab/transactions.py) and [`weight_lab/edits.py`](../weight_lab/edits.py) with exact SHA-256 rollback (verified by unit tests).
+   - *Phase 2 upgrades:* Expand preservation key set from 2 dev prompts to hundreds of multi-token prompts across domains, verify leakage on *unseen* prompts *after* BF16 quantization, and match multi-seed random controls to **every** edit arm's exact $\|\Delta W\|_F$.
+4. **Quality-Diversity Archive (`[PROPOSED]` — contingent on ablation):**
+   - Inspired by Mouret & Clune (2015, MAP-Elites) and `ShinkaEvolve` (2025). **Rule:** We will only adopt archive/novelty machinery if it empirically outperforms greedy coordinate ascent at identical GPU/token budgets.
+5. **Two-Stage Dev → Fresh Held-Out Gate (`[BUILT - EXPANDING]`):**
+   - *Phase 1:* Track A used a disjoint dev split (`fast_eval.py`) and one held-out run (`evaluate.py`), though BLiMP dev/held-out share the 67 phenomenon templates and WikiText splits are sequential. Track B did **not** yet dev-gate clean edits before held-out scoring and used `n=20`.
+   - *Phase 2:* Enforce dev-gating for all Track B edits, scale eval slices to `n >= 200` with higher token caps (eliminating 384-token truncation confounds), and add truly independent fresh held-out articles/items with paired, group-clustered confidence intervals.
 
 ---
 
-## 3. Concrete Implementation Roadmap
+## 3. Concrete Roadmap & Falsifiable Milestones
 
-| Phase | Scope | Key Modules | Success Criterion |
-| --- | --- | --- | --- |
-| **Phase 1 (Done — This PR)** | Shared lit review, reusable `weight_lab/` harness (`--stream-shards`, `WeightTransaction`, LASER, AlphaEdit, random control), 1-round multi-agent WeightBench v4, 4B vs. 8B open self-edit & blind repair baselines. | `docs/LITERATURE_REVIEW.md`, `weight_lab/`, `evals/weightbench/multi_agent_v4.py`, `evals/weightbench/evolve_tournament.py` | Beat Opus 5.5 (`44.50` → **`54.86`** blind held-out); complete reproducible 4B & 8B paired-flip baselines. |
-| **Phase 2 (Next Sprint)** | Multi-generation archive driver (`evolve_archive.py`), automated failure-trace prompting (showing agents *exact* dev misses), Python-backed inverse-scale + NULL-calibrated blind repair (`3/3` on 4B & 8B), and dev-gated iterative self-editing loop on `weight_lab`. | `evals/weightbench/evolve_archive.py`, `weight_lab/evolve.py` | **Track A:** `>60` blind held-out on WeightBench. **Track B:** `3/3` zero-hint blind repair (incl. NULL abstention) on 4B & 8B, and first net-positive zero-regression held-out gain on clean 8B. |
-| **Phase 3 (Paper Milestone)** | Controlled scaling & ablation study (`4B → 8B → 27B`) comparing Single-Shot vs. SEWE Multi-Agent vs. LASER vs. AlphaEdit vs. Random Control vs. Inference-Time Compute (`Loop4-HC`) under matched compute budgets. | `results/paper-2027/` + full reproducibility scripts | Statistically verified held-out gains with zero/bounded collateral regressions and full iso-compute accounting. |
-
----
-
-## 4. Scientific Safeguards & Open Risks
-
-- **Preventing Dev Overfitting:** All evolutionary loops optimize a **regularized dev objective** (down-weighting small-sample metrics like 96-item LAMBADA or 8-item dev GPQA) and never expose held-out scores to agents.
-- **Honest Iso-Compute Comparison:** Any claim that direct weight editing beats inference-time compute must report total wall-clock search time, inference latency, and peak VRAM alongside accuracy.
-- **Avoiding Over-Claiming:** If iterative SEWE still cannot beat locked baselines on clean 4B/8B models without regressions, that exact negative result—paired with the `4B → 8B → 27B` emergence threshold—is itself a publishable scientific finding.
+| Phase | Scope | Success / Falsification Criterion |
+| --- | --- | --- |
+| **Phase 1 (Done — This PR)** | Shared lit review, `weight_lab/` harness (`WeightTransaction`, `--stream-shards`, LASER, null-space steering, random control), warm-started `multi_agent_v4.py` (`44.50 → 54.86` local composite), initial `n=20` 4B & 8B baselines. | Reproducible codebase + unit tests + honest baseline audit establishing where one-shot editing fails. |
+| **Phase 2 (Next — Rigor & Controlled Ablations)** | 1) Equal-budget single-agent vs. multi-agent WeightBench ablation (same warm start, ≥3 seeds, fresh held-out set). 2) Clean `V2` blind-repair rerun (unleaked prompt, no oracle gating, corrupted-self vs. clean-copy separated, median/MAD outlier baseline). 3) Dev-gated Track B loop with `n >= 200`, matched random controls per arm, and multi-hundred-prompt post-BF16 null-space preservation. | Prove or falsify: (a) does multi-agent beat single-agent at equal budget? (b) can 4B/8B beat a median/MAD baseline on subtle blind faults? (c) can dev-gated editing beat locked baselines + random controls on clean 8B? |
+| **Phase 3 (Paper Milestone)** | Scaling study across `4B → 8B → 27B` comparing Single-Shot, `2611.21885`-style single-agent loop, SEWE multi-agent, tuned LASER, ROME/MEMIT, AlphaEdit, Random Controls, and Inference-Time Compute (`Loop4-HC`) under matched compute. | Statistically significant paired held-out gains (or a rigorous negative/emergence-threshold characterization) with full iso-compute accounting and public transcripts/artifacts. |

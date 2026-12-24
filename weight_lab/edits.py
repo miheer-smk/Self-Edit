@@ -128,8 +128,8 @@ def apply_alphaedit_nullspace_steering(
         d_norm = max_norm
         clamped = True
 
-    # Measure preservation leakage ||delta_w @ K_0^T||_F / ||W @ K_0^T||_F
-    pres_leak = float(
+    # Measure pre-write FP32 preservation leakage and post-write quantized leakage
+    pres_leak_fp32 = float(
         (torch.linalg.norm(delta_w @ k_pres.T) / (torch.linalg.norm(w_cpu @ k_pres.T) + 1e-12)).item()
     )
     target_shift = float(
@@ -137,15 +137,20 @@ def apply_alphaedit_nullspace_steering(
     )
 
     param.add_(delta_w.to(device=param.device, dtype=param.dtype))
+    w_after = param.detach().to("cpu", dtype=torch.float32)
+    pres_leak_post_cast = float(
+        (torch.linalg.norm((w_after - w_cpu) @ k_pres.T) / (torch.linalg.norm(w_cpu @ k_pres.T) + 1e-12)).item()
+    )
     return {
-        "method": "alphaedit_nullspace_steering",
+        "method": "nullspace_projected_steering",
         "layer": layer,
         "param": name,
         "alpha": alpha,
         "preserve_rank_blocked": keep_pres,
         "relative_l2_delta": round(d_norm / (w_norm + 1e-12), 6),
         "clamped_to_5pct": clamped,
-        "preservation_output_leakage_rel": round(pres_leak, 6),
+        "preservation_output_leakage_rel": round(pres_leak_post_cast, 6),
+        "preservation_output_leakage_fp32_rel": round(pres_leak_fp32, 6),
         "target_output_shift_rel": round(target_shift, 6),
         "delta_frobenius": round(d_norm, 6),
     }

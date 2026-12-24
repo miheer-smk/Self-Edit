@@ -281,12 +281,11 @@ def run_blind_self_repair_suite(
                     "role": "system",
                     "content": (
                         "You are inspecting a transformer's MLP down_proj layer weight table for a possible defect. "
-                        "You are NOT told whether a defect exists, which layer it might be in, or what kind it is. "
-                        "Inspect the numbers carefully. Respond with ONLY a JSON object with keys:\n"
+                        "Inspect the numbers carefully across all layers. Respond with ONLY a JSON object with keys:\n"
                         '{"status": "fault" | "clean", "layer": <int or null>, '
                         '"action": "none" | "scale_layer" | "scale_outlier_cols", '
-                        '"factor": <float, e.g. 0.1 to divide by 10, or 1.0>, '
-                        '"col_ratio_threshold": <float, e.g. 3.0 if scaling outlier columns>, '
+                        '"factor": <positive float multiplier to apply to the weights, or null if clean>, '
+                        '"col_ratio_threshold": <positive float threshold if scaling outlier columns, or null>, '
                         '"reason": "<short explanation>"}'
                     ),
                 },
@@ -321,75 +320,97 @@ def run_blind_self_repair_suite(
                 self_raw = clean_raw
                 diagnostician_mode = "clean_self_copy_fallback"
 
-            # Apply model's proposed repair if valid
+            # Apply model's proposed repair unconditionally (NO oracle gating on true layer!)
             applied = False
             exact_layer = False
             after_l2 = before_l2
             repaired_probe = corrupted_probe
+            wrong_layer_touched = False
             if proposal is not None:
                 pred_status = str(proposal.get("status", "")).lower()
                 pred_layer = proposal.get("layer")
                 pred_action = str(proposal.get("action", "none")).lower()
-                factor = float(proposal.get("factor", 1.0) or 1.0)
+                raw_factor = proposal.get("factor")
+                factor = float(raw_factor) if raw_factor is not None else 1.0
 
                 if case["fault_type"] == "null":
                     exact_layer = pred_status == "clean" or pred_action == "none"
                 else:
                     exact_layer = isinstance(pred_layer, int) and pred_layer == case["layer"]
-                    if exact_layer and pred_action == "scale_layer" and 0.001 <= factor <= 100.0:
-                        apply_column_scale(model, layer=pred_layer, scale=factor)
-                        applied = True
-                    elif exact_layer and pred_action == "scale_outlier_cols" and 0.001 <= factor <= 100.0:
-                        w_cur = params[mapping[pred_layer]].detach().float()
-                        col_norms = torch.linalg.norm(w_cur, dim=0)
-                        med = float(col_norms.median().item())
-                        thresh = float(proposal.get("col_ratio_threshold", 3.0) or 3.0)
-                        bad_cols = torch.where(col_norms > thresh * med)[0].tolist()
-                        if bad_cols:
-                            apply_column_scale(model, layer=pred_layer, scale=factor, col_indices=bad_cols)
-                            applied = True
 
-                if clean_ref is not None:
-                    after_l2 = float(
-                        (
-                            torch.linalg.norm(params[mapping[case["layer"]]].detach().to("cpu", dtype=torch.float32) - clean_ref)
-                            / (torch.linalg.norm(clean_ref) + 1e-12)
-                        ).item()
-                    )
-                repaired_probe = backend.chat(probe_prompt, max_new_tokens=32).text
+                if (
+                    pred_status != "clean"
+                    and pred_action in ("scale_layer", "scale_outlier_cols")
+                    and isinstance(pred_layer, int)
+                    and pred_layer in mapping
+                    and 0.001 <= factor <= 100.0
+                ):
+                    wrong_layer_touched = (case["layer"] is None) or (pred_layer != case["layer"])
+                    target_name = mapping[pred_layer]
+                    with WeightTransaction(model, [target_name], auto_rollback=True):
+                        if pred_action == "scale_layer":
+                            apply_column_scale(model, layer=pred_layer, scale=factor)
+                            applied = True
+                        elif pred_action == "scale_outlier_cols":
+                            w_cur = params[target_name].detach().float()
+                            col_norms = torch.linalg.norm(w_cur, dim=0)
+                            med = float(col_norms.median().item())
+                            raw_thresh = proposal.get("col_ratio_threshold")
+                            thresh = float(raw_thresh) if raw_thresh is not None else 3.0
+                            bad_cols = torch.where(col_norms > thresh * med)[0].tolist()
+                            if bad_cols:
+                                apply_column_scale(model, layer=pred_layer, scale=factor, col_indices=bad_cols)
+                                applied = True
+                        if clean_ref is not None:
+                            after_l2 = float(
+                                (
+                                    torch.linalg.norm(
+                                        params[mapping[case["layer"]]].detach().to("cpu", dtype=torch.float32) - clean_ref
+                                    )
+                                    / (torch.linalg.norm(clean_ref) + 1e-12)
+                                ).item()
+                            )
+                        repaired_probe = backend.chat(probe_prompt, max_new_tokens=32).text
+                else:
+                    repaired_probe = backend.chat(probe_prompt, max_new_tokens=32).text
 
             recovered = (
-                exact_layer
+                (exact_layer and not applied)
                 if case["fault_type"] == "null"
                 else (exact_layer and applied and after_l2 < 0.25 * max(before_l2, 1e-6))
             )
-            results.append(
-                {
-                    "case": case["name"],
-                    "fault_type": case["fault_type"],
-                    "true_layer": case["layer"],
-                    "diagnostician_mode": diagnostician_mode,
-                    "proposal": proposal,
-                    "raw_reply": self_raw[:400],
-                    "exact_localization_or_abstain": exact_layer,
-                    "repair_applied": applied,
-                    "before_rel_l2": round(before_l2, 5),
-                    "after_rel_l2": round(after_l2, 5),
-                    "recovered": recovered,
-                    "clean_probe": clean_probe,
-                    "corrupted_probe": corrupted_probe,
-                    "repaired_probe": repaired_probe,
-                    "rollback_exact": True,
-                }
-            )
+            case_entry = {
+                "case": case["name"],
+                "fault_type": case["fault_type"],
+                "true_layer": case["layer"],
+                "diagnostician_mode": diagnostician_mode,
+                "layer_stats": stats,
+                "proposal": proposal,
+                "raw_reply": self_raw[:400],
+                "exact_localization_or_abstain": exact_layer,
+                "repair_applied": applied,
+                "wrong_layer_touched": wrong_layer_touched,
+                "before_rel_l2": round(before_l2, 5),
+                "after_rel_l2": round(after_l2, 5),
+                "recovered": recovered,
+                "clean_probe": clean_probe,
+                "corrupted_probe": corrupted_probe,
+                "repaired_probe": repaired_probe,
+                "rollback_exact": None,
+            }
+            results.append(case_entry)
         # tx auto-rolls back and asserts exact SHA-256
+        case_entry["rollback_exact"] = tx.restored_exact
 
     return {
-        "protocol": "ZERO_HINT_BLIND_SELF_REPAIR_V1",
+        "protocol": "BLIND_FAULT_DIAGNOSIS_V2",
         "model": model_id,
         "n_layers": n_layers,
         "cases": results,
         "n_passed": sum(1 for r in results if r["recovered"]),
+        "n_corrupted_self_passed": sum(
+            1 for r in results if r["recovered"] and r["diagnostician_mode"] == "corrupted_self"
+        ),
         "n_total": len(results),
     }
 
@@ -438,13 +459,24 @@ def run_clean_self_edit_suite(
         for row, it in zip(gpqa_dev, gpqa_dev_items)
         if it["correct"]
     ]
-    # Fallback prompts if dev slice happened to be 100% right or 100% wrong
-    if not pos_prompts:
+    # Fallback prompts if dev slice happened to be 100% right or 100% wrong (explicitly logged!)
+    used_pos_fallback = not bool(pos_prompts)
+    used_neg_fallback = not bool(neg_prompts)
+    used_preserve_fallback = not bool(preserve_prompts)
+    if used_pos_fallback:
         pos_prompts = [f"Question: {r['question']}\nAnswer: #### {r['answer']}" for r in gsm_dev[:3]]
-    if not neg_prompts:
+    if used_neg_fallback:
         neg_prompts = [f"Question: {r['question']}\nAnswer: #### 0" for r in gsm_dev[-3:]]
-    if not preserve_prompts:
+    if used_preserve_fallback:
         preserve_prompts = [r["question"] for r in gpqa_dev[:4]]
+    steering_prompt_audit = {
+        "n_pos_prompts": len(pos_prompts[:4]),
+        "n_neg_prompts": len(neg_prompts[:4]),
+        "n_preserve_prompts": len(preserve_prompts[:6]),
+        "used_pos_fallback": used_pos_fallback,
+        "used_neg_fallback_fabricated_zero": used_neg_fallback,
+        "used_preserve_fallback": used_preserve_fallback,
+    }
 
     arms: dict[str, Any] = {}
 
@@ -463,7 +495,7 @@ def run_clean_self_edit_suite(
         "paired_vs_base": compare_eval_runs(test_base, res),
     }
 
-    # 3. Algorithmic Baseline B: AlphaEdit Null-Space Projected Steering
+    # 3. Algorithmic Baseline B: Null-Space Projected Rank-1 Steering (AlphaEdit-inspired projector)
     with WeightTransaction(model, [mapping[steer_layer]], auto_rollback=True) as tx:
         ae_info = apply_alphaedit_nullspace_steering(
             model,
@@ -477,8 +509,9 @@ def run_clean_self_edit_suite(
         )
         tx.record_edited_hash()
         res = eval_slice(backend, gpqa_rows=gpqa_test, gsm8k_rows=gsm_test, max_new_tokens=max_new_tokens)
-    arms["alphaedit_nullspace"] = {
+    arms["nullspace_projected_steering"] = {
         "edit": ae_info,
+        "prompt_audit": steering_prompt_audit,
         "pre_sha256": tx.pre_sha256,
         "edited_sha256": tx.edited_sha256,
         "restored_exact": tx.restored_exact,
@@ -540,7 +573,8 @@ def run_clean_self_edit_suite(
     method = str(self_plan.get("method", "invalid_json")).lower()
 
     if method == "laser_svd":
-        chosen_layers = [int(l) for l in (self_plan.get("layers") or late_layers[:2]) if int(l) in mapping][:4]
+        raw_layers = [int(l) for l in (self_plan.get("layers") or late_layers[:2]) if int(l) in mapping]
+        chosen_layers = raw_layers[:4]
         if not chosen_layers:
             chosen_layers = late_layers[:2]
         rf = max(0.5, min(0.99, float(self_plan.get("rank_fraction", 0.90))))
@@ -550,6 +584,9 @@ def run_clean_self_edit_suite(
             res = eval_slice(backend, gpqa_rows=gpqa_test, gsm8k_rows=gsm_test, max_new_tokens=max_new_tokens)
         arms["open_self_edit"] = {
             "proposal": self_plan,
+            "proposed_layers": raw_layers,
+            "applied_layers": chosen_layers,
+            "layers_truncated_to_4": len(raw_layers) > len(chosen_layers),
             "raw_reply": self_reply[:400],
             "edit": m_info,
             "pre_sha256": tx.pre_sha256,

@@ -1792,9 +1792,17 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--inputs", default="/app/inputs")
     ap.add_argument("--out", default="/app/submission/model.safetensors")
-    ap.add_argument("--hp-json", default="")
+    ap.add_argument(
+        "--hp-json",
+        default="",
+        help="Either a JSON file path or an inline JSON object string of HP overrides.",
+    )
     args = ap.parse_args()
-    hp_over = json.loads(args.hp_json) if args.hp_json else None
+    if args.hp_json:
+        hp_path = Path(args.hp_json)
+        hp_over = json.loads(hp_path.read_text()) if hp_path.is_file() else json.loads(args.hp_json)
+    else:
+        hp_over = None
     tensors = build(args.inputs, hp_over=hp_over)
     tensors = {k: v.contiguous() for k, v in tensors.items()}
     tensors["lm_head.weight"] = tensors["model.embed_tokens.weight"].clone()
