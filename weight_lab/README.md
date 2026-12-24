@@ -7,11 +7,11 @@ Modular framework built on top of `evals/` so any team member can spin up any Hu
 - **`transactions.py`** — `WeightTransaction` (exact SHA-256 snapshot/edit/rollback + `.safetensors` overlay export) and white-box inspection (`inspect_layer_weight_stats`, `collect_mlp_down_proj_io`).
 - **`edits.py`** — Standardized literature primitives:
   - `apply_laser_svd` (LASER, ICLR 2024: layer-selective truncated SVD rank reduction)
-  - `apply_alphaedit_nullspace_steering` (AlphaEdit, ICLR 2025: null-space projected contrastive steering baked into `mlp.down_proj`)
+  - `apply_alphaedit_nullspace_steering` (Null-space projected rank-1 contrastive steering inspired by AlphaEdit, ICLR 2025, baked into `mlp.down_proj` with post-cast leakage reporting)
   - `apply_column_scale` (sparse column scaling / synthetic fault injection)
   - `apply_random_norm_matched_control` (mandatory Frobenius-norm-matched Gaussian control)
-- **`open_self_edit.py`** — Zero-hint blind multi-fault self-repair suite (with NULL abstention control) + Level-3 open clean-model self-edit suite on disjoint dev/held-out `evals/` slices.
-- **`run_experiment.py`** — One-command CLI for any HF model.
+- **`open_self_edit.py`** — Blind multi-fault diagnosis suite (`BLIND_FAULT_DIAGNOSIS_V2`, with NULL abstention control and separated corrupted-self vs. clean-copy reporting) + exploratory clean-model editing suite on disjoint dev/held-out `evals/` slices.
+- **`run_experiment.py`** — One-command CLI for any HF model (supports `--stream-shards` for low-disk hosts).
 
 ## Quick Start
 
@@ -19,7 +19,7 @@ Modular framework built on top of `evals/` so any team member can spin up any Hu
 # Run unit tests (CPU, <1s)
 python3 -m unittest discover -s weight_lab/tests -v
 
-# Spin up Qwen3-4B or Qwen3-8B and run blind self-repair + LASER + AlphaEdit + random control + open self-edit
+# Spin up Qwen3-4B or Qwen3-8B and run fault diagnosis + LASER + null-space steering + random control + self-edit
 python3 -m weight_lab.run_experiment \
   --model Qwen/Qwen3-4B --device auto --mode full \
   --out results/overnight-2026-12-22/qwen3_4b_lab.json

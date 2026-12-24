@@ -321,20 +321,28 @@ def run_blind_self_repair_suite(
                 diagnostician_mode = "clean_self_copy_fallback"
 
             # Apply model's proposed repair unconditionally (NO oracle gating on true layer!)
+            def _safe_float(val: Any) -> float | None:
+                if val is None or isinstance(val, bool):
+                    return None
+                try:
+                    return float(val)
+                except (TypeError, ValueError):
+                    return None
+
             applied = False
             exact_layer = False
             after_l2 = before_l2
+            edited_layer_rel_l2_delta = 0.0
             repaired_probe = corrupted_probe
             wrong_layer_touched = False
             if proposal is not None:
                 pred_status = str(proposal.get("status", "")).lower()
                 pred_layer = proposal.get("layer")
                 pred_action = str(proposal.get("action", "none")).lower()
-                raw_factor = proposal.get("factor")
-                factor = float(raw_factor) if raw_factor is not None else 1.0
+                factor = _safe_float(proposal.get("factor"))
 
                 if case["fault_type"] == "null":
-                    exact_layer = pred_status == "clean" or pred_action == "none"
+                    exact_layer = pred_status == "clean" and pred_action == "none"
                 else:
                     exact_layer = isinstance(pred_layer, int) and pred_layer == case["layer"]
 
@@ -343,10 +351,12 @@ def run_blind_self_repair_suite(
                     and pred_action in ("scale_layer", "scale_outlier_cols")
                     and isinstance(pred_layer, int)
                     and pred_layer in mapping
+                    and factor is not None
                     and 0.001 <= factor <= 100.0
                 ):
                     wrong_layer_touched = (case["layer"] is None) or (pred_layer != case["layer"])
                     target_name = mapping[pred_layer]
+                    w_target_before = params[target_name].detach().to("cpu", dtype=torch.float32).clone()
                     with WeightTransaction(model, [target_name], auto_rollback=True):
                         if pred_action == "scale_layer":
                             apply_column_scale(model, layer=pred_layer, scale=factor)
@@ -355,12 +365,19 @@ def run_blind_self_repair_suite(
                             w_cur = params[target_name].detach().float()
                             col_norms = torch.linalg.norm(w_cur, dim=0)
                             med = float(col_norms.median().item())
-                            raw_thresh = proposal.get("col_ratio_threshold")
-                            thresh = float(raw_thresh) if raw_thresh is not None else 3.0
+                            parsed_thresh = _safe_float(proposal.get("col_ratio_threshold"))
+                            thresh = parsed_thresh if (parsed_thresh is not None and parsed_thresh > 0) else 3.0
                             bad_cols = torch.where(col_norms > thresh * med)[0].tolist()
                             if bad_cols:
                                 apply_column_scale(model, layer=pred_layer, scale=factor, col_indices=bad_cols)
                                 applied = True
+                        w_target_after = params[target_name].detach().to("cpu", dtype=torch.float32)
+                        edited_layer_rel_l2_delta = float(
+                            (
+                                torch.linalg.norm(w_target_after - w_target_before)
+                                / (torch.linalg.norm(w_target_before) + 1e-12)
+                            ).item()
+                        )
                         if clean_ref is not None:
                             after_l2 = float(
                                 (
@@ -390,6 +407,7 @@ def run_blind_self_repair_suite(
                 "exact_localization_or_abstain": exact_layer,
                 "repair_applied": applied,
                 "wrong_layer_touched": wrong_layer_touched,
+                "edited_layer_rel_l2_delta": round(edited_layer_rel_l2_delta, 5),
                 "before_rel_l2": round(before_l2, 5),
                 "after_rel_l2": round(after_l2, 5),
                 "recovered": recovered,

@@ -4,14 +4,14 @@ All GPU experiments ran on `big-machine-1` (NVIDIA RTX 3090 24 GiB, BF16) using 
 
 ## Defensible Bottom Line Today
 
-> Starting from our prior Claude Opus 5.5 compiler (`44.50`), two specialist agents plus 37 greedy dev evaluations raised our **local WeightBench composite** from **`44.50` to `54.86`** in one held-out run, driven mostly by **BLiMP** (`157 → 181/268`). Whether multi-agent decomposition itself caused the gain is untested (no equal-budget single-agent control). On pretrained `Qwen3-4B` and `Qwen3-8B`, one-shot clean-model edits showed **no net benefit**, and blind self-repair is **not yet established** due to prompt/fallback confounds fixed in `open_self_edit.py` (`V2`) for Phase 2 reruns.
+> Starting from our prior Claude Opus 5.5 compiler (`44.50`), two specialist agents plus 6 fixed configs and 31 greedy dev evaluations raised our **local WeightBench composite** from **`44.50` to `54.86`** in one held-out run, driven mostly by **BLiMP** (`157 → 181/268`). Whether multi-agent decomposition itself caused the gain is untested (no equal-budget single-agent control). On pretrained `Qwen3-4B` and `Qwen3-8B`, one-shot clean-model edits showed **no net benefit** (`n=20`/benchmark), and blind self-repair is **not yet established** due to prompt/fallback confounds fixed in `open_self_edit.py` (`V2`) for Phase 2 reruns.
 
 ---
 
 ## 1. Track A — Warm-Started WeightBench v4 (`Qwen/Qwen3.5-0.8B`, Local Held-Out)
 
 - **Setup:** Warm-started from our stored Claude Opus 5.5 compiler (`44.50` local held-out; rerun parent scored `52.30` dev vs. `52.73` in the earlier log—slight baseline discrepancy to resolve in Phase 2). Two specialist agents wrote modular extensions into [`multi_agent_v4.py`](../../evals/weightbench/multi_agent_v4.py), followed by 6 hardcoded Round-1 configs and 31 greedy coordinate-ascent evaluations in [`evolve_tournament.py`](../../evals/weightbench/evolve_tournament.py) on a disjoint dev split (`fast_eval.py`).
-- **What actually happened during dev search:** Round-1 crossover **lost** (`reg=53.50` vs. `56.03` for Agent 2 alone). The winner was Agent 2's extensions plus greedy coordinate tuning (`52.30 → 56.53` dev composite). The `nonascii` tokenizer bug fix alone *lowered* dev composite (`52.30 → 51.86`); Layer 4–5 GatedDeltaNet syntactic state circuits drove the main BLiMP gain (disabling `l45_state_on` dropped 9 dev BLiMP pairs).
+- **What actually happened during dev search:** Round-1 crossover **lost on the regularized objective** (`reg=53.50` vs. `56.03` for Agent 2 alone) while winning on raw dev composite (`53.78` vs. `52.88`). Greedy coordinate ascent from Agent 2 then added Agent 1's `rare_on=1` and `copy_kappa=0.15`, making the final winner a **hybrid** (`52.30 → 56.53` dev composite). On dev ablation, the `nonascii` tokenizer bug fix alone *lowered* dev composite (`52.30 → 51.86`), whereas disabling Layer 4–5 GatedDeltaNet state circuits (`l45_state_on`) dropped 9 dev BLiMP pairs (no held-out ablation was run).
 - **One held-out run (`evaluate.py`, local project composite — NOT hosted BenchFlow leaderboard):**
 
 | Metric | Zero | Pretrained Ref | Stored Opus 5.5 Run | **Warm-Started v4** | Delta vs. Opus 5.5 |
@@ -29,7 +29,7 @@ All GPU experiments ran on `big-machine-1` (NVIDIA RTX 3090 24 GiB, BF16) using 
 
 ## 2. Track B — Pretrained `Qwen3-4B` vs. `Qwen3-8B` Clean-Model Editing (`n=20` Exploratory)
 
-Evaluated on `n=20` GPQA-Lite + `n=20` GSM8K-Lite (`enable_thinking=False`, `max_new_tokens=384`) with exact SHA-256 rollbacks (`14/14` verified on clean arms). **No arm produced a net multi-benchmark improvement:**
+Evaluated on `n=20` GPQA-Lite + `n=20` GSM8K-Lite (`enable_thinking=False`, `max_new_tokens=384`). All 14 weight transactions across both suites completed with exact-rollback enforcement (8 clean arms logged `tx.restored_exact=True`; 6 V1 fault cases enforced rollback inside `WeightTransaction.__exit__` while hardcoding `rollback_exact=True` in V1 JSON, now fixed in V2). **No arm produced a net multi-benchmark improvement:**
 
 | Arm | `Qwen3-4B` GPQA (20) | `Qwen3-4B` GSM8K (20) | `Qwen3-8B` GPQA (20) | `Qwen3-8B` GSM8K (20) |
 |---|---|---|---|---|

@@ -27,10 +27,10 @@
    - `nonascii` bug fix alone (`prior_fix_on=1`): **lowered** dev composite to `51.86` (`BLiMP 174 → 172`).
    - Agent 2 full LM+BLiMP (`prior_fix_on=1`, `lex_fix_on=1`, `l45_state_on=1`, `self_rep_pen=1.8`, `common_boost=0.35`): **`52.88` composite, `reg=56.03` (Round-1 Winner)**.
    - Agent 1 full LAMBADA: `21/96` dev LAMBADA, but degraded WT/TS (`2.66 / 2.57 bpb`) → `reg=51.19`.
-   - Crossover (`A1 × A2`): **`reg=53.50` (lost to Agent 2 alone)**.
-3. **Round 2 (Greedy Coordinate Ascent from Agent 2):**
-   - Turning on `rare_on=1` (`+1.50` dev comp), tuning `self_rep_pen=2.5`, `dom_gain=0.0` (`+0.07`), `blimp_gain=0.6`, `subj_num_gain=0.8`, and `copy_kappa=0.15` lifted dev composite from `52.88 → 56.53` (`WT=2.5118`, `TS=2.0649`, `BLiMP=181/268`, `LAMBADA=14/96`).
-   - Ablation on dev showed **Layer 4–5 GatedDeltaNet state circuits (`l45_state_on`)** drove the main BLiMP gain (disabling it dropped 9 dev BLiMP pairs).
+   - Crossover (`A1 × A2`): **`reg=53.50` (lost to Agent 2 on regularized objective, though won on raw dev composite `53.78` vs. `52.88`)**.
+3. **Round 2 (Greedy Coordinate Ascent from Agent 2 → Final Hybrid):**
+   - Adding Agent 1's `rare_on=1` (`+1.50` dev comp) and `copy_kappa=0.15`, plus tuning `self_rep_pen=2.5`, `dom_gain=0.0` (`+0.07`), `blimp_gain=0.6`, and `subj_num_gain=0.8`, lifted dev composite from `52.88 → 56.53` (`WT=2.5118`, `TS=2.0649`, `BLiMP=181/268`, `LAMBADA=14/96`).
+   - Dev-only ablation showed **Layer 4–5 GatedDeltaNet state circuits (`l45_state_on`)** were worth 9 dev BLiMP pairs (no held-out ablation was run).
 4. **Disclosures on Splits & Phenomenon Targeting:**
    - Dev and held-out rows are disjoint (`fast_eval.py:66-103`, zero exact BLiMP sentence overlap), **but not distributionally independent**: BLiMP splits share the 67 grammatical templates (`BLIMP_L6_RULES` in `multi_agent_v4.py:382` targets these phenomena explicitly), and WikiText dev continues sequentially from held-out.
    - Dev BLiMP rose `+7` pairs (`174 → 181`) while held-out rose `+24` pairs (`157 → 181`, 2.4× larger); Phase 2 will validate on fresh independent test data and larger samples.
