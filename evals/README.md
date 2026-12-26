@@ -11,6 +11,7 @@
 | GSM8K-Lite | 100 | `openai/gsm8k @ 740312ad` (`main/test`), seed-42 slice of 1,319 | Grade-school maths, exact match |
 | Terminal-Bench-Lite | 10 tasks | `harbor-framework/terminal-bench-2 @ 2fd12b88` | Shell tasks in Docker: `fix-git`, `git-leak-recovery`, `sanitize-git-repo`, `regex-log`, `log-summary-date-ranges`, `multi-source-data-merger`, `sqlite-db-truncate`, `db-wal-recovery`, `large-scale-text-editing`, `openssl-selfsigned-cert` |
 | [WeightBench](weightbench/README.md) (Qwen task) | Held out: 32 + 32 texts, 268 BLiMP pairs, 64 LAMBADA items | BenchFlow `wbn-qwen-without-hint-v3`; reference `Qwen/Qwen3.5-0.8B @ 2fc06364715b967f1860aea9cf38778875588b17` | A checkpoint written without training: bits per byte on WikiText-103 and TinyStories, BLiMP, LAMBADA |
+| [RL WeightBench](rl_weightbench/README.md) | 4 procedural train families, 4 held-out OOD families | Procedural (zero WeightBench overlap); optional classic-control public-seed replay | Infrastructure for sandboxed analytical weight-construction/repair RL, trace capture, and matched evaluation |
 
 The GPQA, GSM8K and Terminal-Bench files live in [`benchmarks/`](benchmarks/). Every run checks them against the SHA-256 hashes in [`manifest.json`](manifest.json). The runner code is the Python package `evals` in this folder: `run_eval.py`, `compare_runs.py`, `backends.py`, `scoring.py` and `runners/`.
 
