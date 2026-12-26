@@ -1,0 +1,142 @@
+--- CHECK HARDCODED USER PATHS ---
+--- PY_COMPILE ---
+--- EXISTING EVAL SUITE TESTS ---
+{
+  "model": {
+    "backend": "mock",
+    "model": "mock-model",
+    "mode": "constant"
+  },
+  "preset": "lite",
+  "summary": {
+    "gpqa": {
+      "n": 6,
+      "correct": 1,
+      "accuracy": 0.166667,
+      "parsed": 6,
+      "unparsed": 0,
+      "capped": 0,
+      "elapsed_sec": 0.006
+    },
+    "gsm8k": {
+      "n": 6,
+      "correct": 1,
+      "accuracy": 0.166667,
+      "parsed": 6,
+      "unparsed": 0,
+      "capped": 0,
+      "elapsed_sec": 0.006
+    },
+    "terminal-bench": {
+      "n": 6,
+      "correct": 0,
+      "accuracy": 0.0,
+      "parsed": 6,
+      "unparsed": 0,
+      "capped": 0,
+      "elapsed_sec": 0.0
+    }
+  }
+}
+{
+  "model": {
+    "backend": "mock",
+    "model": "mock-model",
+    "mode": "cycle"
+  },
+  "preset": "lite",
+  "summary": {
+    "gpqa": {
+      "n": 6,
+      "correct": 1,
+      "accuracy": 0.166667,
+      "parsed": 6,
+      "unparsed": 0,
+      "capped": 0,
+      "elapsed_sec": 0.006
+    },
+    "gsm8k": {
+      "n": 6,
+      "correct": 0,
+      "accuracy": 0.0,
+      "parsed": 6,
+      "unparsed": 0,
+      "capped": 0,
+      "elapsed_sec": 0.006
+    },
+    "terminal-bench": {
+      "n": 6,
+      "correct": 0,
+      "accuracy": 0.0,
+      "parsed": 6,
+      "unparsed": 0,
+      "capped": 0,
+      "elapsed_sec": 0.0
+    }
+  }
+}
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.523s
+
+OK
+--- RL ENV TESTS ---
+PASS: zero-output policy earns 0.0 reward and never positive GRPO advantage; odd_symmetry_repair removed
+PASS: oracles >= 0.85 and zero/noop controls <= 0.05 on all families (train, id, ood)
+PASS: official analytical classic-control construct.py passes AST audit
+PASS: contamination check ok (800 train, 16 id, 16 ood)
+PASS: valid zero rewarded 0.0 (same as crash); all 10 anti-hack probes blocked with reward 0.0
+--- CONTAMINATION CHECK ---
+{
+  "ok": true,
+  "prompt_forbidden_hits": [],
+  "cheatsheet_has_zeros": false,
+  "train_count": 800,
+  "dev_count": 16,
+  "eval_id_count": 16,
+  "eval_ood_count": 16,
+  "train_families": [
+    "control_law",
+    "linear_map",
+    "nonlinear_mlp",
+    "weight_edit"
+  ],
+  "ood_families": [
+    "ood_dc_motor",
+    "ood_lowrank_edit",
+    "ood_poly_mlp",
+    "ood_quad_alt"
+  ],
+  "family_overlap": [],
+  "seed_ranges": {
+    "train": [
+      1000,
+      9999
+    ],
+    "dev": [
+      50000,
+      50099
+    ],
+    "eval_id": [
+      90000,
+      90099
+    ],
+    "eval_ood": [
+      95000,
+      95099
+    ]
+  },
+  "seed_overlaps": {
+    "train_dev": 0,
+    "train_id": 0,
+    "train_ood": 0,
+    "dev_id": 0,
+    "dev_ood": 0,
+    "id_ood": 0
+  },
+  "exact_prompt_overlap_non_edit": 0,
+  "exact_instance_overlap_with_inputs": 0,
+  "forbidden_term_hits": []
+}
+--- COMMENT CHECK ---
+ok: no explanatory comments
